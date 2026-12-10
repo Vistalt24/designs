@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Предзаказ 004 — куб, свет и материал (один переход)</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #06051a; overflow: hidden; }
+  body { color: #F4F3FA; font: 16px/24px Inter, "Segoe UI", Arial, sans-serif; }
+  canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  header { position: fixed; top: 26px; left: 40px; right: 40px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+  .brand { font-weight: 600; letter-spacing: .2px; }
+  .lang { color: #9b97b8; font-size: 14px; } .lang b { color: #F4F3FA; font-weight: 500; }
+  .lead { position: fixed; left: 40px; bottom: 40px; max-width: 470px; color: #a9a5c4; z-index: 5; margin: 0; }
+  .lead b { color: #F4F3FA; font-weight: 600; }
+  .cta { position: fixed; right: 40px; bottom: 40px; z-index: 5; display: inline-flex; align-items: center; height: 44px; padding: 0 20px;
+         border-radius: 999px; background: #F4F3FA; color: #0b0920; font-weight: 600; text-decoration: none; }
+  .phrase { position: fixed; left: 0; top: 0; z-index: 4; pointer-events: none; opacity: 0; transform-origin: 0 0;
+            font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; color: #fff; letter-spacing: -.5px;
+            text-shadow: 0 4px 40px rgba(6,5,26,.9); will-change: transform, opacity; }
+  .caption { position: fixed; z-index: 4; opacity: 0; pointer-events: none; display: inline-flex; align-items: center; gap: 10px;
+             font: 500 15px/20px Inter, "Segoe UI", sans-serif; letter-spacing: .2px; color: #d9d6f2; }
+  .caption::before { content: ""; width: 28px; height: 1px; background: #6f5cff; }
+  .replay { position: fixed; top: 70px; left: 40px; z-index: 6; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid #3a3566;
+            background: rgba(20,17,50,.6); color: #d9d6f2; font: 500 13px Inter, sans-serif; cursor: pointer; }
+  .replay:hover { border-color: #6f5cff; }
+  .note { position: fixed; top: 78px; left: 236px; z-index: 6; font-size: 12px; color: #6d6990; }
+  .err { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; color: #d9d6f2; z-index: 9; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<header><div class="brand">Quartet · бюро</div><div class="lang"><b>RU</b> · EN · DE</div></header>
+<button class="replay" id="replay" type="button">▶ Повторить переход</button>
+<div class="note">Черновик для Owner · предзаказ 004 · один полный переход</div>
+<div class="phrase" id="phrase"></div>
+<div class="caption" id="caption"></div>
+<p class="lead"><b>Приходите со своей задачей — мы найдём решение.</b><br>Сайт, исследование или интерфейс — начнём с того, что у вас болит.</p>
+<a class="cta" href="#">Обсудить задачу</a>
+<div class="err" id="err">Браузер не поддерживает WebGL — здесь будет неподвижная картинка.</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const STEP = { phrase: 'Разобраться, почему сайт тормозит', caption: 'Разработка' };
+const FACE_TEXTS = [ 'Выяснить, какой вариант стоит выбрать', STEP.phrase, 'Превратить идею в понятный интерфейс', 'Починить то, что перестало работать' ];
+
+const canvas = document.getElementById('gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+catch (e) { document.getElementById('err').style.display = 'flex'; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x06051a);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+camera.position.set(0, 0, 11);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+// окружение для отражений: тёмная «студия» с большими индиговыми окнами и тонкими белыми полосами — как у Metalab
+function studio() {
+  const env = new THREE.Scene(); env.background = new THREE.Color(0x000000);
+  const panel = (w, h, color, k, pos, look) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(...pos); m.lookAt(...look); env.add(m);
+  };
+  panel(14, 10, 0x3a22ff, 3.2, [-9, 2, 4], [0, 0, 0]);     // большое индиго слева
+  panel(10, 8, 0x5a2dff, 1.6, [8, -4, 3], [0, 0, 0]);      // фиолетовое снизу справа
+  panel(16, 0.35, 0xffffff, 9, [0, 7, -3], [0, 0, 0]);     // тонкая белая полоса сверху — блик по ребру
+  panel(0.3, 12, 0xffffff, 6, [7, 0, -6], [0, 0, 0]);      // тонкая вертикальная — блик по боковому ребру
+  panel(8, 6, 0x1b3dff, 1.2, [0, -8, 6], [0, 0, 0]);       // синий снизу спереди
+  panel(9, 9, 0x4a2cff, 2.4, [-6, 5, 10], [0, 0, 0]);      // индиго спереди слева сверху — градиент на лицевой грани
+  panel(0.25, 10, 0xffffff, 4, [5, 0, 9], [0, 0, 0]);      // тонкая белая полоса спереди справа — блик на лицевой грани
+  return env;
+}
+scene.environment = pmrem.fromScene(studio(), 0.02).texture;
+
+// материал как у Metalab: тёмный глянец, мягкие скругления, блики по рёбрам
+const mat = new THREE.MeshPhysicalMaterial({
+  color: 0x07051c, metalness: 0.85, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.04,
+  envMapIntensity: 1.0, sheen: 0.25, sheenColor: new THREE.Color(0x3b2bd9),
+});
+const cube = new THREE.Group();
+const body = new THREE.Mesh(new RoundedBoxGeometry(2, 2, 2, 8, 0.22), mat);
+cube.add(body);
+scene.add(cube);
+
+// свет: сильный индиго слева сверху, синий снизу справа, белая контровая линия сзади, тёплый блик
+const key = new THREE.PointLight(0x3a22ff, 140, 30, 1.7); key.position.set(-5, 1.5, 3); scene.add(key);
+const fill = new THREE.PointLight(0x5a3dff, 35, 30, 1.7); fill.position.set(4, -3, 2); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(3, 2, -6); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(0x8f7bff, 0.8); rim2.position.set(-5, -2, -4); scene.add(rim2);
+scene.add(new THREE.AmbientLight(0x120e33, 0.35));
+
+// надписи на гранях
+function faceLabel(text) {
+  const c = document.createElement('canvas'); c.width = c.height = 1024;
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(255,255,255,.92)'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '500 92px "Cormorant Garamond", Georgia, serif';
+  const words = text.split(' '); const lines = []; let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > 760 && line) { lines.push(line); line = w; } else line = t; }
+  lines.push(line);
+  lines.forEach((l, i) => g.fillText(l, 512, 512 + (i - (lines.length - 1) / 2) * 104));
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, depthWrite: false });
+  return new THREE.Mesh(new THREE.PlaneGeometry(1.75, 1.75), m);
+}
+const labels = [];
+const placements = [ [0, 0], [Math.PI / 2, 0], [Math.PI, 0], [-Math.PI / 2, 0] ];
+FACE_TEXTS.forEach((t, i) => {
+  const p = faceLabel(t);
+  const a = placements[i][0];
+  p.position.set(Math.sin(a) * 1.006, 0, Math.cos(a) * 1.006);
+  p.rotation.y = a;
+  cube.add(p); labels.push(p);
+});
+
+// свечение бликов
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.35, 0.5, 0.88);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); composer.setSize(w, h); bloom.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+// состояние, которым управляет переход
+const S = { rx: 0.42, ry: 0.55, scale: 0.85, x: 0, spin: 0.12 };
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  S.ry += S.spin * dt;
+  cube.rotation.set(S.rx, S.ry, 0);
+  cube.scale.setScalar(S.scale);
+  cube.position.x = S.x;
+  key.position.y = 1.5 + Math.sin(now / 2400) * 1.4;   // свет медленно «дышит» — блики скользят по рёбрам
+  composer.render();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function tween(ms, fn) {
+  return new Promise(res => {
+    const t0 = performance.now();
+    const tick = now => { const t = Math.min(1, (now - t0) / ms); fn(ease(t)); t < 1 ? requestAnimationFrame(tick) : res(); };
+    requestAnimationFrame(tick);
+  });
+}
+const lerp = (a, b, t) => a + (b - a) * t;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const phrase = document.getElementById('phrase');
+const caption = document.getElementById('caption');
+const label = labels[1];
+
+function screenRectOf(mesh) {
+  const pts = [[-.875, .875], [.875, .875], [-.875, -.875], [.875, -.875]].map(([x, y]) => {
+    const v = new THREE.Vector3(x, y, 0); mesh.localToWorld(v); v.project(camera);
+    return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight];
+  });
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  return { l: Math.min(...xs), t: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+}
+
+let running = false;
+async function transition() {
+  if (running) return; running = true;
+  phrase.style.opacity = 0; caption.style.opacity = 0; label.material.opacity = 1;
+  Object.assign(S, { rx: 0.42, ry: S.ry % (Math.PI * 2), scale: 0.85, x: 0, spin: 0.12 });
+  await sleep(900);
+
+  // 1. куб поворачивается гранью «Разобраться, почему сайт тормозит» к зрителю и растёт
+  S.spin = 0;
+  const ry0 = S.ry, rx0 = S.rx;
+  let ryT = -Math.PI / 2 + 0.32; while (ryT < ry0 - Math.PI) ryT += Math.PI * 2; while (ryT > ry0 + Math.PI) ryT -= Math.PI * 2;
+  await tween(1600, t => { S.ry = lerp(ry0, ryT, t); S.rx = lerp(rx0, 0.2, t); S.scale = lerp(0.85, 1.35, t); });
+  await sleep(250);
+
+  // 2. фраза отделяется от грани и уходит влево, увеличиваясь; куб в это же время уменьшается
+  cube.updateMatrixWorld(true);
+  const r = screenRectOf(label);
+  const big = Math.max(40, Math.min(84, innerWidth / 16));
+  phrase.style.fontSize = big + 'px'; phrase.style.lineHeight = '1.02';
+  phrase.style.width = Math.min(640, innerWidth * 0.46) + 'px';
+  phrase.textContent = STEP.phrase;
+  const pw = phrase.offsetWidth, ph = phrase.offsetHeight;
+  const s0 = (r.w * 0.78) / pw;
+  const x0 = r.l + r.w / 2 - pw * s0 / 2, y0 = r.t + r.h / 2 - ph * s0 / 2;
+  const x1 = Math.max(40, innerWidth * 0.06), y1 = innerHeight / 2 - ph / 2;
+  S.spin = 0.18;
+  await tween(1500, t => {
+    phrase.style.opacity = Math.min(1, t * 3);
+    label.material.opacity = 1 - Math.min(1, t * 3);
+    phrase.style.transform = `translate(${lerp(x0, x1, t)}px,${lerp(y0, y1, t)}px) scale(${lerp(s0, 1, t)})`;
+    S.scale = lerp(1.35, 0.72, t); S.x = lerp(0, 2.3, t);
+  });
+
+  // 3. фраза замирает — её читают
+  await sleep(2800);
+
+  // 4. крупная фраза сменяется маленькой подписью слева от неё
+  caption.textContent = STEP.caption;
+  caption.style.left = x1 + 'px'; caption.style.top = (y1 - 34) + 'px';
+  await tween(1100, t => {
+    phrase.style.opacity = 1 - t;
+    phrase.style.transform = `translate(${x1}px,${y1 - 8 * t}px) scale(${lerp(1, 0.92, t)})`;
+    caption.style.opacity = t;
+  });
+  running = false;
+}
+document.getElementById('replay').addEventListener('click', transition);
+document.fonts.ready.then(() => { labels.forEach((p, i) => { p.material.map.dispose(); const n = faceLabel(FACE_TEXTS[i]); p.material.map = n.material.map; }); transition(); });
+</script>
+</body>
+</html>

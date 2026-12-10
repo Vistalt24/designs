@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайны — список макетов</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0f);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#9a9aa2);--line:light-dark(#e6e6e6,#26262b);--acc:#e5195e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 8px}
+h2{font-size:20px;margin:40px 0 6px}
+p.lead{color:var(--mute);margin:0 0 8px}
+ul{list-style:none;padding:0;margin:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+li a{color:var(--ink);font-weight:600;font-size:17px;text-decoration:none}
+li a:hover,li a:focus-visible{color:var(--acc);text-decoration:underline}
+li .d{grid-column:1/-1;color:var(--mute);font-size:15px}
+li .t{color:var(--mute);font-size:14px;white-space:nowrap}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--acc);color:#fff;font-size:13px;font-weight:600;vertical-align:2px}
+footer{margin-top:48px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Дизайны</h1>
+<p class="lead">Рабочие макеты. Каждая ссылка открывается прямо в браузере.</p>
+
+<h2>Лендинг (предзаказ 004)</h2>
+<ul>
+<li><a href="landing-004/">Мокап лендинга — светлый</a><span class="t">28.11.2026 · последний <span class="tag">новый</span></span>
+<span class="d">Чёрная заставка с кубом и тремя фразами, затем снизу поднимается белая страница; акцент — малиново-красный из куба. RU / EN / DE.</span></li>
+<li><a href="landing-004-dark/">Мокап лендинга — тёмный</a><span class="t">28.11.2026</span>
+<span class="d">Тот же лендинг целиком в тёмном исполнении.</span></li>
+<li><a href="landing-004-v1/">Мокап лендинга — первая версия</a><span class="t">28.11.2026</span>
+<span class="d">Версия до доработки движения куба и заставки.</span></li>
+</ul>
+
+<h2>Первый экран: куб</h2>
+<ul>
+<li><a href="cube-v3/">Куб v3 — живая геометрия и фразы</a><span class="t">28.11.2026</span>
+<span class="d">Прозрачный куб, внутри которого смещаются плоскости; фраза отделяется от грани и уходит влево.</span></li>
+<li><a href="cube-v2/">Куб v2 — свет и материал</a><span class="t">28.11.2026</span>
+<span class="d">Тёмный глянцевый куб со скруглёнными рёбрами, отражения и блики; один полный переход.</span></li>
+<li><a href="cube-v1/">Куб v1 — первый черновик</a><span class="t">28.11.2026</span>
+<span class="d">Первая проба первого экрана с вращающимся кубом.</span></li>
+</ul>
+
+<footer>Страницы не индексируются поисковыми системами. Нужен современный браузер с WebGL.</footer>
+</main>
+</body>
+</html>

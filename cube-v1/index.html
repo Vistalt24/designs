@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Предзаказ 004 — черновик первого экрана (куб)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(ellipse at 50% 50%, #0c0f18 0%, #04050a 70%);
+    color: #F4F5F7; font: 16px/24px "Segoe UI", Inter, Arial, sans-serif; overflow: hidden;
+  }
+  header { position: fixed; top: 28px; left: 40px; right: 40px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+  .brand { font-weight: 600; letter-spacing: .2px; }
+  .lead { position: fixed; left: 40px; bottom: 40px; max-width: 460px; color: #A9AFBA; z-index: 5; }
+  .lead b { color: #F4F5F7; font-weight: 600; }
+  .cta { position: fixed; right: 40px; bottom: 40px; z-index: 5; display: inline-flex; align-items: center; height: 44px; padding: 0 20px;
+         border-radius: 8px; background: #D4FF3A; color: #0B0D10; font-weight: 600; text-decoration: none; }
+  .lang { color: #A9AFBA; font-size: 14px; }
+  .lang b { color: #F4F5F7; font-weight: 500; }
+
+  .stage { position: fixed; inset: 0; perspective: 1400px; }
+  .holder { position: absolute; left: 50%; top: 50%; width: 0; height: 0; will-change: transform; }
+  .cube { position: absolute; width: 260px; height: 260px; left: -130px; top: -130px; transform-style: preserve-3d; will-change: transform; }
+  .face {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 28px; text-align: center;
+    border: 1.5px solid rgba(255,255,255,.55); border-radius: 6px;
+    font-size: 17px; line-height: 23px; font-weight: 500; color: rgba(255,255,255,.92);
+    box-shadow: inset 0 0 60px rgba(255,255,255,.08), 0 0 30px rgba(120,120,255,.15);
+    backface-visibility: visible;
+  }
+  .f0 { transform: rotateY(0deg)   translateZ(130px); background: linear-gradient(135deg, rgba(229,57,70,.55), rgba(120,40,160,.35)); }
+  .f1 { transform: rotateY(90deg)  translateZ(130px); background: linear-gradient(135deg, rgba(40,90,255,.55), rgba(40,200,220,.30)); }
+  .f2 { transform: rotateY(180deg) translateZ(130px); background: linear-gradient(135deg, rgba(150,60,230,.55), rgba(229,57,140,.30)); }
+  .f3 { transform: rotateY(-90deg) translateZ(130px); background: linear-gradient(135deg, rgba(30,200,150,.45), rgba(40,90,255,.35)); }
+  .f4 { transform: rotateX(90deg)  translateZ(130px); background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(120,120,255,.25)); }
+  .f5 { transform: rotateX(-90deg) translateZ(130px); background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(229,57,70,.25)); }
+  .face .txt { transition: opacity .3s; }
+
+  .phrase {
+    position: fixed; left: 0; top: 0; z-index: 4; pointer-events: none; opacity: 0;
+    font-weight: 600; letter-spacing: -.5px; color: #FFFFFF; transform-origin: 0 50%;
+    text-shadow: 0 2px 30px rgba(0,0,0,.6); will-change: transform, opacity;
+  }
+  .phrase small { display: block; font-size: .32em; line-height: 1.4; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: #D4FF3A; margin-bottom: .3em; }
+  .note { position: fixed; top: 64px; left: 40px; font-size: 12px; color: #6b7280; z-index: 5; }
+  @media (prefers-reduced-motion: reduce) { .note::after { content: " · у вас включено «меньше движения» — анимация всё равно показана для черновика"; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Quartet · бюро</div>
+  <div class="lang"><b>RU</b> · EN · DE</div>
+</header>
+<div class="note">Черновик анимации для Owner · предзаказ 004 · без роликов, только движение и фразы</div>
+
+<div class="stage"><div class="holder" id="holder"><div class="cube" id="cube">
+  <div class="face f0"><span class="txt"></span></div>
+  <div class="face f1"><span class="txt"></span></div>
+  <div class="face f2"><span class="txt"></span></div>
+  <div class="face f3"><span class="txt"></span></div>
+  <div class="face f4"></div>
+  <div class="face f5"></div>
+</div></div></div>
+
+<div class="phrase" id="phrase"></div>
+
+<p class="lead"><b>Приходите со своей задачей — мы найдём решение.</b><br>Код, исследование или дизайн — неважно, с чего начать.</p>
+<a class="cta" href="#">Обсудить задачу</a>
+
+<script>
+const PHRASES = [
+  { tag: 'код',          text: 'Починить то, что перестало работать' },
+  { tag: 'исследования', text: 'Выяснить, какой вариант стоит выбрать' },
+  { tag: 'дизайн',       text: 'Превратить идею в понятный интерфейс' },
+];
+const cube = document.getElementById('cube');
+const holder = document.getElementById('holder');
+const phrase = document.getElementById('phrase');
+const faces = [...cube.querySelectorAll('.face')].slice(0, 4);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const ease = 'cubic-bezier(.65,0,.35,1)';
+
+let angle = 30, tilt = -18;
+function cubeT(a, t) { return `rotateX(${t}deg) rotateY(${a}deg)`; }
+cube.style.transform = cubeT(angle, tilt);
+holder.style.transform = 'translate(0,0) scale(.8)';
+
+function anim(el, frames, ms) { return el.animate(frames, { duration: ms, easing: ease, fill: 'forwards' }).finished; }
+
+async function step(k) {
+  const p = PHRASES[(k - 1) % PHRASES.length];
+  const faceIdx = k % 4;
+  faces[faceIdx].querySelector('.txt').textContent = p.text;
+  faces[faceIdx].querySelector('.txt').style.opacity = 1;
+
+  // 1. поворот к нужной грани + рост куба
+  const from = angle, to = -90 * k + 24;   // грань к зрителю, но под углом — видно, что это куб
+  angle = to + 40;                          // пока фраза висит, куб медленно доворачивается
+  await Promise.all([
+    anim(cube, [{ transform: cubeT(from, -18) }, { transform: cubeT(to, -16) }], 1400),
+    anim(holder, [{ transform: 'translate(0,0) scale(.8)' }, { transform: 'translate(0,0) scale(1.25)' }], 1400),
+  ]);
+  await sleep(250);
+
+  // 2. надпись отделяется от грани и уходит в сторону; в тот же момент куб уменьшается
+  const r = faces[faceIdx].getBoundingClientRect();
+  const big = Math.min(64, window.innerWidth / 18);
+  phrase.innerHTML = `<small>${p.tag}</small>${p.text}`;
+  phrase.style.fontSize = big + 'px';
+  phrase.style.lineHeight = '1.12';
+  phrase.style.width = Math.min(620, window.innerWidth * 0.44) + 'px';
+  const pw = phrase.offsetWidth, ph = phrase.offsetHeight;
+  const startScale = 17 / big;
+  const sx = r.left + r.width / 2 - (pw * startScale) / 2, sy = r.top + r.height / 2 - (ph * startScale) / 2;
+  const tx = window.innerWidth * 0.48, ty = window.innerHeight / 2 - ph / 2;
+  faces[faceIdx].querySelector('.txt').style.opacity = 0;
+  await Promise.all([
+    anim(phrase, [
+      { opacity: 1, transform: `translate(${sx}px,${sy}px) scale(${startScale})` },
+      { opacity: 1, transform: `translate(${tx}px,${ty}px) scale(1)` }], 1300),
+    anim(holder, [{ transform: 'translate(0,0) scale(1.25)' }, { transform: `translate(${-window.innerWidth * 0.2}px,0) scale(.55)` }], 1300),
+  ]);
+
+  // 3. фраза замирает, чтобы её прочитали; куб тем временем медленно вращается
+  cube.animate([{ transform: cubeT(to, -16) }, { transform: cubeT(to + 40, -22) }], { duration: 4100, easing: 'linear', fill: 'forwards' });
+  await sleep(3200);
+
+  // 4. фраза уходит, куб возвращается к центру — следующий поворот
+  await Promise.all([
+    anim(phrase, [{ opacity: 1, transform: `translate(${tx}px,${ty}px) scale(1)` }, { opacity: 0, transform: `translate(${tx + 40}px,${ty}px) scale(1)` }], 600),
+    anim(holder, [{ transform: `translate(${-window.innerWidth * 0.2}px,0) scale(.55)` }, { transform: 'translate(0,0) scale(.8)' }], 900),
+  ]);
+}
+
+(async () => {
+  await sleep(600);
+  for (let k = 1; ; k++) await step(k);
+})();
+</script>
+</body>
+</html>
