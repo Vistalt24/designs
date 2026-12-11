@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('quartet.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="brandbook.css">
+<title>Макет 036 · Развитие → Инструменты · Quartet 4</title>
+<style>
+:root {
+  --bg: var(--q-bg-page);
+  --card: var(--q-bg-surface);
+  --soft: var(--q-bg-subtle);
+  --line: var(--q-border-default);
+  --line-strong: var(--q-border-strong);
+  --ink: var(--q-text-primary);
+  --muted: var(--q-text-secondary);
+  --disabled: var(--q-text-disabled);
+  --accent: var(--q-accent-primary);
+  --accent-ink: var(--q-text-on-accent);
+  --accent-hover: var(--q-accent-hover);
+  --accent-subtle: var(--q-accent-subtle);
+  --accent-focus: var(--q-accent-focus);
+  --waiting: var(--q-status-waiting-fg);
+  --waiting-bg: var(--q-status-waiting-bg);
+  --waiting-surface: var(--q-status-waiting-surface);
+  --done: var(--q-status-done-fg);
+  --done-bg: var(--q-status-done-bg);
+  --ai: var(--q-status-in-progress-fg);
+  --ai-bg: var(--q-status-in-progress-bg);
+  --idle: var(--q-status-not-started-fg);
+  --idle-bg: var(--q-status-not-started-bg);
+  --error: var(--q-status-error-fg);
+  --error-bg: var(--q-status-error-bg);
+  --font: var(--q-font);
+  --mono: var(--q-font-mono);
+  --r-sm: var(--q-radius-sm);
+  --r-control: var(--q-radius-control);
+  --r-card: var(--q-radius-card);
+  --r-panel: var(--q-radius-panel);
+  --r-pill: var(--q-radius-pill);
+}
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/22px var(--font); overflow-x: hidden; }
+.shell { display: flex; height: 100vh; min-height: 100vh; overflow: hidden; }
+.content { flex: 1; min-width: 0; height: 100vh; overflow-y: auto; overflow-x: hidden; scroll-padding-top: var(--sticky-h, 0px); --pad-top: 20px; padding: var(--pad-top) 24px 40px; }
+.page-wrap { width: 100%; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.page-sticky { position: sticky; top: 0; top: calc(-1 * var(--pad-top, 20px)); z-index: 20; box-sizing: border-box; width: 100%;
+  margin-top: -20px; margin-top: calc(-1 * var(--pad-top, 20px));
+  background: var(--bg);
+  padding-top: 20px; padding-top: var(--pad-top, 20px); padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 16px -12px rgba(0,0,0,.28);
+  display: flex; flex-direction: column; gap: 12px; }
+.crumb { font-size: 14px; line-height: 22px; }
+.crumb a { color: var(--accent); text-decoration: none; }
+.crumb a:hover { text-decoration: underline; }
+.crumb .sep { color: var(--muted); margin: 0 6px; }
+.head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.head .grow { flex: 1 1 320px; min-width: 0; }
+h1 { font: 600 28px/36px var(--font); margin: 0; letter-spacing: -.4px; }
+h2 { font: 600 18px/26px var(--font); margin: 0 0 8px; }
+h3 { font: 600 15px/22px var(--font); margin: 0 0 8px; }
+.meta { color: var(--muted); font: 400 13px/22px var(--font); }
+.note { color: var(--muted); font-size: 14px; line-height: 22px; margin: 4px 0 0; max-width: 78ch; }
+.mono { font: var(--q-mono); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-panel); min-width: 0; }
+.pad { padding: 16px; }
+.stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; min-width: 0; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row.wrap { flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.lbls { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.steps > div { padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--card); cursor: pointer; font-size: 14px; line-height: 22px; font-weight: 400; white-space: nowrap; user-select: none; }
+.steps > div:hover { background: var(--soft); }
+.steps > div.sel { background: var(--accent-subtle); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.steps > div:focus-visible, .btn:focus-visible, .chip:focus-visible, .skill:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 2px; }
+.steps .cnt { display: inline-block; min-width: 20px; padding: 0 4px; margin-left: 4px; border-radius: var(--r-pill); font-family: var(--font); font-size: 11px; line-height: 16px; background: var(--soft); color: var(--muted); text-align: center; }
+.steps > div.sel .cnt { background: var(--accent); color: var(--accent-ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.chip { font: inherit; font-size: 13px; line-height: 22px; padding: 4px 12px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.chip:hover { border-color: var(--line-strong); }
+.chip.on { background: var(--accent-subtle); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.pill { display: inline-block; font: var(--q-label); padding: 1px 8px; border-radius: var(--r-pill); border: 1px solid var(--line); white-space: nowrap; background: var(--soft); color: #4b5563; }
+:root[data-theme="dark"] .pill { color: var(--muted); }
+.pill.wait { background: var(--waiting-bg); color: var(--waiting); border-color: var(--waiting); }
+.pill.ok { background: var(--done-bg); color: var(--done); border-color: transparent; }
+.pill.ai { background: var(--ai-bg); color: var(--ai); border-color: transparent; }
+.pill.idle { background: var(--idle-bg); color: var(--idle); }
+.pill.err { background: var(--error-bg); color: var(--error); border-color: transparent; }
+.btn { font: 500 14px/20px var(--font); padding: 8px 16px; border-radius: var(--r-control); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; }
+.btn:hover { background: var(--soft); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.sm { font-size: 13px; line-height: 20px; padding: 4px 12px; }
+.btn:disabled { background: var(--soft); border-color: var(--line); color: var(--disabled); cursor: not-allowed; }
+.linklike { font: inherit; font-size: 14px; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label, .field .label { font-size: 13px; line-height: 22px; color: var(--muted); }
+.inp, textarea.inp, select.inp { font: inherit; font-size: 14px; line-height: 22px; width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--card); color: var(--ink); }
+textarea.inp { resize: vertical; min-height: 56px; }
+.inp:focus, textarea.inp:focus, select.inp:focus { outline: 2px solid var(--accent-focus); outline-offset: 1px; border-color: var(--accent); }
+.filters { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filter-label { min-width: 120px; color: var(--muted); font-size: 13px; line-height: 22px; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
+.skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 16px; min-width: 0; cursor: pointer; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.skill:hover { border-color: var(--accent); }
+.skill .title { font-weight: 600; font-size: 14px; line-height: 22px; }
+.skill .preview { font-size: 14px; line-height: 22px; }
+.rule-line { font-size: 14px; line-height: 22px; }
+.excl { border-left: 3px solid var(--idle); padding: 4px 0 4px 12px; font-size: 14px; line-height: 22px; }
+.hist { border-left: 3px solid var(--line-strong); padding: 4px 0 4px 12px; font-size: 14px; line-height: 22px; }
+.source-box { border: 1px solid var(--line); border-radius: var(--r-card); padding: 12px; background: var(--soft); display: flex; flex-direction: column; gap: 4px; }
+.quote { font-size: 14px; line-height: 22px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.actions .btn { flex: 1 1 0; }
+.editor { border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.empty { color: var(--muted); font-size: 14px; line-height: 22px; padding: 12px 0; }
+.soon { border: 1px dashed var(--line-strong); border-radius: var(--r-panel); background: var(--soft); color: var(--muted); padding: 24px; font-size: 14px; line-height: 22px; }
+.task-skills { display: flex; flex-direction: column; gap: 8px; }
+.task-skill { border: 1px solid var(--line); border-radius: var(--r-card); padding: 8px 12px; }
+.checker { border: 1px solid var(--ai); background: var(--ai-bg); color: var(--ai); border-radius: var(--r-card); padding: 12px; font: 400 13px/16px var(--mono); }
+.goal { border: 1px solid var(--waiting); background: var(--waiting-bg); color: var(--waiting); border-radius: var(--r-card); padding: 8px 12px; font-size: 13px; }
+.tablewrap { overflow-x: auto; margin-top: 12px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th { text-align: left; font-weight: 400; font-size: 13px; color: var(--muted); padding: 8px; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.tbl td.num { font-family: var(--mono); font-size: 12px; }
+.tbl td.low, .tbl td.low b { color: var(--error); font-weight: 600; }
+.remark { border: 1px solid var(--line); border-radius: var(--r-card); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.flash { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) {
+  html { scroll-padding-top: var(--sticky-h, 0px); }
+  .shell { flex-direction: column; height: auto; overflow: visible; }
+  .content { height: auto; overflow: visible; padding: 20px 16px 40px; }
+  h1 { font-size: 20px; line-height: 28px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .steps > div { flex: 1 1 40%; white-space: normal; }
+  .filter-label { min-width: 0; width: 100%; }
+  .skills-grid { grid-template-columns: 1fr; }
+}
+</style>
+<style>
+:root { --bg:var(--q-bg-page); --card:var(--q-bg-surface); --soft:var(--q-bg-subtle); --line:var(--q-border-default);
+  --ink:var(--q-text-primary); --muted:var(--q-text-secondary); --acc:var(--q-accent-primary); --accs:var(--q-accent-subtle);
+  --ok:var(--q-status-done-fg); --wait:var(--q-status-waiting-fg); --err:var(--q-status-error-fg); --prog:var(--q-status-in-progress-fg); }
+* { box-sizing:border-box; } h2 { font-size:17px; margin:0 0 10px; } h3 { font-size:15px; margin:0; }
+.meta { color:var(--muted); font-size:13px; }
+.note { background:var(--q-status-waiting-surface); border:1px dashed var(--wait); border-radius:10px; padding:10px 14px; margin:12px 0 18px; font-size:13px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.cols { display:grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap:20px; align-items:start; margin-top:14px; }
+@media (max-width:1100px) { .cols { grid-template-columns:1fr; } }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px; }
+.chip { font-size:12px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+.chip.on { background:var(--accs); border-color:var(--acc); color:var(--acc); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+.tool { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:5px; }
+.tool.sel { border-color:var(--acc); box-shadow:0 0 0 1px var(--acc) inset; }
+.tool .top { display:flex; justify-content:space-between; gap:8px; align-items:center; }
+.badge { font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; }
+.b-ok { color:var(--ok); } .b-test { color:var(--prog); } .b-no { color:var(--muted); } .b-wait { color:var(--wait); }
+.kv { font-size:12px; color:var(--muted); } .kv b { color:var(--ink); font-weight:500; }
+.tool label { font-size:13px; display:flex; gap:6px; align-items:center; cursor:pointer; margin-top:2px; }
+.tool details { font-size:12px; } .tool details summary { cursor:pointer; color:var(--acc); }
+.tool details li { margin:3px 0; }
+.btn { font:inherit; font-size:13px; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+.btn.pri { background:var(--acc); border-color:var(--acc); color:var(--q-text-on-accent); }
+.btn.sm { padding:2px 8px; font-size:12px; }
+.chain { display:flex; flex-direction:column; gap:0; margin:8px 0; }
+.link { display:flex; align-items:center; gap:8px; padding:6px 8px; border:1px solid var(--line); border-radius:10px; background:var(--soft); }
+.link .n { font-weight:600; flex:1; } .link .pl { font-size:11px; color:var(--muted); }
+.seam { margin:0 0 0 22px; padding:4px 0 4px 14px; border-left:2px solid var(--acc); font-size:12px; color:var(--muted); }
+.seam b { color:var(--ink); font-weight:500; }
+.seam.empty { border-left-style:dashed; border-left-color:var(--wait); }
+.aff { font-size:12px; margin:8px 0; padding:6px 10px; border:1px dashed var(--prog); border-radius:10px; color:var(--prog); }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+select, input[type=text] { font:inherit; font-size:13px; padding:5px 8px; border:1px solid var(--q-border-input); border-radius:8px; background:var(--card); color:var(--ink); }
+input[type=text] { flex:1; min-width:180px; }
+.res h3 { margin:16px 0 6px; font-size:14px; }
+.item { border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin:6px 0; font-size:13px; background:var(--card); }
+.item .src { font-size:11px; margin-left:6px; }
+.src.ours { color:var(--ok); } .src.open { color:var(--prog); } .src.old { color:var(--wait); }
+.item .why { color:var(--muted); font-size:12px; margin-top:3px; }
+.cost { font-size:12px; color:var(--muted); border-top:1px solid var(--line); margin-top:14px; padding-top:8px; }
+.hide { display:none; }
+.legend { font-size:12px; color:var(--muted); margin-top:6px; }
+</style></head>
+<body>
+<div class="shell">
+<aside id="menu007"></aside>
+<script src="menu.js"></script>
+<main class="content"><div class="page-wrap">
+  <div class="page-sticky">
+    <div class="crumb">Развитие → Инструменты</div>
+    <div class="head"><div class="grow"><h1>Инструменты</h1>
+      <div class="meta">Что у нас подключено и что мы знаем о работе инструментов вместе. Слева карточки, справа — цепочка заказчика.</div></div></div>
+  </div>
+  <div class="note"><b>Макет 036, пункт 3.5</b> — вкладка внутри основной панели, новый пункт меню «Развитие → Инструменты».
+    Состояние инструментов — настоящее (реестр 036, 11.12). Записи опыта в справке — <b>примеры для макета</b>: настоящие появятся
+    после пунктов 6.3, 3.4 и 5.7. Кнопки работают: отметьте инструменты, поменяйте порядок ↑ ↓, нажмите «Собрать».</div>
+  <div class="cols">
+  <section>
+    <h2>Карточки инструментов</h2>
+    <div class="chips" id="cats"></div>
+    <div class="grid" id="tools"></div>
+  </section>
+
+  <section class="card">
+    <h2>Конструктор цепочки</h2>
+    <div class="row"><span class="meta">Дело:</span>
+      <select><option>Пример: «Покупки есть, а в Google Ads конверсий нет»</option><option>— новое дело —</option></select></div>
+    <div class="meta">Порядок звеньев предлагается по местам из реестра. Поправьте стрелками ↑ ↓, если у заказчика иначе.</div>
+    <div class="chain" id="chain"></div>
+    <div id="affects"></div>
+    <div class="row"><button class="btn sm" id="addlink">+ связь между несоседними звеньями</button></div>
+    <div id="extra" class="legend"></div>
+    <div class="row"><span class="meta">Где видна беда:</span><select id="where"></select>
+      <span class="meta">какого вида:</span>
+      <select id="kind"><option>нет данных</option><option>дубли</option><option>неверное значение</option><option>задержка</option></select></div>
+    <div class="row"><input type="text" placeholder="Жалоба словами заказчика (для человека)" value="Покупки проходят, а в Google Ads конверсий нет"></div>
+    <div class="row"><button class="btn pri" id="build">Собрать</button><button class="btn">Сохранить к делу</button>
+      <span class="meta">сохраняются инструменты, порядок, связи, жалоба и справка</span></div>
+
+    <div class="res hide" id="res">
+      <h3>Справка по цепочке <span class="meta">· 31 строка из 40 · собрано за 0,2 с</span></h3>
+      <div class="meta">Подсказывает, что проверить, а не что исправить. Зелёное — наша практика, синее — открытые источники.</div>
+
+      <h3>Возможные причины (по месту жалобы)</h3>
+      <div class="item">Импорт конверсии из GA4 в Ads не настроен или конверсия не «основная» <span class="src ours">наша практика · 11.12</span>
+        <div class="why">Причина: GA4 → проявляется: Google Ads · вид: нет данных · проверка: статус конверсии в Ads, раздел «Цели»</div></div>
+      <div class="item">Тег покупки в GTM срабатывает не на той странице: условие на URL «спасибо», а оплата Stripe возвращает на другой адрес <span class="src open">открытый источник · 3 ссылки</span>
+        <div class="why">Причина: GTM → проявляется: GA4, Google Ads · вид: нет данных · проверка: предпросмотр GTM на возврате из Stripe</div></div>
+      <div class="item">Покупатель не вернулся со страницы оплаты — событие покупки не отправлено <span class="src ours">наша практика · 04.12</span>
+        <div class="why">Причина: Stripe → проявляется: GA4 · вид: часть покупок пропадает · проверка: число заказов WooCommerce против purchase в GA4 за день</div></div>
+      <div class="item">Баннер согласия режет часть событий до выбора посетителя <span class="src old">открытый источник · проверено 4 мес. назад — перепроверить</span>
+        <div class="why">Причина: Cookiebot → проявляется: GA4, Ads · вид: неверное значение (меньше) · перепроверка: 1 минута — тестовый заказ с отказом от cookies</div></div>
+
+      <h3>Тупики</h3>
+      <div class="item">Ждать отчёт GA4 «Конверсии» — данные приходят через часы; смотреть realtime и DebugView <span class="src ours">наша практика</span></div>
+      <div class="item">Проверять в автоматическом браузере без обычного User-Agent — GA4 отбрасывает как бота <span class="src ours">наша практика · 11.12</span></div>
+
+      <h3>Проверка всей цепочки в конце</h3>
+      <div class="item">Тестовый заказ → номер заказа и сумма в dataLayer → тег в предпросмотре GTM → событие в DebugView → конверсия в Ads. Если исправили одно звено — пройти цепочку заново: причин может быть две.</div>
+
+      <h3>Опыта нет</h3>
+      <div class="item">Стык <b>WooCommerce → Stripe</b>: записей нет. <span class="src open">Восполняется автоматически (Helper, дешёвая модель) · ~3 мин</span></div>
+
+      <div class="cost">Затраты по этой цепочке: восполнение — 1 задание Helper, ≈ $0,02 и 18 тыс. токенов; дело со справкой — считается при работе.</div>
+    </div>
+  </section>
+  </div>
+
+</div></main></div>
+<script>
+const TOOLS = [
+ ['WordPress','Сайты','сайт','ok','подключён'],['Webflow','Сайты','сайт','no','нет'],['Tilda','Сайты','сайт','no','нет'],
+ ['WooCommerce','Магазины','магазин','ok','подключён'],['Shopify','Магазины','магазин','no','нет'],
+ ['Contact Form 7','Формы','формы','no','нет'],['Tally','Формы','формы','no','нет'],
+ ['Stripe','Платежи','оплата','test','тестовый режим'],['PayPal','Платежи','оплата','test','тестовый режим'],
+ ['Google Tag Manager','Теги','теги','ok','подключён'],['Meta Pixel / CAPI','Теги','теги','wait','приостановлен'],
+ ['Google Analytics 4','Аналитика','аналитика','ok','подключён'],
+ ['Google Ads','Реклама','реклама','test','тестовый аккаунт'],
+ ['Search Console','Индексация','индексация','ok','подключён'],['Bing Webmaster Tools','Индексация','индексация','no','нет'],
+ ['Google Merchant Center','Фиды','фиды','ok','подключён'],
+ ['Cookiebot','Cookies','влияет на: теги, аналитику, рекламу','no','нет'],['CookieYes','Cookies','влияет на: теги, аналитику, рекламу','no','нет'],
+ ['HubSpot','CRM','CRM','no','нет'],['Brevo','Email','почта','no','нет'],
+ ['PageSpeed / Lighthouse','Скорость','проверка','ok','подключён'],['Chrome DevTools','Диагностика','проверка','ok','подключён']
+];
+const SETUP = {
+ 'Search Console':['Сервисный аккаунт добавить нельзя (ошибка Google) — обход через Site Verification API · 11.12'],
+ 'Google Ads':['Дочерний аккаунт создаётся только с правами администратора · 11.12'],
+ 'Google Merchant Center':['«Стандартный» доступ — не только чтение: читатель мог писать · 11.12','Тестовый аккаунт не работает через API, пока не приняты условия · 11.12'],
+ 'Google Analytics 4':['Визиты автоматического браузера отбрасываются как боты — нужен обычный User-Agent · 11.12']
+};
+const ORDER = ['сайт','магазин','формы','оплата','теги','аналитика','реклама','индексация','фиды','CRM','почта','проверка'];
+let sel = ['WooCommerce','Stripe','Google Tag Manager','Google Analytics 4','Google Ads','Cookiebot'];
+let cat = 'Все';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byName = n => TOOLS.find(t => t[0] === n);
+const affects = t => t[2].startsWith('влияет');
+function rank(n){ const t = byName(n); const i = ORDER.indexOf(t[2]); return i < 0 ? 99 : i; }
+function cats(){
+  const cs = ['Все', ...new Set(TOOLS.map(t => t[1]))];
+  document.getElementById('cats').innerHTML = cs.map(c => `<button class="chip${c===cat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function tools(){
+  const cls = {ok:'b-ok',test:'b-test',no:'b-no',wait:'b-wait'};
+  document.getElementById('tools').innerHTML = TOOLS.filter(t => cat==='Все' || t[1]===cat).map(t => {
+    const s = SETUP[t[0]] || [];
+    return `<div class="tool${sel.includes(t[0])?' sel':''}"><div class="top"><h3>${esc(t[0])}</h3><span class="badge ${cls[t[3]]}">${esc(t[4])}</span></div>
+      <div class="kv">${esc(t[1])} · ${affects(t)?'<b>'+esc(t[2])+'</b>':'место: <b>'+esc(t[2])+'</b>'}</div>
+      ${s.length?`<details><summary>Подключение: ${s.length} ${s.length>1?'записи':'запись'}</summary><ul>${s.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></details>`:''}
+      <label><input type="checkbox" data-t="${esc(t[0])}" ${sel.includes(t[0])?'checked':''}> в цепочку</label></div>`;
+  }).join('');
+}
+const SEAMS = {
+ 'WooCommerce→Stripe':null,
+ 'Stripe→Google Tag Manager':'возврат со страницы оплаты на «спасибо»: dataLayer — событие purchase, номер заказа, сумма, валюта',
+ 'Google Tag Manager→Google Analytics 4':'предпросмотр GTM: тег покупки сработал → DebugView: purchase с теми же параметрами',
+ 'Google Analytics 4→Google Ads':'импорт конверсии: статус в Ads «Цели», конверсия основная',
+ 'WooCommerce→Google Tag Manager':'dataLayer на странице «спасибо»: purchase, номер заказа, сумма, валюта'
+};
+function chain(){
+  const main = sel.filter(n => !affects(byName(n))).sort((a,b) => (window.manual||{})[a]!==undefined ? 0 : rank(a)-rank(b));
+  if (window.manual) main.sort((a,b) => window.manual.indexOf(a) - window.manual.indexOf(b));
+  window.cur = main;
+  let h = '';
+  main.forEach((n,i) => {
+    h += `<div class="link"><span class="n">${i+1}. ${esc(n)}</span><span class="pl">${esc(byName(n)[2])}</span>
+      <button class="btn sm" data-up="${i}" ${i?'':'disabled'}>↑</button><button class="btn sm" data-dn="${i}" ${i<main.length-1?'':'disabled'}>↓</button></div>`;
+    if (i < main.length-1){
+      const k = n+'→'+main[i+1], v = SEAMS[k];
+      h += v===undefined || v===null
+        ? `<div class="seam empty">стык ${esc(n)} → ${esc(main[i+1])}: <b>опыта нет</b> — восполнится автоматически</div>`
+        : `<div class="seam">контрольная точка: <b>${esc(v)}</b></div>`;
+    }
+  });
+  document.getElementById('chain').innerHTML = h || '<div class="meta">Отметьте инструменты слева.</div>';
+  const af = sel.filter(n => affects(byName(n)));
+  document.getElementById('affects').innerHTML = af.map(n => `<div class="aff">${esc(n)} — влияет на всю цепочку (теги, аналитика, реклама)</div>`).join('');
+  document.getElementById('where').innerHTML = main.map(n => `<option${n==='Google Ads'?' selected':''}>${esc(n)}</option>`).join('');
+}
+function all(){ cats(); tools(); chain(); }
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset.c){ cat = t.dataset.c; cats(); tools(); }
+  if (t.dataset.t !== undefined && t.type === 'checkbox'){
+    const n = t.dataset.t; sel = t.checked ? [...sel, n] : sel.filter(x => x !== n);
+    if (window.manual) window.manual = t.checked ? [...window.manual, n] : window.manual.filter(x => x !== n);
+    tools(); chain(); document.getElementById('res').classList.add('hide');
+  }
+  if (t.dataset.up !== undefined || t.dataset.dn !== undefined){
+    const m = [...window.cur], i = +(t.dataset.up ?? t.dataset.dn), j = t.dataset.up !== undefined ? i-1 : i+1;
+    [m[i], m[j]] = [m[j], m[i]]; window.manual = m; chain();
+  }
+  if (t.id === 'addlink'){
+    document.getElementById('extra').innerHTML = 'Добавлена связь: <b>Stripe → Google Analytics 4</b> (серверная отправка покупки по уведомлению об оплате) · <a href="#" onclick="this.parentNode.innerHTML=\'\';return false">убрать</a>';
+  }
+  if (t.id === 'build'){ document.getElementById('res').classList.remove('hide'); document.getElementById('res').scrollIntoView({behavior:'smooth'}); }
+});
+all();
+</script>
+</body></html>
