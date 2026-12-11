@@ -175,6 +175,7 @@ textarea { width:100%; min-height:58px; resize:vertical; }
 .seam:hover { background:var(--soft); }
 .seam.sel { background:var(--accs); color:var(--acc); font-weight:500; }
 .seam.unk { border-left-style:dashed; border-left-color:var(--wait); }
+.seam b { color:var(--ink); font-weight:500; }
 .aff { display:flex; gap:8px; align-items:center; font-size:13px; margin:6px 0; padding:6px 10px; border:1px dashed var(--prog); border-radius:10px; cursor:pointer; }
 .aff.sel { background:var(--accs); }
 .chips { display:flex; flex-wrap:wrap; gap:6px; }
@@ -206,14 +207,14 @@ textarea { width:100%; min-height:58px; resize:vertical; }
   </div>
   <div class="note"><b>Макет 036, пункт 3.5, вариант 3 (по схеме Owner 11.12).</b> Записи библиотеки — <b>примеры для макета</b>, состояние
     инструментов — настоящее. Нажмите звено, стык или удерживайте Ctrl/⌘ для нескольких звеньев — библиотека справа обновится сразу.
-    «Вся цепочка» — всё по цепочке. Пустая ячейка: нажмите её и выберите инструмент сверху справа (или перетащите).</div>
+    «Вся цепочка» — всё по цепочке. Пустая ячейка: нажмите её и выберите инструмент сверху справа (или перетащите). На стыках — контрольная точка: цепочку можно проверять делением пополам.</div>
 
   <div class="cols">
   <section class="card">
     <h2>Рабочая цепочка</h2>
     <label class="meta" for="task">Задание заказчика</label>
     <textarea id="task">Покупки в магазине проходят, но конверсии в Google Ads не видны. WordPress + WooCommerce, оплата Stripe, теги через GTM, GA4.</textarea>
-    <div class="row"><button class="btn sm" id="auto">Автозаполнение из задания</button>
+    <div class="row"><button class="btn sm" id="auto">Автозаполнение из задания</button><button class="btn sm" id="site">Определить по сайту</button>
       <span class="meta">Жалоба видна в:</span><select id="where"></select></div>
     <div class="row"><button class="btn sm" id="whole">Вся цепочка</button><span class="meta" id="selinfo"></span></div>
     <div id="chain"></div>
@@ -258,6 +259,8 @@ const tool = n => TOOLS.find(t => t[0] === n);
 const R = [
  {t:['WordPress'],g:'контрольные точки',src:'open',x:'Страница «спасибо за заказ» существует и не кэшируется плагином кэша',w:'проверка: открыть после тестового заказа, обновить — содержимое своё'},
  {t:['WordPress','WooCommerce'],g:'неисправности',src:'open',x:'Плагин кэша отдаёт «спасибо» из кэша — событие покупки не того заказа или повтор',w:'причина: Сайт → проявляется: Аналитика · дубли/неверное значение'},
+ {t:['WordPress','WooCommerce'],g:'контрольные точки',src:'ours',x:'Заказ создан и открылась страница «спасибо» со своим номером заказа',w:'наша практика 11.12 · стенд'},
+ {t:['WooCommerce','Stripe'],g:'контрольные точки',src:'ours',x:'Тестовая оплата Stripe → заказ в WooCommerce в статусе «в обработке», в Stripe платёж succeeded',w:'наша практика 11.12 · стенд'},
  {t:['WooCommerce'],g:'контрольные точки',src:'ours',x:'dataLayer на «спасибо»: purchase, номер заказа, сумма, валюта',w:'наша практика 11.12 · протокол №2'},
  {t:['WooCommerce','Google Tag Manager'],g:'неисправности',src:'ours',x:'Имя события в dataLayer не совпадает с триггером GTM',w:'причина: Теги → проявляется: Аналитика, Реклама · нет данных'},
  {t:['WooCommerce','Stripe'],g:'неисправности',src:'ours',x:'Покупатель не вернулся со страницы оплаты — покупка не отправлена',w:'причина: Оплата → проявляется: Аналитика · часть покупок пропадает',k:1},
@@ -306,7 +309,8 @@ function renderChain(){
       const a = c[1], b = chain[i + 1][1];
       const n = a && b ? R.filter(r => r.t.includes(a) && r.t.includes(b)).length : 0;
       const s = sel.type === 'seam' && sel.ids[0] === i;
-      h += `<div class="seam ${n ? '' : 'unk'} ${s ? 'sel' : ''}" data-seam="${i}">стык ${a ? esc(a) : '…'} → ${b ? esc(b) : '…'} · ${n ? n + ' зап.' : 'записей нет'}</div>`;
+      const cp = a && b ? R.find(r => r.g === 'контрольные точки' && r.t.includes(a) && r.t.includes(b)) : null;
+      h += `<div class="seam ${n ? '' : 'unk'} ${s ? 'sel' : ''}" data-seam="${i}">${cp ? '✓ <b>' + esc(cp.x) + '</b>' : 'стык ' + (a ? esc(a) : '…') + ' → ' + (b ? esc(b) : '…') + ': контрольной точки нет'} · ${n ? n + ' зап.' : 'записей нет'}</div>`;
     }
   });
   document.getElementById('chain').innerHTML = h;
@@ -319,7 +323,7 @@ function renderTools(){
   document.getElementById('cats').innerHTML = cs.map(c => `<button class="chip${c === cat ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
   document.getElementById('tools').innerHTML = TOOLS.filter(t => t[1] === cat).map(t =>
     `<div class="tl" draggable="true" data-tool="${esc(t[0])}">${esc(t[0])}<span class="badge ${cls[t[2]]}">${esc(t[3])}</span></div>`).join('') +
-    `<div class="tl" data-other="1">Другой инструмент…</div>`;
+    `<div class="tl" data-other="1">+ Добавить в реестр…</div>`;
   const tgt = sel.type === 'link' && sel.ids.length === 1 ? chain[sel.ids[0]] : null;
   document.getElementById('fillhint').innerHTML = tgt ? `Нажмите инструмент — он встанет в звено <b>${esc(tgt[0])}</b>${tgt[1] ? ' вместо ' + esc(tgt[1]) : ''}. Или перетащите в любое звено слева.`
     : 'Выберите одно звено слева, затем нажмите инструмент; или перетащите инструмент в звено.';
@@ -359,7 +363,7 @@ function put(name){
   chain[i][1] = name; sel = {type:'link', ids:[i]}; all();
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-del],[data-delaff],[data-i],[data-seam],[data-aff],[data-cat],[data-tool],[data-other],#whole,#auto,#addslot,#research');
+  const t = e.target.closest('[data-del],[data-delaff],[data-i],[data-seam],[data-aff],[data-cat],[data-tool],[data-other],#whole,#auto,#site,#addslot,#research');
   if (!t) return;
   if (t.dataset.del !== undefined){ e.stopPropagation(); chain.splice(+t.dataset.del, 1); sel = {type:'whole', ids:[]}; return all(); }
   if (t.dataset.delaff !== undefined){ e.stopPropagation(); aff.splice(+t.dataset.delaff, 1); sel = {type:'whole', ids:[]}; return all(); }
@@ -375,10 +379,11 @@ document.addEventListener('click', e => {
   if (t.dataset.aff !== undefined){ sel = {type:'aff', ids:[+t.dataset.aff]}; return all(); }
   if (t.dataset.cat){ cat = t.dataset.cat; return renderTools(); }
   if (t.dataset.tool){ return put(t.dataset.tool); }
-  if (t.dataset.other){ const n = prompt('Название инструмента'); if (n) put(n); return; }
+  if (t.dataset.other){ const n = prompt('Новый инструмент в реестр: название (категория и место — следующим шагом)'); if (n){ TOOLS.push([n, cat, 'no', 'в реестре, не подключён']); put(n); } return; }
   if (t.id === 'whole'){ sel = {type:'whole', ids:[]}; return all(); }
   if (t.id === 'research'){ t.outerHTML = '<span class="s open">задание Helper поставлено · результат появится здесь</span>'; return; }
   if (t.id === 'auto'){ return all(); }
+  if (t.id === 'site'){ const u = prompt('Адрес сайта заказчика (открываем только на чтение)', 'https://'); if (u) t.outerHTML = '<span class="s open">найдено по сайту: WordPress, WooCommerce, Stripe, Google Tag Manager, Google Analytics 4, Cookiebot — пункт 7.4, второй шаг</span>'; return; }
   if (t.id === 'addslot'){
     const s = document.getElementById('newplace');
     s.innerHTML = '<option value="">какое звено?</option>' + ORDER.map(p => `<option>${p}</option>`).join(''); s.style.display = '';
