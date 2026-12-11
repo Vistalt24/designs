@@ -1,0 +1,129 @@
+/* Брендбук Quartet для панели (утверждён Owner 27.11.2026). Источник значений — docs/design/brandbook-light.css и
+   brandbook-dark.css (менять сначала там и в Figma «Quartet — Брендбук»). Тема: кнопки «Светлая / Тёмная» (2.15) ставят
+   data-theme на <html>; без выбора — по настройке системы. Шрифты — panel/static/fonts (SIL OFL 1.1). */
+@font-face { font-family: "Inter"; src: url("fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+:root {
+  /* Фон и поверхности */
+  --q-bg-page: #F4F6F9;          /* фон страницы */
+  --q-bg-surface: #FFFFFF;       /* панели и карточки */
+  --q-bg-subtle: #EEF1F5;        /* боковое меню, шапки таблиц, наведение */
+  /* Границы */
+  --q-border-default: #DDE2E9;   /* границы панелей, карточек, полей */
+  --q-border-strong: #C3CAD5;    /* границы при наведении, разделители */
+  --q-border-input: #808A9A;     /* рамка полей ввода и кнопки фильтра: контраст ≥ 3:1 к --q-bg-surface */
+  /* Текст */
+  --q-text-primary: #111827;     /* основной текст и заголовки */
+  --q-text-secondary: #5B6473;   /* второстепенный текст, подписи */
+  --q-text-disabled: #9AA3B2;    /* отключённые элементы */
+  --q-text-on-accent: #FFFFFF;   /* текст на главной кнопке */
+  /* Действие — синий только для кнопок и ссылок, никогда не статус */
+  --q-accent-primary: #2F5BEA;
+  --q-accent-hover: #2449C8;
+  --q-accent-focus: #9DB4F7;     /* кольцо фокуса 3 px */
+  --q-accent-subtle: #E8EEFD;    /* выделение, активный пункт меню */
+  /* Статусы: fg — текст метки, bg — фон метки, dot — точка и полоса карточки */
+  --q-status-not-started-fg: #4B5563; --q-status-not-started-bg: #EEF0F3; --q-status-not-started-dot: #9CA3AF;
+  --q-status-in-progress-fg: #5B21B6; --q-status-in-progress-bg: #EFE9FE; --q-status-in-progress-dot: #7C3AED; /* работает ИИ */
+  --q-status-waiting-fg: #92400E;     --q-status-waiting-bg: #FEF3C7;     --q-status-waiting-dot: #D97706;     /* ждёт человека */
+  --q-status-waiting-surface: #FFFBEB;                                                                        /* фон карточки «ждёт вас» */
+  --q-status-done-fg: #065F46;        --q-status-done-bg: #D9F7E8;        --q-status-done-dot: #10B981;
+  --q-status-urgent-fg: #9A3412;      --q-status-urgent-bg: #FFEDD5;      --q-status-urgent-dot: #EA580C;      /* приоритет, метка с контуром */
+  --q-status-error-fg: #991B1B;       --q-status-error-bg: #FEE2E2;       --q-status-error-dot: #DC2626;
+  /* Цвета блоков карточки заявки: полоса слева, номер и маркер.
+     Отдельное пространство, чтобы не путать со статусами. */
+  --q-block-1: #2F5BEA;  /* 1 · Выводы (= accent-primary) */
+  --q-block-2: #0F766E;  /* 2 · Ответ и переписка */
+  --q-block-3: #6D28D9;  /* 3 · Заявка */
+  --q-block-4: #B45309;  /* 4 · Разбор */
+  --q-block-5: #15803D;  /* 5 · План */
+  --q-block-6: #BE123C;  /* 6 · Доступы */
+  --q-block-aux: #C3CAD5; /* вспомогательные (= border-strong) */
+  /* Шрифты */
+  --q-font: "Inter", system-ui, sans-serif;
+  --q-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Текст: размер / межстрочный интервал / насыщенность */
+  --q-h1: 600 28px/36px var(--q-font);       /* заголовок страницы, трекинг -0.4px */
+  --q-h2: 600 18px/26px var(--q-font);       /* заголовок раздела */
+  --q-h3: 600 15px/22px var(--q-font);       /* заголовок карточки */
+  --q-body: 400 14px/22px var(--q-font);     /* обычный текст */
+  --q-caption: 400 12px/16px var(--q-font);  /* подпись */
+  --q-button: 500 14px/20px var(--q-font);   /* текст кнопки */
+  --q-label: 500 12px/16px var(--q-font);    /* метка статуса */
+  --q-mono: 400 12px/16px var(--q-font-mono);/* коды и номера */
+  /* Отступы: сетка 4 px */
+  --q-space-4: 4px; --q-space-8: 8px; --q-space-12: 12px; --q-space-16: 16px; --q-space-20: 20px;
+  --q-space-24: 24px; --q-space-32: 32px; --q-space-48: 48px; --q-space-64: 64px;
+  /* Радиусы */
+  --q-radius-sm: 4px; --q-radius-control: 6px; --q-radius-card: 8px; --q-radius-panel: 12px; --q-radius-pill: 999px;
+  /* Кнопки и поля */
+  --q-button-h: 36px; --q-button-px: 16px; --q-button-s-h: 28px; --q-button-s-px: 12px; --q-input-h: 36px; --q-input-px: 12px;
+  /* Выпадающий фильтр: ширина кнопки и минимальная ширина списка */
+  --q-filter-w: 210px; --q-filter-panel-min: 220px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --q-bg-page: #111214;          /* нейтральный графит, без синевы */
+  --q-bg-surface: #1A1B1E;
+  --q-bg-subtle: #222327;
+  --q-border-default: #2E3035;
+  --q-border-strong: #3F4248;
+  --q-border-input: #7A828E;     /* рамка полей ввода и кнопки фильтра: контраст ≥ 3:1 к --q-bg-surface */
+  --q-text-primary: #ECEDEE;
+  --q-text-secondary: #A1A4AB;
+  --q-text-disabled: #5E626A;
+  --q-text-on-accent: #0B0C0E;   /* текст на лаймовой кнопке — тёмный */
+  /* Действие — кислотный лайм, только кнопки и ссылки */
+  --q-accent-primary: #C8F53C;
+  --q-accent-hover: #DAFF5C;
+  --q-accent-focus: rgba(200, 245, 60, 0.45); /* кольцо фокуса 3 px */
+  --q-accent-subtle: #262E10;
+  --q-status-not-started-fg: #C5C8CE; --q-status-not-started-bg: #26282D; --q-status-not-started-dot: #8E939C;
+  --q-status-in-progress-fg: #D2BCFF; --q-status-in-progress-bg: #2B1F4A; --q-status-in-progress-dot: #A97BFF; /* ИИ — неоновый фиолетовый */
+  --q-status-waiting-fg: #FFD66B;     --q-status-waiting-bg: #3A2E0B;     --q-status-waiting-dot: #FFC02E;     /* ждёт человека */
+  --q-status-waiting-surface: #221D0C;
+  --q-status-done-fg: #7CF0CC;        --q-status-done-bg: #0E3329;        --q-status-done-dot: #3EE0B0;        /* мятный, не лайм */
+  --q-status-urgent-fg: #FFB27A;      --q-status-urgent-bg: #3D220F;      --q-status-urgent-dot: #FF8A3D;
+  --q-status-error-fg: #FF9AAE;       --q-status-error-bg: #3D1520;       --q-status-error-dot: #FF5470;
+  /* Цвета блоков карточки заявки: ярче на #1A1B1E. */
+  --q-block-1: #C8F53C;  /* 1 · Выводы (= accent-primary dark) */
+  --q-block-2: #2DD4BF;  /* 2 · Ответ и переписка */
+  --q-block-3: #A78BFA;  /* 3 · Заявка */
+  --q-block-4: #FBBF24;  /* 4 · Разбор */
+  --q-block-5: #4ADE80;  /* 5 · План */
+  --q-block-6: #FB7185;  /* 6 · Доступы */
+  --q-block-aux: #3F4248; /* вспомогательные (= border-strong) */
+}
+}
+:root[data-theme="dark"] {
+  --q-bg-page: #111214;          /* нейтральный графит, без синевы */
+  --q-bg-surface: #1A1B1E;
+  --q-bg-subtle: #222327;
+  --q-border-default: #2E3035;
+  --q-border-strong: #3F4248;
+  --q-border-input: #7A828E;     /* рамка полей ввода и кнопки фильтра: контраст ≥ 3:1 к --q-bg-surface */
+  --q-text-primary: #ECEDEE;
+  --q-text-secondary: #A1A4AB;
+  --q-text-disabled: #5E626A;
+  --q-text-on-accent: #0B0C0E;   /* текст на лаймовой кнопке — тёмный */
+  /* Действие — кислотный лайм, только кнопки и ссылки */
+  --q-accent-primary: #C8F53C;
+  --q-accent-hover: #DAFF5C;
+  --q-accent-focus: rgba(200, 245, 60, 0.45); /* кольцо фокуса 3 px */
+  --q-accent-subtle: #262E10;
+  --q-status-not-started-fg: #C5C8CE; --q-status-not-started-bg: #26282D; --q-status-not-started-dot: #8E939C;
+  --q-status-in-progress-fg: #D2BCFF; --q-status-in-progress-bg: #2B1F4A; --q-status-in-progress-dot: #A97BFF; /* ИИ — неоновый фиолетовый */
+  --q-status-waiting-fg: #FFD66B;     --q-status-waiting-bg: #3A2E0B;     --q-status-waiting-dot: #FFC02E;     /* ждёт человека */
+  --q-status-waiting-surface: #221D0C;
+  --q-status-done-fg: #7CF0CC;        --q-status-done-bg: #0E3329;        --q-status-done-dot: #3EE0B0;        /* мятный, не лайм */
+  --q-status-urgent-fg: #FFB27A;      --q-status-urgent-bg: #3D220F;      --q-status-urgent-dot: #FF8A3D;
+  --q-status-error-fg: #FF9AAE;       --q-status-error-bg: #3D1520;       --q-status-error-dot: #FF5470;
+  /* Цвета блоков карточки заявки: ярче на #1A1B1E. */
+  --q-block-1: #C8F53C;  /* 1 · Выводы (= accent-primary dark) */
+  --q-block-2: #2DD4BF;  /* 2 · Ответ и переписка */
+  --q-block-3: #A78BFA;  /* 3 · Заявка */
+  --q-block-4: #FBBF24;  /* 4 · Разбор */
+  --q-block-5: #4ADE80;  /* 5 · План */
+  --q-block-6: #FB7185;  /* 6 · Доступы */
+  --q-block-aux: #3F4248; /* вспомогательные (= border-strong) */
+}

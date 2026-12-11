@@ -151,46 +151,48 @@ textarea.inp { resize: vertical; min-height: 56px; }
   --ok:var(--q-status-done-fg); --wait:var(--q-status-waiting-fg); --prog:var(--q-status-in-progress-fg); }
 .note { background:var(--q-status-waiting-surface); border:1px dashed var(--wait); border-radius:10px; padding:10px 14px; font-size:13px; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
-.cols { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:20px; align-items:start; }
+.cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:20px; align-items:start; }
+.right { display:flex; flex-direction:column; gap:16px; }
 @media (max-width:1100px) { .cols { grid-template-columns:1fr; } }
-h2 { font-size:17px; margin:0 0 10px; } h3 { font-size:14px; margin:14px 0 6px; }
+h2 { font-size:17px; margin:0 0 10px; } h3 { font-size:14px; margin:12px 0 6px; }
 .meta { color:var(--muted); font-size:13px; }
 .btn { font:inherit; font-size:13px; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
 .btn.pri { background:var(--acc); border-color:var(--acc); color:var(--q-text-on-accent); }
 .btn.sm { padding:2px 8px; font-size:12px; }
-textarea, select, input[type=text] { font:inherit; font-size:13px; padding:6px 8px; border:1px solid var(--q-border-input); border-radius:8px; background:var(--card); color:var(--ink); }
-textarea { width:100%; min-height:62px; resize:vertical; }
+textarea, select { font:inherit; font-size:13px; padding:6px 8px; border:1px solid var(--q-border-input); border-radius:8px; background:var(--card); color:var(--ink); }
+textarea { width:100%; min-height:58px; resize:vertical; }
 .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
 .slot { display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); cursor:pointer; }
 .slot .grip { cursor:grab; color:var(--muted); user-select:none; }
-.slot .pl { width:120px; flex:none; font-size:12px; color:var(--muted); }
+.slot .pl { width:84px; flex:none; font-size:12px; color:var(--muted); }
 .slot .tool { flex:1; font-weight:600; }
-.slot.empty .tool { font-weight:400; color:var(--wait); }
-.slot.empty { border-style:dashed; border-color:var(--wait); }
-.slot.on { border-color:var(--acc); box-shadow:0 0 0 1px var(--acc) inset; background:var(--accs); }
-.slot.drag { opacity:.4; } .slot.over { border-top:3px solid var(--acc); }
-.slot .src { font-size:11px; color:var(--muted); }
+.slot.empty { border-style:dashed; border-color:var(--wait); } .slot.empty .tool { font-weight:400; color:var(--wait); }
+.slot.sel { border-color:var(--acc); box-shadow:0 0 0 1px var(--acc) inset; background:var(--accs); }
+.slot.target { outline:2px dashed var(--acc); outline-offset:2px; }
+.slot .cnt { font-size:11px; color:var(--muted); }
 .x { border:none; background:none; color:var(--muted); cursor:pointer; font-size:16px; line-height:1; }
-.seam { margin:0 0 0 30px; padding:4px 0 4px 14px; border-left:2px solid var(--acc); font-size:12px; color:var(--muted); }
-.seam b { color:var(--ink); font-weight:500; } .seam.unk { border-left-style:dashed; border-left-color:var(--wait); }
-.aff { display:flex; gap:8px; align-items:center; font-size:13px; margin:6px 0; padding:6px 10px; border:1px dashed var(--prog); border-radius:10px; }
-.aff b { color:var(--prog); }
-.pick { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:8px; }
-.opt { border:1px solid var(--line); border-radius:10px; padding:8px 10px; cursor:pointer; background:var(--card); }
-.opt:hover { border-color:var(--acc); }
-.opt .top { display:flex; justify-content:space-between; gap:6px; align-items:center; font-weight:600; font-size:14px; }
-.opt details { font-size:12px; margin-top:4px; } .opt summary { color:var(--acc); cursor:pointer; }
-.badge { font-size:11px; padding:1px 7px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; font-weight:400; }
-.b-ok { color:var(--ok); } .b-test { color:var(--prog); } .b-no { color:var(--muted); } .b-wait { color:var(--wait); }
+.seam { margin:0 0 0 22px; padding:3px 8px 3px 14px; border-left:2px solid var(--acc); font-size:12px; color:var(--muted); cursor:pointer; border-radius:0 8px 8px 0; }
+.seam:hover { background:var(--soft); }
+.seam.sel { background:var(--accs); color:var(--acc); font-weight:500; }
+.seam.unk { border-left-style:dashed; border-left-color:var(--wait); }
+.aff { display:flex; gap:8px; align-items:center; font-size:13px; margin:6px 0; padding:6px 10px; border:1px dashed var(--prog); border-radius:10px; cursor:pointer; }
+.aff.sel { background:var(--accs); }
 .chips { display:flex; flex-wrap:wrap; gap:6px; }
-.chip { font-size:12px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+.chip { font-size:12px; padding:4px 11px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
 .chip.on { background:var(--accs); border-color:var(--acc); color:var(--acc); }
-.sel-h { font-size:14px; margin:0 0 8px; } .sel-h b { color:var(--acc); }
-.item { border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin:6px 0; font-size:13px; background:var(--card); }
-.item .why { color:var(--muted); font-size:12px; margin-top:3px; }
-.s { font-size:11px; margin-left:6px; } .s.ours { color:var(--ok); } .s.open { color:var(--prog); } .s.old { color:var(--wait); }
-.cost { font-size:12px; color:var(--muted); border-top:1px solid var(--line); margin-top:14px; padding-top:8px; }
-.hide { display:none; }
+.tools { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.tl { border:1px solid var(--line); border-radius:10px; padding:6px 10px; cursor:grab; background:var(--card); font-size:13px; display:flex; gap:8px; align-items:center; }
+.tl:hover { border-color:var(--acc); }
+.badge { font-size:11px; padding:1px 7px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; }
+.b-ok { color:var(--ok); } .b-test { color:var(--prog); } .b-no { color:var(--muted); } .b-wait { color:var(--wait); }
+.libh { display:flex; justify-content:space-between; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.grp { margin-top:10px; } .grp h3 { margin:10px 0 4px; }
+.rec { border:1px solid var(--line); border-radius:10px; padding:7px 10px; margin:5px 0; font-size:13px; }
+.rec .why { color:var(--muted); font-size:12px; margin-top:2px; }
+.rec.top { border-color:var(--acc); }
+.s { font-size:11px; margin-left:6px; white-space:nowrap; } .s.ours { color:var(--ok); } .s.open { color:var(--prog); } .s.old { color:var(--wait); }
+.gap { border:1px dashed var(--wait); border-radius:10px; padding:8px 10px; font-size:13px; margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.hl { font-size:11px; color:var(--acc); margin-left:6px; }
 </style></head>
 <body>
 <div class="shell">
@@ -200,205 +202,198 @@ textarea { width:100%; min-height:62px; resize:vertical; }
   <div class="page-sticky">
     <div class="crumb">Развитие → Инструменты</div>
     <div class="head"><div class="grow"><h1>Инструменты</h1>
-      <div class="meta">Слева — рабочая цепочка заказчика, справа — инструменты, которыми её заполняем.</div></div></div>
+      <div class="meta">Слева цепочка заказчика. Справа сверху — инструменты для её заполнения, снизу — что знает библиотека о выбранном.</div></div></div>
   </div>
-  <div class="note"><b>Макет 036, пункт 3.5, вариант 2 (по схеме Owner 11.12).</b> Состояние инструментов — настоящее (реестр 036).
-    Записи опыта в карте неисправностей — <b>примеры для макета</b>. Всё кликается: нажмите пустую ячейку, выберите инструмент справа,
-    перетащите звено за ⋮⋮, удалите ×, добавьте звено, нажмите «Автозаполнение из задания» и «Собрать карту неисправностей».</div>
+  <div class="note"><b>Макет 036, пункт 3.5, вариант 3 (по схеме Owner 11.12).</b> Записи библиотеки — <b>примеры для макета</b>, состояние
+    инструментов — настоящее. Нажмите звено, стык или удерживайте Ctrl/⌘ для нескольких звеньев — библиотека справа обновится сразу.
+    «Вся цепочка» — всё по цепочке. Пустая ячейка: нажмите её и выберите инструмент сверху справа (или перетащите).</div>
 
   <div class="cols">
   <section class="card">
     <h2>Рабочая цепочка</h2>
-    <div class="row"><span class="meta">Дело:</span>
-      <select><option>Пример: заявка с биржи «Конверсии не видны»</option><option>— новое дело —</option></select></div>
     <label class="meta" for="task">Задание заказчика</label>
-    <textarea id="task">Покупки в магазине проходят, но конверсии в рекламе не видны. Сайт на WordPress с WooCommerce, теги через Google Tag Manager, аналитика GA4.</textarea>
-    <div class="row"><button class="btn" id="auto">Автозаполнение из задания</button>
-      <span class="meta">известные инструменты занимают свои места, остальные ячейки остаются пустыми</span></div>
+    <textarea id="task">Покупки в магазине проходят, но конверсии в Google Ads не видны. WordPress + WooCommerce, оплата Stripe, теги через GTM, GA4.</textarea>
+    <div class="row"><button class="btn sm" id="auto">Автозаполнение из задания</button>
+      <span class="meta">Жалоба видна в:</span><select id="where"></select></div>
+    <div class="row"><button class="btn sm" id="whole">Вся цепочка</button><span class="meta" id="selinfo"></span></div>
     <div id="chain"></div>
-    <div class="row"><button class="btn sm" id="addslot">+ Добавить звено</button>
-      <select id="newplace" class="hide"></select></div>
-    <h3>Влияют на всю цепочку <span class="meta">(не входят в последовательность)</span></h3>
+    <div class="row"><button class="btn sm" id="addslot">+ Добавить звено</button><select id="newplace" style="display:none"></select></div>
+    <h3>Влияют на всю цепочку</h3>
     <div id="aff"></div>
-    <div class="row"><button class="btn sm" id="addaff">+ Добавить влияющий инструмент</button></div>
-    <h3>Жалоба</h3>
-    <div class="row"><span class="meta">Где видна:</span><select id="where"></select>
-      <span class="meta">какого вида:</span>
-      <select><option>нет данных</option><option>дубли</option><option>неверное значение</option><option>задержка</option></select></div>
-    <div class="row"><button class="btn pri" id="build">Собрать карту неисправностей</button><button class="btn">Сохранить к делу</button></div>
+    <div class="row"><button class="btn">Сохранить к делу</button></div>
+  </section>
+
+  <div class="right">
+  <section class="card">
+    <h2>Инструменты <span class="meta">· выбор и заполнение цепочки</span></h2>
+    <div class="chips" id="cats"></div>
+    <div class="tools" id="tools"></div>
+    <div class="meta" id="fillhint" style="margin-top:8px"></div>
   </section>
 
   <section class="card">
-    <h2>Заполнение цепочки</h2>
-    <div id="picker"></div>
-    <h3>Категории инструментов</h3>
-    <div class="chips" id="cats"></div>
-    <div class="meta" style="margin-top:6px">Нажмите категорию, чтобы посмотреть все её инструменты; инструмент можно перетащить в ячейку.</div>
-    <div class="pick" id="catlist" style="margin-top:10px"></div>
+    <div class="libh"><h2>Информация из библиотеки</h2>
+      <select id="flt"><option value="">все записи</option><option>неисправности</option><option>контрольные точки</option>
+        <option>тупики</option><option>решения</option><option value="open">открытые источники</option><option value="ours">наша практика</option></select></div>
+    <div class="meta" id="libsel"></div>
+    <div id="lib"></div>
   </section>
   </div>
-
-  <section class="card hide" id="res">
-    <h2>Карта неисправностей <span class="meta">· 31 строка из 40 · собрано за 0,2 с</span></h2>
-    <div class="meta">Подсказывает, что проверить, а не что исправить. Зелёное — наша практика, синее — открытые источники, жёлтое — пора перепроверить.</div>
-    <h3>Возможные причины — от места жалобы назад по цепочке</h3>
-    <div class="item">Импорт конверсии из GA4 в Ads не настроен или конверсия не «основная» <span class="s ours">наша практика · 11.12</span>
-      <div class="why">Причина: Аналитика → проявляется: Реклама · вид: нет данных · проверка: статус конверсии в Ads, «Цели»</div></div>
-    <div class="item">Тег покупки срабатывает не на той странице: после внешней оплаты покупатель возвращается на другой адрес <span class="s open">открытый источник · 3 ссылки</span>
-      <div class="why">Причина: Теги → проявляется: Аналитика, Реклама · вид: нет данных · проверка: предпросмотр GTM на возврате после оплаты</div></div>
-    <div class="item">Покупатель не вернулся со страницы оплаты — покупка не отправлена <span class="s ours">наша практика · 04.12</span>
-      <div class="why">Причина: Оплата → проявляется: Аналитика · вид: часть покупок пропадает · проверка: заказы магазина против purchase в GA4 за день</div></div>
-    <div class="item">Баннер согласия режет часть событий до выбора посетителя <span class="s old">открытый источник · проверено 4 мес. назад — перепроверить</span>
-      <div class="why">Причина: Cookies → проявляется: Аналитика, Реклама · вид: неверное значение (меньше) · перепроверка: тестовый заказ с отказом от cookies</div></div>
-    <h3>Тупики</h3>
-    <div class="item">Ждать стандартный отчёт GA4 — данные приходят через часы; смотреть realtime и DebugView <span class="s ours">наша практика</span></div>
-    <div class="item">Проверять в автоматическом браузере без обычного User-Agent — GA4 отбрасывает визит как бота <span class="s ours">наша практика · 11.12</span></div>
-    <h3>Проверка всей цепочки в конце</h3>
-    <div class="item">Тестовый заказ → номер и сумма в dataLayer → тег в предпросмотре GTM → событие в DebugView → конверсия в рекламе. Исправили одно звено — пройти цепочку заново: причин может быть две.</div>
-    <h3>Пустые ячейки и неизученные стыки</h3>
-    <div class="item" id="gaps"></div>
-    <div class="cost">Затраты: восполнение — 1 задание Helper, ≈ $0,02 и 18 тыс. токенов; дело — считается при работе.</div>
-  </section>
+  </div>
 </div></main></div>
 <script>
 const TOOLS = [
  ['WordPress','Сайты','ok','подключён'],['Webflow','Сайты','no','нет'],['Tilda','Сайты','no','нет'],
  ['WooCommerce','Магазины','ok','подключён'],['Shopify','Магазины','no','нет'],
- ['Contact Form 7','Формы','no','нет'],['Tally','Формы','no','нет'],['Typeform','Формы','no','нет'],
- ['Stripe','Платежи','test','тестовый режим'],['PayPal','Платежи','test','тестовый режим'],
- ['Google Tag Manager','Теги','ok','подключён'],['Meta Pixel / CAPI','Теги','wait','приостановлен'],
- ['Google Analytics 4','Аналитика','ok','подключён'],
- ['Google Ads','Реклама','test','тестовый аккаунт'],
- ['Cookiebot','Cookies','no','нет'],['CookieYes','Cookies','no','нет'],['iubenda','Cookies','no','нет'],
- ['HubSpot','CRM','no','нет'],['Bitrix24','CRM','no','нет'],
- ['Brevo','Email','no','нет'],['Mailchimp','Email','no','нет'],
- ['Search Console','Индексация','ok','подключён'],['Google Merchant Center','Фиды','ok','подключён']
+ ['Stripe','Платежи','test','тест'],['PayPal','Платежи','test','тест'],
+ ['Google Tag Manager','Теги','ok','подключён'],['Google tag (gtag.js)','Теги','ok','подключён'],['Meta Pixel / CAPI','Теги','wait','приостановлен'],
+ ['Google Analytics 4','Аналитика','ok','подключён'],['Google Ads','Реклама','test','тест'],
+ ['Cookiebot','Cookies','no','нет'],['CookieYes','Cookies','no','нет'],
+ ['HubSpot','CRM','no','нет'],['Bitrix24','CRM','no','нет'],['Contact Form 7','Формы','no','нет'],['Brevo','Email','no','нет']
 ];
-const SETUP = {
- 'Search Console':['Сервисный аккаунт добавить нельзя (ошибка Google) — обход через Site Verification API · 11.12'],
- 'Google Ads':['Дочерний аккаунт создаётся только с правами администратора · 11.12'],
- 'Google Merchant Center':['«Стандартный» доступ — не только чтение · 11.12','Тестовый аккаунт не работает через API, пока не приняты условия · 11.12'],
- 'Google Analytics 4':['Визиты автоматического браузера отбрасываются как боты · 11.12']
-};
-const PLACES = [['Сайт','Сайты'],['Магазин','Магазины'],['Формы','Формы'],['Оплата','Платежи'],['Теги','Теги'],
-  ['Аналитика','Аналитика'],['Реклама','Реклама'],['CRM','CRM'],['Почта','Email'],['Индексация','Индексация'],['Фиды','Фиды']];
-const CAT_OF = Object.fromEntries(PLACES);
-const KEYS = {'wordpress':'WordPress','woocommerce':'WooCommerce','shopify':'Shopify','stripe':'Stripe','paypal':'PayPal',
-  'tag manager':'Google Tag Manager','gtm':'Google Tag Manager','ga4':'Google Analytics 4','analytics':'Google Analytics 4',
-  'google ads':'Google Ads','adwords':'Google Ads','cookiebot':'Cookiebot','hubspot':'HubSpot','mailchimp':'Mailchimp'};
-let chain = [['Сайт','WordPress','из задания'],['Магазин','WooCommerce','из задания'],['Оплата',null],['Теги','Google Tag Manager','из задания'],
-  ['Аналитика','Google Analytics 4','из задания'],['Реклама',null]];
-let aff = [];
-let cur = 2, cat = 'Платежи';
-const SEAMS = {'WooCommerce→Stripe':null,'Stripe→Google Tag Manager':'возврат после оплаты на «спасибо»: dataLayer — purchase, номер заказа, сумма, валюта',
-  'WooCommerce→Google Tag Manager':'dataLayer на «спасибо»: purchase, номер заказа, сумма, валюта',
-  'WordPress→WooCommerce':'страница «спасибо» после заказа существует и открывается',
-  'Google Tag Manager→Google Analytics 4':'предпросмотр GTM: тег покупки сработал → DebugView: purchase с теми же параметрами',
-  'Google Analytics 4→Google Ads':'импорт конверсии: статус в Ads «Цели», конверсия основная'};
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PLACE = {'Сайты':'Сайт','Магазины':'Магазин','Формы':'Формы','Платежи':'Оплата','Теги':'Теги','Аналитика':'Аналитика','Реклама':'Реклама','CRM':'CRM','Email':'Почта'};
+const ORDER = ['Сайт','Магазин','Формы','Оплата','Теги','Аналитика','Реклама','CRM','Почта'];
 const tool = n => TOOLS.find(t => t[0] === n);
+// Записи-примеры: tools — по каким инструментам находится; g — группа; src — ours/open/old
+const R = [
+ {t:['WordPress'],g:'контрольные точки',src:'open',x:'Страница «спасибо за заказ» существует и не кэшируется плагином кэша',w:'проверка: открыть после тестового заказа, обновить — содержимое своё'},
+ {t:['WordPress','WooCommerce'],g:'неисправности',src:'open',x:'Плагин кэша отдаёт «спасибо» из кэша — событие покупки не того заказа или повтор',w:'причина: Сайт → проявляется: Аналитика · дубли/неверное значение'},
+ {t:['WooCommerce'],g:'контрольные точки',src:'ours',x:'dataLayer на «спасибо»: purchase, номер заказа, сумма, валюта',w:'наша практика 11.12 · протокол №2'},
+ {t:['WooCommerce','Google Tag Manager'],g:'неисправности',src:'ours',x:'Имя события в dataLayer не совпадает с триггером GTM',w:'причина: Теги → проявляется: Аналитика, Реклама · нет данных'},
+ {t:['WooCommerce','Stripe'],g:'неисправности',src:'ours',x:'Покупатель не вернулся со страницы оплаты — покупка не отправлена',w:'причина: Оплата → проявляется: Аналитика · часть покупок пропадает',k:1},
+ {t:['WooCommerce','Stripe'],g:'решения',src:'ours',x:'Серверная отправка покупки по уведомлению Stripe с тем же номером заказа',w:'наша практика 04.12 · Б-001'},
+ {t:['Stripe'],g:'тупики',src:'open',x:'Смотреть платежи в Stripe — они есть; вопрос не в оплате, а в возврате на сайт',w:'открытый источник · 2 ссылки'},
+ {t:['Google Tag Manager'],g:'неисправности',src:'ours',x:'Дублирование события purchase при обновлении «спасибо»',w:'причина: Теги → проявляется: Аналитика · дубли'},
+ {t:['Google Tag Manager'],g:'неисправности',src:'ours',x:'Неверные условия срабатывания тега',w:'причина: Теги → проявляется: Аналитика, Реклама · нет данных',k:1},
+ {t:['Google Tag Manager'],g:'контрольные точки',src:'open',x:'GTM Preview: тег покупки в «Tags Fired», параметры не undefined',w:'ловушка: предпросмотр — рабочая область, у заказчика проверять опубликованную версию'},
+ {t:['Google Tag Manager','Google Analytics 4'],g:'неисправности',src:'ours',x:'Передача суммы и валюты: value без currency — выручки нет',w:'причина: Теги → проявляется: Аналитика · неверное значение'},
+ {t:['Google Tag Manager','Google Analytics 4'],g:'неисправности',src:'ours',x:'В теге чужой Measurement ID — тег сработал, а в GA4 пусто',w:'признак: в сети collect с другим tid'},
+ {t:['Google Tag Manager','Google Analytics 4'],g:'контрольные точки',src:'ours',x:'Сеть браузера: collect с tid потока сайта → то же событие в DebugView',w:'наша практика · эксп. №1'},
+ {t:['Google Tag Manager','Google Analytics 4','Cookiebot'],g:'неисправности',src:'old',x:'Влияние режима согласия: часть событий не уходит до выбора посетителя',w:'проверено 4 мес. назад — перепроверить: заказ с отказом от cookies'},
+ {t:['Google Analytics 4'],g:'контрольные точки',src:'ours',x:'GA4 DebugView / realtime: purchase с value, currency, transaction_id',w:'наша практика · эксп. №1, №2'},
+ {t:['Google Analytics 4'],g:'тупики',src:'ours',x:'Ждать стандартный отчёт — данные приходят через часы',w:'смотреть realtime и DebugView'},
+ {t:['Google Analytics 4'],g:'тупики',src:'ours',x:'Автоматический браузер без обычного User-Agent — GA4 отбрасывает визит',w:'наша практика 11.12'},
+ {t:['Google Analytics 4','Google Ads'],g:'неисправности',src:'ours',x:'Импорт конверсии из GA4 не настроен или конверсия не «основная»',w:'причина: Аналитика → проявляется: Реклама · нет данных',k:1},
+ {t:['Google Analytics 4','Google Ads'],g:'контрольные точки',src:'open',x:'Ads → «Цели»: статус импортированной конверсии и дата последней',w:'открытый источник · 2 ссылки'},
+ {t:['Google Ads'],g:'тупики',src:'open',x:'Ждать конверсии в отчёте Ads сразу — импорт из GA4 идёт с задержкой до суток',w:'открытый источник · 1 ссылка'}
+];
+let chain = [['Сайт','WordPress'],['Магазин','WooCommerce'],['Оплата','Stripe'],['Теги','Google Tag Manager'],['Аналитика','Google Analytics 4'],['Реклама','Google Ads']];
+let aff = ['Cookiebot'];
+let sel = {type:'link', ids:[3]};   // выбрано: звено GTM
+let cat = 'Теги', where = 'Реклама';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cls = {ok:'b-ok',test:'b-test',no:'b-no',wait:'b-wait'};
-function opt(t, act){
-  const s = SETUP[t[0]] || [];
-  return `<div class="opt" data-pick="${esc(t[0])}" draggable="true" data-dragtool="${esc(t[0])}"><div class="top">${esc(t[0])}<span class="badge ${cls[t[2]]}">${esc(t[3])}</span></div>
-    ${s.length ? `<details onclick="event.stopPropagation()"><summary>Подключение: ${s.length}</summary>${s.map(x => '<div>· ' + esc(x) + '</div>').join('')}</details>` : ''}</div>`;
+function selTools(){
+  if (sel.type === 'whole') return [...chain.map(c => c[1]).filter(Boolean), ...aff];
+  if (sel.type === 'seam') return [chain[sel.ids[0]][1], chain[sel.ids[0] + 1][1]].filter(Boolean);
+  if (sel.type === 'aff') return [aff[sel.ids[0]]];
+  return sel.ids.map(i => chain[i] && chain[i][1]).filter(Boolean);
 }
+function records(ts){
+  const set = new Set(ts), all = new Set([...chain.map(c => c[1]).filter(Boolean), ...aff]);
+  return R.filter(r => r.t.every(x => all.has(x)) && (sel.type === 'whole' ? true : ts.length > 1 ? r.t.filter(x => set.has(x)).length >= 2 || r.t.every(x => set.has(x)) : r.t.includes(ts[0])));
+}
+const count = n => R.filter(r => r.t.includes(n)).length;
 function renderChain(){
   let h = '';
   chain.forEach((c, i) => {
-    h += `<div class="slot ${c[1] ? '' : 'empty'} ${i === cur ? 'on' : ''}" draggable="true" data-i="${i}">
-      <span class="grip" title="Перетащить">⋮⋮</span><span class="pl">${i + 1}. ${esc(c[0])}</span>
-      <span class="tool">${c[1] ? esc(c[1]) : '+ Пустая ячейка'}</span>${c[2] ? `<span class="src">${esc(c[2])}</span>` : ''}
-      <button class="x" data-del="${i}" title="Удалить звено">×</button></div>`;
+    const on = (sel.type === 'link' && sel.ids.includes(i)) || sel.type === 'whole';
+    h += `<div class="slot ${c[1] ? '' : 'empty'} ${on ? 'sel' : ''} ${!c[1] && sel.type === 'link' && sel.ids[0] === i ? 'target' : ''}" draggable="true" data-i="${i}">
+      <span class="grip">⋮⋮</span><span class="pl">${i + 1}. ${esc(c[0])}</span>
+      <span class="tool">${c[1] ? esc(c[1]) : '+ Пустая ячейка'}</span>${c[1] ? `<span class="cnt">${count(c[1])} зап.</span>` : ''}
+      <button class="x" data-del="${i}" title="Удалить">×</button></div>`;
     if (i < chain.length - 1){
-      const a = chain[i][1], b = chain[i + 1][1];
-      if (a && b){
-        const v = SEAMS[a + '→' + b];
-        h += v ? `<div class="seam">контрольная точка: <b>${esc(v)}</b></div>` : `<div class="seam unk">стык ${esc(a)} → ${esc(b)}: опыта нет — восполнится автоматически</div>`;
-      } else h += `<div class="seam unk">стык появится, когда ячейка заполнена</div>`;
+      const a = c[1], b = chain[i + 1][1];
+      const n = a && b ? R.filter(r => r.t.includes(a) && r.t.includes(b)).length : 0;
+      const s = sel.type === 'seam' && sel.ids[0] === i;
+      h += `<div class="seam ${n ? '' : 'unk'} ${s ? 'sel' : ''}" data-seam="${i}">стык ${a ? esc(a) : '…'} → ${b ? esc(b) : '…'} · ${n ? n + ' зап.' : 'записей нет'}</div>`;
     }
   });
   document.getElementById('chain').innerHTML = h;
-  document.getElementById('aff').innerHTML = aff.length ? aff.map((n, i) => `<div class="aff"><b>${esc(n)}</b> — влияет на теги, аналитику и рекламу<button class="x" data-delaff="${i}">×</button></div>`).join('')
-    : '<div class="meta">нет — например, баннер согласия на cookies</div>';
-  document.getElementById('where').innerHTML = chain.map(c => `<option${c[0] === 'Реклама' ? ' selected' : ''}>${esc(c[0])}${c[1] ? ' — ' + esc(c[1]) : ''}</option>`).join('');
+  document.getElementById('aff').innerHTML = aff.map((n, i) => `<div class="aff ${sel.type === 'aff' && sel.ids[0] === i ? 'sel' : ''}" data-aff="${i}"><b>${esc(n)}</b> — влияет на теги, аналитику, рекламу · ${count(n)} зап.<button class="x" data-delaff="${i}">×</button></div>`).join('') || '<div class="meta">нет</div>';
+  document.getElementById('where').innerHTML = chain.map(c => `<option${c[0] === where ? ' selected' : ''}>${esc(c[0])}</option>`).join('');
+  document.getElementById('selinfo').textContent = 'Ctrl/⌘ + щелчок — несколько звеньев';
 }
-function renderPicker(){
-  const p = document.getElementById('picker');
-  if (cur === 'aff'){
-    p.innerHTML = `<div class="sel-h">Выбрано: <b>влияющий на цепочку</b></div><div class="pick">${TOOLS.filter(t => t[1] === 'Cookies').map(opt).join('')}</div>`;
-    return;
-  }
-  const c = chain[cur];
-  if (!c){ p.innerHTML = '<div class="meta">Нажмите ячейку цепочки слева.</div>'; return; }
-  const list = TOOLS.filter(t => t[1] === CAT_OF[c[0]]);
-  p.innerHTML = `<div class="sel-h">Выбрана ячейка: <b>${esc(c[0])}</b>${c[1] ? ' · сейчас ' + esc(c[1]) : ''}</div>
-    <div class="pick">${list.map(opt).join('')}
-    <div class="opt" data-other="1"><div class="top">Другой инструмент</div><div class="meta">ввести название; если его нет в реестре — опыт восполнится из открытых источников</div></div></div>`;
-}
-function renderCats(){
+function renderTools(){
   const cs = [...new Set(TOOLS.map(t => t[1]))];
   document.getElementById('cats').innerHTML = cs.map(c => `<button class="chip${c === cat ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
-  document.getElementById('catlist').innerHTML = TOOLS.filter(t => t[1] === cat).map(opt).join('');
+  document.getElementById('tools').innerHTML = TOOLS.filter(t => t[1] === cat).map(t =>
+    `<div class="tl" draggable="true" data-tool="${esc(t[0])}">${esc(t[0])}<span class="badge ${cls[t[2]]}">${esc(t[3])}</span></div>`).join('') +
+    `<div class="tl" data-other="1">Другой инструмент…</div>`;
+  const tgt = sel.type === 'link' && sel.ids.length === 1 ? chain[sel.ids[0]] : null;
+  document.getElementById('fillhint').innerHTML = tgt ? `Нажмите инструмент — он встанет в звено <b>${esc(tgt[0])}</b>${tgt[1] ? ' вместо ' + esc(tgt[1]) : ''}. Или перетащите в любое звено слева.`
+    : 'Выберите одно звено слева, затем нажмите инструмент; или перетащите инструмент в звено.';
 }
-function all(){ renderChain(); renderPicker(); renderCats(); }
-function place(name){
-  if (cur === 'aff'){ if (!aff.includes(name)) aff.push(name); cur = null; }
-  else if (chain[cur]) { chain[cur][1] = name; chain[cur][2] = 'вручную'; const n = chain.findIndex(c => !c[1]); cur = n < 0 ? cur : n; }
-  document.getElementById('res').classList.add('hide'); all();
+function renderLib(){
+  const ts = selTools();
+  let title = sel.type === 'whole' ? 'вся цепочка' : sel.type === 'seam' ? 'стык ' + ts.join(' → ') : ts.join(' + ');
+  document.getElementById('libsel').innerHTML = 'Выбрано: <b>' + esc(title || 'пустая ячейка') + '</b>' + (sel.type === 'whole' || ts.length > 1 ? ' · сначала записи о совместной работе' : '');
+  const f = document.getElementById('flt').value;
+  let rs = ts.length ? records(ts) : [];
+  if (f === 'ours') rs = rs.filter(r => r.src === 'ours'); else if (f === 'open') rs = rs.filter(r => r.src !== 'ours'); else if (f) rs = rs.filter(r => r.g === f);
+  rs.sort((a, b) => (b.k || 0) - (a.k || 0) || b.t.length - a.t.length);
+  const G = ['неисправности','контрольные точки','решения','тупики'];
+  const NAMES = {'неисправности':'Типичные неисправности','контрольные точки':'Контрольные точки','решения':'Решения','тупики':'Известные тупики'};
+  let h = '';
+  G.forEach(g => {
+    const list = rs.filter(r => r.g === g); if (!list.length) return;
+    h += `<div class="grp"><h3>${NAMES[g]}</h3>` + list.map(r =>
+      `<div class="rec ${r.k ? 'top' : ''}">${esc(r.x)}${r.k ? '<span class="hl">по жалобе</span>' : ''}<span class="s ${r.src}">${r.src === 'ours' ? 'наша практика' : r.src === 'open' ? 'открытый источник' : 'перепроверить'}</span>
+        <div class="why">${esc(r.w)}${r.t.length > 1 ? ' · ' + r.t.map(esc).join(' + ') : ''}</div></div>`).join('') + '</div>';
+  });
+  if (!ts.length) h = '<div class="meta" style="margin-top:8px">Ячейка пустая — выберите для неё инструмент сверху.</div>';
+  else if (!rs.length) h = '<div class="meta" style="margin-top:8px">По выбранному записей нет.</div>';
+  const gaps = [];
+  chain.forEach((c, i) => { if (i < chain.length - 1 && c[1] && chain[i + 1][1] && !R.some(r => r.t.includes(c[1]) && r.t.includes(chain[i + 1][1]))) gaps.push(c[1] + ' → ' + chain[i + 1][1]); });
+  const myGaps = sel.type === 'whole' ? gaps : gaps.filter(g => ts.some(t => g.includes(t)));
+  if (myGaps.length) h += `<div class="gap">Нет в библиотеке: <b>${myGaps.map(esc).join(', ')}</b><button class="btn sm pri" id="research">Исследовать</button>
+    <span class="meta">Helper соберёт из документации со ссылками, ~3 мин, ≈ $0,02; запишется как «открытый источник»</span></div>`;
+  document.getElementById('lib').innerHTML = h;
+}
+function all(){ renderChain(); renderTools(); renderLib(); }
+function put(name){
+  const i = sel.type === 'link' && sel.ids.length === 1 ? sel.ids[0] : chain.findIndex(c => !c[1]);
+  const t = tool(name);
+  if (t && t[1] === 'Cookies'){ if (!aff.includes(name)) aff.push(name); sel = {type:'aff', ids:[aff.indexOf(name)]}; return all(); }
+  if (i < 0) return;
+  chain[i][1] = name; sel = {type:'link', ids:[i]}; all();
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-del],[data-delaff],[data-i],[data-pick],[data-other],[data-cat],#auto,#addslot,#addaff,#build');
+  const t = e.target.closest('[data-del],[data-delaff],[data-i],[data-seam],[data-aff],[data-cat],[data-tool],[data-other],#whole,#auto,#addslot,#research');
   if (!t) return;
-  if (t.dataset.del !== undefined){ e.stopPropagation(); chain.splice(+t.dataset.del, 1); cur = Math.min(cur, chain.length - 1); return all(); }
-  if (t.dataset.delaff !== undefined){ aff.splice(+t.dataset.delaff, 1); return all(); }
-  if (t.dataset.i !== undefined){ cur = +t.dataset.i; return all(); }
-  if (t.dataset.pick){ return place(t.dataset.pick); }
-  if (t.dataset.other){ const n = prompt('Название инструмента'); if (n) place(n); return; }
-  if (t.dataset.cat){ cat = t.dataset.cat; return renderCats(); }
-  if (t.id === 'auto'){
-    const txt = document.getElementById('task').value.toLowerCase();
-    const found = [...new Set(Object.entries(KEYS).filter(([k]) => txt.includes(k)).map(([, v]) => v))];
-    found.forEach(n => {
-      const tt = tool(n); if (!tt) return;
-      if (tt[1] === 'Cookies'){ if (!aff.includes(n)) aff.push(n); return; }
-      const pl = PLACES.find(p => p[1] === tt[1]); if (!pl) return;
-      const slot = chain.find(c => c[0] === pl[0]);
-      if (slot){ if (!slot[1]) { slot[1] = n; slot[2] = 'из задания'; } }
-      else chain.push([pl[0], n, 'из задания']);
-    });
-    chain.sort((a, b) => PLACES.findIndex(p => p[0] === a[0]) - PLACES.findIndex(p => p[0] === b[0]));
-    const n = chain.findIndex(c => !c[1]); cur = n < 0 ? 0 : n; return all();
+  if (t.dataset.del !== undefined){ e.stopPropagation(); chain.splice(+t.dataset.del, 1); sel = {type:'whole', ids:[]}; return all(); }
+  if (t.dataset.delaff !== undefined){ e.stopPropagation(); aff.splice(+t.dataset.delaff, 1); sel = {type:'whole', ids:[]}; return all(); }
+  if (t.dataset.i !== undefined){
+    const i = +t.dataset.i;
+    if ((e.ctrlKey || e.metaKey) && sel.type === 'link'){ sel.ids = sel.ids.includes(i) ? sel.ids.filter(x => x !== i) : [...sel.ids, i]; }
+    else sel = {type:'link', ids:[i]};
+    const c = chain[i]; if (c && !c[1]){ const k = Object.keys(PLACE).find(k => PLACE[k] === c[0]); if (k) cat = k; }
+    else if (c){ const tt = tool(c[1]); if (tt) cat = tt[1]; }
+    return all();
   }
+  if (t.dataset.seam !== undefined){ sel = {type:'seam', ids:[+t.dataset.seam]}; return all(); }
+  if (t.dataset.aff !== undefined){ sel = {type:'aff', ids:[+t.dataset.aff]}; return all(); }
+  if (t.dataset.cat){ cat = t.dataset.cat; return renderTools(); }
+  if (t.dataset.tool){ return put(t.dataset.tool); }
+  if (t.dataset.other){ const n = prompt('Название инструмента'); if (n) put(n); return; }
+  if (t.id === 'whole'){ sel = {type:'whole', ids:[]}; return all(); }
+  if (t.id === 'research'){ t.outerHTML = '<span class="s open">задание Helper поставлено · результат появится здесь</span>'; return; }
+  if (t.id === 'auto'){ return all(); }
   if (t.id === 'addslot'){
     const s = document.getElementById('newplace');
-    s.innerHTML = '<option value="">какое звено?</option>' + PLACES.map(p => `<option>${esc(p[0])}</option>`).join('');
-    s.classList.remove('hide');
-    s.onchange = () => { if (s.value){ chain.push([s.value, null]); chain.sort((a, b) => PLACES.findIndex(p => p[0] === a[0]) - PLACES.findIndex(p => p[0] === b[0])); cur = chain.findIndex(c => c[0] === s.value && !c[1]); s.classList.add('hide'); all(); } };
-    return;
-  }
-  if (t.id === 'addaff'){ cur = 'aff'; return all(); }
-  if (t.id === 'build'){
-    const empty = chain.filter(c => !c[1]).map(c => c[0]);
-    document.getElementById('gaps').innerHTML = (empty.length ? 'Пустые ячейки: <b>' + empty.map(esc).join(', ') + '</b> — карта собрана без них; заполните, чтобы добавить их стыки. ' : '') +
-      'Неизученные стыки восполняются автоматически <span class="s open">Helper, дешёвая модель · ~3 мин</span>';
-    const r = document.getElementById('res'); r.classList.remove('hide'); r.scrollIntoView({behavior:'smooth'});
+    s.innerHTML = '<option value="">какое звено?</option>' + ORDER.map(p => `<option>${p}</option>`).join(''); s.style.display = '';
+    s.onchange = () => { if (!s.value) return; chain.push([s.value, null]); chain.sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
+      sel = {type:'link', ids:[chain.findIndex(c => c[0] === s.value && !c[1])]}; const k = Object.keys(PLACE).find(k => PLACE[k] === s.value); if (k) cat = k; s.style.display = 'none'; all(); };
   }
 });
+document.getElementById('flt').addEventListener('change', renderLib);
+document.getElementById('where').addEventListener('change', e => { where = e.target.value; });
 let dragFrom = null, dragTool = null;
-document.addEventListener('dragstart', e => {
-  const s = e.target.closest('.slot'); const o = e.target.closest('[data-dragtool]');
-  if (s){ dragFrom = +s.dataset.i; s.classList.add('drag'); } else if (o){ dragTool = o.dataset.dragtool; }
-});
-document.addEventListener('dragover', e => { const s = e.target.closest('.slot'); if (s){ e.preventDefault(); document.querySelectorAll('.slot.over').forEach(x => x.classList.remove('over')); s.classList.add('over'); } });
-document.addEventListener('drop', e => {
-  const s = e.target.closest('.slot'); if (!s) return; e.preventDefault();
-  const to = +s.dataset.i;
-  if (dragFrom !== null){ const [m] = chain.splice(dragFrom, 1); chain.splice(to, 0, m); cur = to; }
-  else if (dragTool){ cur = to; place(dragTool); }
-  dragFrom = dragTool = null; all();
-});
-document.addEventListener('dragend', () => { dragFrom = dragTool = null; document.querySelectorAll('.drag,.over').forEach(x => x.classList.remove('drag', 'over')); });
+document.addEventListener('dragstart', e => { const s = e.target.closest('.slot'), o = e.target.closest('[data-tool]'); if (s) dragFrom = +s.dataset.i; else if (o) dragTool = o.dataset.tool; });
+document.addEventListener('dragover', e => { if (e.target.closest('.slot')) e.preventDefault(); });
+document.addEventListener('drop', e => { const s = e.target.closest('.slot'); if (!s) return; e.preventDefault(); const to = +s.dataset.i;
+  if (dragFrom !== null){ const [m] = chain.splice(dragFrom, 1); chain.splice(to, 0, m); sel = {type:'link', ids:[to]}; all(); }
+  else if (dragTool){ sel = {type:'link', ids:[to]}; put(dragTool); } dragFrom = dragTool = null; });
 all();
 </script>
 </body></html>
