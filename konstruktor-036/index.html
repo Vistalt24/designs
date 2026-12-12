@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 036/3.5 — тема применяется до отрисовки, чтобы не было мигания */
+(function () {
+  try {
+    var t = localStorage.getItem('quartet.theme');
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="brandbook.css">
+<meta name="robots" content="noindex"><title>Макет · Конструктор: прошлые дела</title>
+<style>
+:root {
+  --bg: var(--q-bg-page);
+  --card: var(--q-bg-surface);
+  --soft: var(--q-bg-subtle);
+  --line: var(--q-border-default);
+  --line-strong: var(--q-border-strong);
+  --ink: var(--q-text-primary);
+  --muted: var(--q-text-secondary);
+  --disabled: var(--q-text-disabled);
+  --acc: var(--q-accent-primary);
+  --acc-ink: var(--q-text-on-accent);
+  --acc-hover: var(--q-accent-hover);
+  --accs: var(--q-accent-subtle);
+  --focus: var(--q-accent-focus);
+  --ok: var(--q-status-done-fg);
+  --ok-bg: var(--q-status-done-bg);
+  --wait: var(--q-status-waiting-fg);
+  --wait-bg: var(--q-status-waiting-bg);
+  --wait-surface: var(--q-status-waiting-surface);
+  --prog: var(--q-status-in-progress-fg);
+  --prog-bg: var(--q-status-in-progress-bg);
+  --err: var(--q-status-error-fg);
+  --err-bg: var(--q-status-error-bg);
+  --font: var(--q-font);
+  --mono: var(--q-font-mono);
+  --r-sm: var(--q-radius-sm);
+  --r-control: var(--q-radius-control);
+  --r-card: var(--q-radius-card);
+  --r-panel: var(--q-radius-panel);
+  --r-pill: var(--q-radius-pill);
+}
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/22px var(--font); overflow-x: hidden; }
+.shell { display: flex; height: 100vh; min-height: 100vh; overflow: hidden; }
+.content { flex: 1; min-width: 0; height: 100vh; overflow-y: auto; overflow-x: hidden; scroll-padding-top: var(--sticky-h, 0px); --pad-top: 20px; padding: var(--pad-top) 24px 40px; }
+.page-wrap { width: 100%; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.page-sticky { position: sticky; top: 0; top: calc(-1 * var(--pad-top, 20px)); z-index: 20; box-sizing: border-box; width: 100%;
+  margin-top: -20px; margin-top: calc(-1 * var(--pad-top, 20px));
+  background: var(--bg);
+  padding-top: 20px; padding-top: var(--pad-top, 20px); padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 16px -12px var(--line-strong);
+  display: flex; flex-direction: column; gap: 12px; }
+.crumb { font-size: 14px; line-height: 22px; color: var(--muted); }
+.crumb a { color: var(--acc); text-decoration: none; }
+.crumb a:hover { text-decoration: underline; }
+.head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.head .grow { flex: 1 1 320px; min-width: 0; }
+h1 { font: 600 28px/36px var(--font); margin: 0; letter-spacing: -.4px; }
+h2 { font: 600 18px/26px var(--font); margin: 0 0 10px; }
+h3 { font: 600 15px/22px var(--font); margin: 12px 0 6px; }
+.meta { color: var(--muted); font: 400 13px/20px var(--font); }
+.note { background: var(--wait-surface); border: 1px dashed var(--wait); border-radius: var(--r-card); padding: 10px 14px; font-size: 13px; line-height: 20px; }
+.note b { font-weight: 600; }
+.err-line { background: var(--err-bg); border: 1px solid var(--err); color: var(--err); border-radius: var(--r-card); padding: 10px 14px; font-size: 13px; line-height: 20px; }
+.err-line:empty { display: none; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; align-items: start; }
+.right { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 14px 16px; min-width: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.row .meta { white-space: nowrap; }
+.btn { font: 500 14px/20px var(--font); padding: 8px 16px; border-radius: var(--r-control); border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; }
+.btn:hover { background: var(--soft); }
+.btn.pri { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+.btn.pri:hover { background: var(--acc-hover); border-color: var(--acc-hover); }
+.btn.sm { font-size: 13px; line-height: 20px; padding: 4px 12px; }
+.btn:disabled { background: var(--soft); border-color: var(--line); color: var(--disabled); cursor: not-allowed; }
+.btn:focus-visible, .chip:focus-visible, .tl:focus-visible, .slot:focus-visible, .seam:focus-visible, .aff:focus-visible, .x:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+textarea, select { font: inherit; font-size: 13px; line-height: 20px; padding: 6px 8px; border: 1px solid var(--q-border-input); border-radius: var(--r-control); background: var(--card); color: var(--ink); }
+textarea { width: 100%; min-height: 58px; resize: vertical; }
+label.meta { display: block; margin-top: 6px; }
+.summary { font-weight: 600; font-size: 13px; line-height: 20px; margin: 8px 0 6px; min-height: 20px; }
+.slot { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--card); cursor: pointer; min-height: 40px; }
+.slot .grip { cursor: grab; color: var(--muted); user-select: none; }
+.slot .pl { width: 96px; flex: none; font-size: 12px; color: var(--muted); }
+.slot .tool { flex: 1; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.slot.empty { border-style: dashed; border-color: var(--wait); }
+.slot.empty .tool { font-weight: 400; color: var(--wait); }
+.slot.sel { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc) inset; background: var(--accs); }
+.slot.target { outline: 2px dashed var(--acc); outline-offset: 2px; }
+.slot .cnt { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.x { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px; border-radius: var(--r-sm); }
+.x:hover { background: var(--soft); color: var(--ink); }
+.x:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.slot .move { display: inline-flex; gap: 2px; flex: none; }
+.slot .move .x { font-size: 14px; }
+.seam { margin: 0 0 0 22px; padding: 3px 8px 3px 14px; border-left: 2px solid var(--acc); font-size: 12px; line-height: 18px; color: var(--muted); cursor: pointer; border-radius: 0 8px 8px 0; }
+.seam:hover { background: var(--soft); }
+.seam.sel { background: var(--accs); color: var(--acc); font-weight: 500; }
+.seam.unk { border-left-style: dashed; border-left-color: var(--wait); }
+.seam b { color: var(--ink); font-weight: 500; }
+.aff { display: flex; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0; padding: 6px 10px; border: 1px dashed var(--prog); border-radius: var(--r-card); cursor: pointer; }
+.aff.sel { background: var(--accs); }
+.aff b { font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 13px; line-height: 20px; padding: 4px 12px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.chip:hover { border-color: var(--line-strong); }
+.chip.on { background: var(--accs); border-color: var(--acc); color: var(--acc); font-weight: 600; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tl { border: 1px solid var(--line); border-radius: var(--r-card); padding: 6px 10px; cursor: grab; background: var(--card); font-size: 13px; line-height: 20px; display: flex; gap: 8px; align-items: center; }
+.tl:hover { border-color: var(--acc); }
+.tl[data-other] { color: var(--muted); cursor: pointer; }
+.badge { font-size: 11px; line-height: 16px; padding: 1px 7px; border-radius: var(--r-pill); border: 1px solid currentColor; white-space: nowrap; }
+.b-ok { color: var(--ok); background: var(--ok-bg); }
+.b-test { color: var(--prog); background: var(--prog-bg); }
+.b-no { color: var(--muted); }
+.b-wait { color: var(--wait); background: var(--wait-bg); }
+.libh { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.grp { margin-top: 10px; }
+.grp h3 { margin: 10px 0 4px; }
+.rec { border: 1px solid var(--line); border-radius: var(--r-card); padding: 7px 10px; margin: 5px 0; font-size: 13px; line-height: 20px; }
+.rec .why { color: var(--muted); font-size: 12px; line-height: 18px; margin-top: 2px; }
+.rec.top { border-color: var(--acc); }
+.s { font-size: 11px; line-height: 16px; margin-left: 6px; white-space: nowrap; }
+.s.ours { color: var(--ok); }
+.s.open { color: var(--prog); }
+.s.old { color: var(--wait); }
+.gap { border: 1px dashed var(--wait); border-radius: var(--r-card); padding: 8px 10px; font-size: 13px; line-height: 20px; margin-top: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.hl { font-size: 11px; color: var(--acc); margin-left: 6px; }
+.empty-hint { color: var(--muted); margin-top: 8px; }
+@media (max-width: 700px) {
+  .content { padding-left: 16px; padding-right: 16px; }
+  .slot .pl { width: 74px; }
+}
+@media (max-width: 760px) {
+  .btn, .btn.sm, .chip, .tl, .slot, .seam, .aff { min-width: 44px; min-height: 44px; }
+  .x { width: 44px; height: 44px; min-width: 44px; min-height: 44px; flex: none; display: inline-flex; align-items: center; justify-content: center; }
+  .slot { padding-top: 6px; padding-bottom: 6px; flex-wrap: wrap; }
+  .seam, .aff { padding-top: 10px; padding-bottom: 10px; }
+  .chip { padding-top: 10px; padding-bottom: 10px; }
+}
+
+.caserow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;justify-content:space-between}
+.casepick{flex:1 1 260px;min-width:0}.casepick select{width:100%;max-width:none}
+.caselead{text-align:right}
+.casebox{border:1px solid var(--line);border-radius:var(--q-radius-card);padding:0 14px;margin:6px 0}
+.casebox summary{cursor:pointer;font:var(--q-h3);padding:10px 0}
+.casebox .kv{border-top:1px solid var(--line);padding:8px 0}.casebox .kv b{display:block;font:var(--q-caption);color:var(--muted)}
+.casebox ul{margin:4px 0 0;padding-left:18px}
+.casebadge{display:inline-block;font:var(--q-label);border-radius:999px;padding:1px 9px;margin-right:6px}
+.cb-w{background:var(--q-status-in-progress-bg);color:var(--q-status-in-progress-fg)}.cb-a{background:var(--q-status-done-bg);color:var(--q-status-done-fg)}
+.maket{border:1px dashed var(--q-status-waiting-dot);background:var(--q-status-waiting-surface);border-radius:var(--q-radius-card);padding:10px 14px}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<div class="shell">
+<aside id="menu007"></aside>
+<script src="menu.js"></script>
+<main class="content"><div class="page-wrap">
+  <div class="page-sticky">
+    <div class="head">
+      <div class="grow"><h1>Конструктор</h1></div>
+      <button class="btn sm" type="button" id="save">Сохранить к делу</button>
+    </div>
+  </div>
+  <div class="crumb">Биржи → Конструктор</div>
+  <div class="meta">Слева цепочка заказчика. Справа сверху — инструменты для её заполнения, снизу — что знает библиотека о выбранном.</div>
+  <div class="maket"><b>Макет на утверждение (036, пункт 3.7).</b> Новое — только выбор дела, ответственный и блок «Что сделано по делу»; остальное как сейчас. Дела учебные, записи взяты из панели; сохранённая цепочка у М-001 — пример. Выберите дело в списке.</div>
+  <div class="note"><b>Биржи → Конструктор.</b> Нажмите звено, стык или удерживайте Ctrl/⌘ для нескольких звеньев — библиотека справа обновится сразу.
+    «Вся цепочка» — всё по цепочке. Пустая ячейка: нажмите её и выберите инструмент сверху справа (или перетащите). На стыках — контрольная точка: цепочку можно проверять делением пополам.</div>
+
+  <div class="err-line" id="err-line" role="status" aria-live="polite"></div>
+
+  <div class="cols">
+  <section class="card">
+    <h2>Рабочая цепочка</h2>
+    <div class="caserow">
+      <div class="casepick"><label class="meta" for="order">Дело заказчика</label>
+      <select id="order"><option value="">— без дела —</option></select></div>
+      <div class="caselead"><div class="meta">Ответственный Architect</div><b id="lead">—</b></div>
+    </div>
+    <div class="meta" id="casestate"></div>
+    <details class="casebox" id="casebox" hidden><summary>Что сделано по делу</summary><div id="casesum"></div></details>
+    <label class="meta" for="task">Задание заказчика</label>
+    <textarea id="task" placeholder="Что происходит у заказчика: сайт, магазин, оплата, теги, аналитика, реклама…"></textarea>
+    <div class="row"><button class="btn sm" type="button" id="auto">Автозаполнение из задания</button>
+      <button class="btn sm" type="button" id="site">Определить по сайту</button>
+      <span class="meta">Жалоба видна в:</span><select id="where"></select></div>
+    <div class="row"><span class="meta">какого вида:</span><select id="kind">
+      <option value="">не выбрано</option>
+      <option value="нет данных">нет данных</option>
+      <option value="дубли">дубли</option>
+      <option value="неверное значение">неверное значение</option>
+      <option value="задержка">задержка</option>
+    </select></div>
+    <div class="row"><button class="btn sm" type="button" id="whole">Вся цепочка</button><span class="meta" id="selinfo"></span></div>
+    <div class="summary" id="summary"></div>
+    <div id="chain"></div>
+    <div class="row"><button class="btn sm" type="button" id="addslot">+ Добавить звено</button><select id="newplace" style="display:none"></select></div>
+    <h3>Влияют на всю цепочку</h3>
+    <div id="aff"></div>
+    <div class="row"><button class="btn pri" type="button" id="save-bottom">Сохранить к делу</button><span class="meta" id="savestate"></span></div>
+  </section>
+
+  <div class="right">
+  <section class="card">
+    <h2>Инструменты <span class="meta">· выбор и заполнение цепочки</span></h2>
+    <div class="chips" id="cats"></div>
+    <div class="tools" id="tools"></div>
+    <div class="meta" id="fillhint" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card">
+    <div class="libh"><h2>Информация из библиотеки</h2>
+      <select id="flt" aria-label="Фильтр записей библиотеки">
+        <option value="">все записи</option>
+        <option value="неисправности">неисправности</option>
+        <option value="контрольные точки">контрольные точки</option>
+        <option value="тупики">тупики</option>
+        <option value="решения">решения</option>
+        <option value="open">открытые источники</option>
+        <option value="ours">наша практика</option>
+      </select></div>
+    <div class="meta" id="libsel"></div>
+    <div id="lib"></div>
+  </section>
+  </div>
+  </div>
+</div></main></div>
+<script>
+(function(){var REG={"places": ["Сайт", "Домен", "Магазин", "Формы", "Оплата", "Теги", "Аналитика", "Реклама", "Индексация", "SEO", "Фиды", "CRM", "Почта", "Проверка"], "tools": [{"name": "WordPress", "category": "Сайты", "place": "Сайт", "affects": null, "aliases": ["WP", "wp-admin"], "now": "✅ подключён", "connect": []}, {"name": "Webflow", "category": "Сайты", "place": "Сайт", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Tilda", "category": "Сайты", "place": "Сайт", "affects": null, "aliases": ["Тильда"], "now": "нет", "connect": []}, {"name": "WooCommerce", "category": "Магазины", "place": "Магазин", "affects": null, "aliases": ["Woo", "WC"], "now": "✅ подключён", "connect": []}, {"name": "Shopify", "category": "Магазины", "place": "Магазин", "affects": null, "aliases": [], "now": "✅ подключён", "connect": []}, {"name": "STRATO", "category": "Домены, DNS", "place": "Домен", "affects": null, "aliases": ["Strato"], "now": "✅ подключён", "connect": []}, {"name": "Cloudflare", "category": "Домены, DNS", "place": "Домен", "affects": null, "aliases": ["CF"], "now": "нет", "connect": []}, {"name": "Contact Form 7", "category": "Формы", "place": "Формы", "affects": null, "aliases": ["CF7"], "now": "нет", "connect": []}, {"name": "Tally", "category": "Формы", "place": "Формы", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Typeform", "category": "Формы", "place": "Формы", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Formspree", "category": "Формы", "place": "Формы", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Google Analytics 4", "category": "Аналитика", "place": "Аналитика", "affects": null, "aliases": ["GA4", "Google Analytics", "Analytics"], "now": "✅ подключён", "connect": []}, {"name": "Google Tag Manager", "category": "Теги", "place": "Теги", "affects": null, "aliases": ["GTM", "Tag Manager"], "now": "✅ подключён", "connect": []}, {"name": "Google tag (gtag.js)", "category": "Теги", "place": "Теги", "affects": null, "aliases": ["gtag", "gtag.js", "Google tag"], "now": "✅ подключён", "connect": []}, {"name": "GTM4WP", "category": "Теги", "place": "Теги", "affects": null, "aliases": ["Google Tag Manager for WordPress", "duracelltomi"], "now": "✅ подключён", "connect": []}, {"name": "Meta Pixel", "category": "Теги", "place": "Теги", "affects": null, "aliases": ["Facebook Pixel", "Conversions API", "CAPI", "Meta CAPI"], "now": "нет", "connect": []}, {"name": "Google Ads", "category": "Реклама", "place": "Реклама", "affects": null, "aliases": ["AdWords", "Ads"], "now": "✅ подключён", "connect": []}, {"name": "Google Search Console", "category": "Индексация", "place": "Индексация", "affects": null, "aliases": ["Search Console", "GSC"], "now": "✅ подключён", "connect": []}, {"name": "Bing Webmaster Tools", "category": "Индексация", "place": "Индексация", "affects": null, "aliases": ["Bing Webmaster"], "now": "нет", "connect": []}, {"name": "Screaming Frog", "category": "SEO", "place": "SEO", "affects": null, "aliases": ["SEO Spider"], "now": "нет", "connect": []}, {"name": "Ahrefs", "category": "SEO", "place": "SEO", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "ChatGPT", "category": "GEO (ИИ-видимость)", "place": "SEO", "affects": null, "aliases": ["OpenAI"], "now": "✅ подключён", "connect": []}, {"name": "Perplexity", "category": "GEO", "place": "SEO", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Cookiebot", "category": "Cookies", "place": null, "affects": ["Теги", "Аналитика", "Реклама"], "aliases": ["Usercentrics"], "now": "нет", "connect": []}, {"name": "CookieYes", "category": "Cookies", "place": null, "affects": ["Теги", "Аналитика", "Реклама"], "aliases": [], "now": "нет", "connect": []}, {"name": "iubenda", "category": "Cookies", "place": null, "affects": ["Теги", "Аналитика", "Реклама"], "aliases": [], "now": "нет", "connect": []}, {"name": "Открытый баннер согласия", "category": "Cookies", "place": null, "affects": ["Теги", "Аналитика", "Реклама"], "aliases": ["cookieconsent", "Complianz", "баннер cookies"], "now": "✅ подключён", "connect": []}, {"name": "Stripe", "category": "Платежи", "place": "Оплата", "affects": null, "aliases": [], "now": "✅ подключён", "connect": []}, {"name": "PayPal", "category": "Платежи", "place": "Оплата", "affects": null, "aliases": [], "now": "✅ подключён", "connect": []}, {"name": "HubSpot", "category": "CRM", "place": "CRM", "affects": null, "aliases": [], "now": "✅ подключён", "connect": []}, {"name": "Bitrix24", "category": "CRM", "place": "CRM", "affects": null, "aliases": ["Битрикс24", "Bitrix"], "now": "нет", "connect": []}, {"name": "Brevo", "category": "Email", "place": "Почта", "affects": null, "aliases": ["Sendinblue"], "now": "✅ подключён", "connect": []}, {"name": "Mailchimp", "category": "Email", "place": "Почта", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Resend", "category": "Email", "place": "Почта", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "STRATO Webmail", "category": "Email", "place": "Почта", "affects": null, "aliases": [], "now": "✅ подключён", "connect": []}, {"name": "Google Merchant Center", "category": "Фиды", "place": "Фиды", "affects": null, "aliases": ["Merchant Center", "GMC", "Merchant"], "now": "✅ подключён", "connect": []}, {"name": "Meta Commerce Manager", "category": "Фиды", "place": "Фиды", "affects": null, "aliases": ["Facebook Catalog", "Commerce Manager"], "now": "нет", "connect": []}, {"name": "Channable", "category": "Управление фидами", "place": "Фиды", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "DataFeedWatch", "category": "Управление фидами", "place": "Фиды", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Lighthouse", "category": "Скорость", "place": "Проверка", "affects": null, "aliases": [], "now": "✅ подключён", "connect": []}, {"name": "PageSpeed Insights", "category": "Скорость", "place": "Проверка", "affects": null, "aliases": ["PSI", "CrUX", "PageSpeed"], "now": "✅ подключён", "connect": []}, {"name": "GTmetrix", "category": "Скорость", "place": "Проверка", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "WebPageTest", "category": "Скорость", "place": "Проверка", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "UptimeRobot", "category": "Доступность", "place": "Проверка", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Chrome DevTools", "category": "Диагностика", "place": "Проверка", "affects": null, "aliases": ["DevTools"], "now": "✅ подключён", "connect": []}, {"name": "Microsoft Clarity", "category": "Аналитика", "place": "Аналитика", "affects": null, "aliases": ["Clarity"], "now": "нет", "connect": []}, {"name": "Looker Studio", "category": "Аналитика", "place": "Аналитика", "affects": null, "aliases": ["Data Studio"], "now": "нет", "connect": []}, {"name": "BigQuery", "category": "Аналитика", "place": "Аналитика", "affects": null, "aliases": ["BQ"], "now": "нет", "connect": []}, {"name": "Server-side GTM", "category": "Теги", "place": "Теги", "affects": null, "aliases": ["sGTM", "Stape", "серверный GTM"], "now": "нет", "connect": []}, {"name": "GitHub", "category": "ИИ-сайты", "place": "Сайт", "affects": null, "aliases": [], "now": "✅ подключён", "connect": []}, {"name": "Vercel", "category": "ИИ-сайты", "place": "Сайт", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Netlify", "category": "ИИ-сайты", "place": "Сайт", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Supabase", "category": "ИИ-сайты", "place": "Сайт", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Lovable", "category": "ИИ-сайты", "place": "Сайт", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Bolt", "category": "ИИ-сайты", "place": "Сайт", "affects": null, "aliases": ["bolt.new"], "now": "нет", "connect": []}, {"name": "Replit", "category": "ИИ-сайты", "place": "Сайт", "affects": null, "aliases": [], "now": "нет", "connect": []}, {"name": "Rich Results Test", "category": "Валидаторы", "place": "Проверка", "affects": null, "aliases": ["Schema.org", "структурированные данные"], "now": "нет", "connect": []}]},CASES=[{"id": "М-002", "title": "Чайник TK-15: ошибка цены при совпадающих ценах", "arch": "Олег", "state": "В работе", "kind": "draft", "training": true, "text": "Учебная жалоба 2 (известный итог: цена совпадает во всех местах). Магазин на Shopify. Товар «Чайник TK-15», рынок Германия. В Merchant Center товар отклонён: «Несоответствие цены». Клиент проверил: на странице 49,90 €, но ошибка остаётся. Просит найти, где расхождение, и убрать ошибку.\n", "chain": [{"place": "Магазин", "tool": "Shopify"}, {"place": "Фиды", "tool": "Google Merchant Center"}], "sum": {"cause": "", "diag": [["shopify_DE_8812", "Совпадает", "В фиде 49,90 €"], ["TK-15", "Совпадает", "На странице и в разметке 49,90 €"], ["shopify_DE_8812", "Отклонён", "В карточке 49,90 € — цены совпадают во всех трёх местах"], ["итог тройной сверки", "Расхождения нет", "Расхождения в данных сейчас нет; править фид или страницу не нужно"], ["shopify_DE_8812", "Ждём данные", "Предварительно: ошибка от прежнего обхода. Подтвердить — дата проверки в карточке; до неё вывод открыт"]], "done": [], "check": "", "result": "Цены совпадают в трёх местах; правка данных не нужна. Ошибка, вероятно, от обхода до смены цены", "next": "Получить дату последней проверки из карточки; затем ждать перепроверки — приёмка ожидается"}}, {"id": "новая", "title": "Пример: новая заявка без ответственного", "arch": "", "state": "В работе", "kind": "none", "training": false, "text": "Магазин на WooCommerce, оплата Stripe. Покупки есть, в Google Analytics их нет.", "chain": [], "sum": null}, {"id": "М-001", "title": "Кофемолка KM-200: «Несоответствие цены»", "arch": "Олег", "state": "Архив", "kind": "saved", "training": true, "text": "Учебная жалоба 1 (известный итог: цена неверна в фиде). Магазин на WooCommerce, плагин выгрузки фида. Товар «Кофемолка KM-200», вариант чёрный, рынок Украина. В Merchant Center товар отклонён: «Несоответствие цены». На странице товара цена 1 299 ₴, в карточке Merchant Center — 999 ₴. Нужно, чтобы цена совпадала и ошибка исчезла.\n", "chain": [{"place": "Магазин", "tool": "WooCommerce"}, {"place": "Фиды", "tool": "Google Merchant Center"}], "sum": {"cause": "Причина — в формировании фида (этап «Формирование фида»): просроченная акция", "diag": [["wc_1842_black", "Расхождение", "Фид передаёт просроченную sale_price 999 ₴: акция закончилась 30.11, а плагин продолжает её выгружать"], ["KM-200 чёрный", "Совпадает с ожиданием", "На странице варианта 1 299 ₴, скидки нет — это верная цена"], ["wc_1842_black", "Отклонён", "Карточка показывает 999 ₴ из фида; ошибка — следствие просроченной sale_price"], ["итог тройной сверки", "Причина найдена", "Причина — в формировании фида (этап «Формирование фида»): просроченная акция"], ["после правки", "Проверено", "После правки цена 1 299 ₴ совпадает в трёх местах, исходная ошибка исчезла"]], "done": [], "check": "18:05 — страница, фид и карточка: 1 299 ₴ UAH; статус Approved; «Несоответствие цены» исчезла. Критерий выполнен.", "result": "Приёмка выполнена: цена совпадает, ошибка исчезла", "next": "Отчёт заказчику"}}, {"id": "М-003", "title": "Блендер BL-7: новая цена ещё обрабатывается", "arch": "Олег", "state": "Архив", "kind": "draft", "training": true, "text": "Учебная жалоба 3 (известный итог: обновление ещё обрабатывается). Магазин на собственной платформе, фид по URL, загрузка по расписанию раз в сутки. Товар «Блендер BL-7», рынок Польша. Вчера поменяли цену с 399 zł на 349 zł. На странице и в фиде уже 349 zł, а в карточке Merchant Center — 399 zł, товар отклонён: «Несоответствие цены». Час назад нажали «Обновить» у источника.\n", "chain": [{"place": "Фиды", "tool": "Google Merchant Center"}], "sum": {"cause": "", "diag": [["bl-7", "Новая цена", "В текущем фиде 349 zł"], ["BL-7", "Новая цена", "На странице 349 zł"], ["bl-7", "Старая цена", "Карточка с прежней ценой 399 zł при статусе Processing"], ["итог тройной сверки", "Карточка ≠ фид", "Расхождение между фидом и карточкой — смотрим загрузку и обработку"], ["источник feed.xml", "Получена", "Merchant Center получил версию с 349 zł в 17:02"], ["bl-7", "Проверено", "Обработка завершилась: карточка 349 zł, статус Approved, исходная ошибка исчезла"]], "done": [], "check": "18:25 — страница, фид и карточка: 349 zł PLN; статус Approved; ошибка исчезла. Правка не понадобилась — ждали обработку.", "result": "Приёмка выполнена без правки: обработка завершилась", "next": "Отчёт заказчику"}}, {"id": "А-002", "title": "Новая ставка легла у 3 из 5 ключевых фраз", "arch": "Алекс", "state": "Архив", "kind": "draft", "training": true, "text": "Учебная жалоба 2 (известный итог: правка легла частично — у 2 из 5 ключевых фраз ставка не изменилась из-за ошибки строк при загрузке). Интернет-магазин обуви, кампания «Кроссовки — бренд», ручная назначаемая цена за клик. Через Google Ads Editor подняли максимальную ставку для 5 ключевых фраз с 0,80 € до 1,20 € и опубликовали. Через сутки у трёх фраз средняя цена клика выросла, у двух — нет, показы у них прежние. Нужно понять, что применилось, и довести правку.\n", "chain": [{"place": "Реклама", "tool": "Google Ads"}], "sum": {"cause": "В файле загрузки Google Ads Editor у фраз «adidas samba купить» и «new balance 574» стоял тип соответствия «фразовое», а в аккаунте у них «точное». Editor не нашёл эти ключевые слова и пропустил строки с ошибкой; остальные три строки применились.", "diag": [["Ставки 5 фраз через Editor", "Ставка ключевого слова", "Правка — ставка 5 ключевых фраз; стратегия её использует"], ["История изменений", "3 из 5", "Изменение записано у 3 фраз из 5"], ["Журнал публикации Editor", "2 строки с ошибкой", "Причина: в файле загрузки у двух фраз неверный тип соответствия, Editor их не нашёл"], ["Контрольные фразы", "Не задеты", "Другие фразы не задеты"]], "done": ["Сверили файл загрузки, журнал публикации и историю изменений: новая ставка применилась у 3 из 5 фраз, у двух — ошибка «тип соответствия не найден».", "Повторно загрузили две строки с типом «точное» и ставкой 1,20 €; другие строки не трогали."], "check": "05.12 11:30: 5/5 целевых — 1,20 €, 2/2 контрольных — 0,80 €, ошибок публикации нет", "result": "Приёмка выполнена: правка доведена, другие фразы не задеты", "next": "Отчёт заказчику; «Сдан» — Owner"}}, {"id": "С-001", "title": "Статьи /blog/ исключены из индекса: noindex, которого нет в HTML", "arch": "Олег", "state": "Архив", "kind": "draft", "training": true, "text": "После обновления темы WordPress раздел /blog/ выпал из индекса Google: в Search Console у 40 статей «Excluded by ‘noindex’ tag». В HTML страниц мета-тега noindex нет. Нужно вернуть статьи в индекс.", "chain": [{"place": "Сайт", "tool": "WordPress"}, {"place": "Индексация", "tool": "Google Search Console"}], "sum": {"cause": "", "diag": [["Правило сервера", "Правка согласована", "Правило для тестового сайта попало на рабочий при обновлении темы"], ["Заголовки ответа /blog/", "Источник найден", "noindex ставит правило сервера для всего /blog/"], ["3 статьи /blog/", "noindex подтверждён", "Google видит noindex в HTTP-заголовке X-Robots-Tag, не в HTML"]], "done": [], "check": "После правки: curl -I — заголовка нет у 40 из 40; live-тест «URL is available to Google»; через 6 дней в индексе 38 из 40, 2 — «Crawled, currently not indexed» (контент, не запрет)", "result": "Приёмка: запрет снят у 40 из 40, в индексе 38", "next": "Отчёт заказчику"}}],BL={"Shopify|Google Merchant Center#whole": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["Shopify → Google Merchant Center"]}, "seams": [{"a": "Shopify", "b": "Google Merchant Center", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [], "решения": [], "тупики": []}, "gaps": ["Звено Shopify — опыта нет", "Звено Google Merchant Center — опыта нет", "Стык Shopify → Google Merchant Center — опыта нет"], "more": 0}, "Shopify|Google Merchant Center#link0": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["Shopify → Google Merchant Center"]}, "seams": [{"a": "Shopify", "b": "Google Merchant Center", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [], "решения": [], "тупики": []}, "gaps": ["Звено Shopify — опыта нет", "Звено Google Merchant Center — опыта нет", "Стык Shopify → Google Merchant Center — опыта нет"], "more": 0}, "Shopify|Google Merchant Center#link1": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["Shopify → Google Merchant Center"]}, "seams": [{"a": "Shopify", "b": "Google Merchant Center", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [], "решения": [], "тупики": []}, "gaps": ["Звено Shopify — опыта нет", "Звено Google Merchant Center — опыта нет", "Стык Shopify → Google Merchant Center — опыта нет"], "more": 0}, "Shopify|Google Merchant Center#seam0": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["Shopify → Google Merchant Center"]}, "seams": [{"a": "Shopify", "b": "Google Merchant Center", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [], "решения": [], "тупики": []}, "gaps": ["Звено Shopify — опыта нет", "Звено Google Merchant Center — опыта нет", "Стык Shopify → Google Merchant Center — опыта нет"], "more": 0}, "WooCommerce|Google Merchant Center#whole": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["WooCommerce → Google Merchant Center"]}, "seams": [{"a": "WooCommerce", "b": "Google Merchant Center", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0003", "text": "карточка заказа: статус «В обработке» (оплачен), способ оплаты, сумма и валюта; в «Примечаниях к заказу» строка платёжного модуля с номером платежа. Без примечания об оплате заказ создан, но не оплачен", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}], "решения": [], "тупики": [{"id": "З-0003", "text": "заказ, оплаченный не сразу (редирект, 3-D Secure), висит в «Ожидании оплаты», пока не придёт подтверждение; «Тестовый магазин» (demo store) не мешает оплате, это только надпись", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}]}, "gaps": ["Звено Google Merchant Center — опыта нет", "Стык WooCommerce → Google Merchant Center — опыта нет"], "more": 0}, "WooCommerce|Google Merchant Center#link0": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["WooCommerce → Google Merchant Center"]}, "seams": [{"a": "WooCommerce", "b": "Google Merchant Center", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0003", "text": "карточка заказа: статус «В обработке» (оплачен), способ оплаты, сумма и валюта; в «Примечаниях к заказу» строка платёжного модуля с номером платежа. Без примечания об оплате заказ создан, но не оплачен", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}], "решения": [], "тупики": [{"id": "З-0003", "text": "заказ, оплаченный не сразу (редирект, 3-D Secure), висит в «Ожидании оплаты», пока не придёт подтверждение; «Тестовый магазин» (demo store) не мешает оплате, это только надпись", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}]}, "gaps": ["Звено Google Merchant Center — опыта нет", "Стык WooCommerce → Google Merchant Center — опыта нет"], "more": 0}, "WooCommerce|Google Merchant Center#link1": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["WooCommerce → Google Merchant Center"]}, "seams": [{"a": "WooCommerce", "b": "Google Merchant Center", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0003", "text": "карточка заказа: статус «В обработке» (оплачен), способ оплаты, сумма и валюта; в «Примечаниях к заказу» строка платёжного модуля с номером платежа. Без примечания об оплате заказ создан, но не оплачен", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}], "решения": [], "тупики": [{"id": "З-0003", "text": "заказ, оплаченный не сразу (редирект, 3-D Secure), висит в «Ожидании оплаты», пока не придёт подтверждение; «Тестовый магазин» (demo store) не мешает оплате, это только надпись", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}]}, "gaps": ["Звено Google Merchant Center — опыта нет", "Стык WooCommerce → Google Merchant Center — опыта нет"], "more": 0}, "WooCommerce|Google Merchant Center#seam0": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["WooCommerce → Google Merchant Center"]}, "seams": [{"a": "WooCommerce", "b": "Google Merchant Center", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0003", "text": "карточка заказа: статус «В обработке» (оплачен), способ оплаты, сумма и валюта; в «Примечаниях к заказу» строка платёжного модуля с номером платежа. Без примечания об оплате заказ создан, но не оплачен", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}], "решения": [], "тупики": [{"id": "З-0003", "text": "заказ, оплаченный не сразу (редирект, 3-D Secure), висит в «Ожидании оплаты», пока не придёт подтверждение; «Тестовый магазин» (demo store) не мешает оплате, это только надпись", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}]}, "gaps": ["Звено Google Merchant Center — опыта нет", "Стык WooCommerce → Google Merchant Center — опыта нет"], "more": 0}, "Google Merchant Center#whole": {"summary": {"links": 1, "seams": 0, "ours": 0, "open_only": 0, "empty": 0, "empty_seams": []}, "seams": [], "groups": {"неисправности": [], "контрольные точки": [], "решения": [], "тупики": []}, "gaps": ["Звено Google Merchant Center — опыта нет"], "more": 0}, "Google Merchant Center#link0": {"summary": {"links": 1, "seams": 0, "ours": 0, "open_only": 0, "empty": 0, "empty_seams": []}, "seams": [], "groups": {"неисправности": [], "контрольные точки": [], "решения": [], "тупики": []}, "gaps": ["Звено Google Merchant Center — опыта нет"], "more": 0}, "Google Ads#whole": {"summary": {"links": 1, "seams": 0, "ours": 0, "open_only": 0, "empty": 0, "empty_seams": []}, "seams": [], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0005", "text": "«Цели → Конверсии → Сводка»: действие-конверсия с источником GA4 и статусом записи. Мгновенной точки нет — статус и числа обновляются с задержкой до суток; в цепочке проверять стык GA4 → Google Ads по связи и по ключевому событию в GA4", "why": "", "source": "open", "links": ["https://support.google.com/google-ads/answer/10632359"], "expired": false, "recheck": "в Google Ads «Цели → Конверсии» есть действия с источником «Google Analytics (GA4)»", "complaint": false}], "решения": [], "тупики": [{"id": "З-0005", "text": "тестовый аккаунт Google Ads не показывает рекламу и не набирает конверсий — проверка только устройства связи, не цифр", "why": "", "source": "open", "links": ["https://support.google.com/google-ads/answer/10632359"], "expired": false, "recheck": "в Google Ads «Цели → Конверсии» есть действия с источником «Google Analytics (GA4)»", "complaint": false}]}, "gaps": [], "more": 0}, "Google Ads#link0": {"summary": {"links": 1, "seams": 0, "ours": 0, "open_only": 0, "empty": 0, "empty_seams": []}, "seams": [], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0005", "text": "«Цели → Конверсии → Сводка»: действие-конверсия с источником GA4 и статусом записи. Мгновенной точки нет — статус и числа обновляются с задержкой до суток; в цепочке проверять стык GA4 → Google Ads по связи и по ключевому событию в GA4", "why": "", "source": "open", "links": ["https://support.google.com/google-ads/answer/10632359"], "expired": false, "recheck": "в Google Ads «Цели → Конверсии» есть действия с источником «Google Analytics (GA4)»", "complaint": false}], "решения": [], "тупики": [{"id": "З-0005", "text": "тестовый аккаунт Google Ads не показывает рекламу и не набирает конверсий — проверка только устройства связи, не цифр", "why": "", "source": "open", "links": ["https://support.google.com/google-ads/answer/10632359"], "expired": false, "recheck": "в Google Ads «Цели → Конверсии» есть действия с источником «Google Analytics (GA4)»", "complaint": false}]}, "gaps": [], "more": 0}, "WordPress|Google Search Console#whole": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["WordPress → Google Search Console"]}, "seams": [{"a": "WordPress", "b": "Google Search Console", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [], "решения": [], "тупики": []}, "gaps": ["Звено WordPress — опыта нет", "Звено Google Search Console — опыта нет", "Стык WordPress → Google Search Console — опыта нет"], "more": 0}, "WordPress|Google Search Console#link0": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["WordPress → Google Search Console"]}, "seams": [{"a": "WordPress", "b": "Google Search Console", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [], "решения": [], "тупики": []}, "gaps": ["Звено WordPress — опыта нет", "Звено Google Search Console — опыта нет", "Стык WordPress → Google Search Console — опыта нет"], "more": 0}, "WordPress|Google Search Console#link1": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["WordPress → Google Search Console"]}, "seams": [{"a": "WordPress", "b": "Google Search Console", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [], "решения": [], "тупики": []}, "gaps": ["Звено WordPress — опыта нет", "Звено Google Search Console — опыта нет", "Стык WordPress → Google Search Console — опыта нет"], "more": 0}, "WordPress|Google Search Console#seam0": {"summary": {"links": 2, "seams": 1, "ours": 0, "open_only": 0, "empty": 1, "empty_seams": ["WordPress → Google Search Console"]}, "seams": [{"a": "WordPress", "b": "Google Search Console", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [], "решения": [], "тупики": []}, "gaps": ["Звено WordPress — опыта нет", "Звено Google Search Console — опыта нет", "Стык WordPress → Google Search Console — опыта нет"], "more": 0}, "WooCommerce|Stripe|Google Analytics 4#whole": {"summary": {"links": 3, "seams": 2, "ours": 0, "open_only": 1, "empty": 1, "empty_seams": ["Stripe → Google Analytics 4"]}, "seams": [{"a": "WooCommerce", "b": "Stripe", "checkpoint": "Stripe Dashboard (тестовый режим) → платёж → Metadata: order_id совпадает с номером заказа, сумма и валюта совпадают с карточкой заказа WooCommerce", "record": "С-0003", "passes": "платёж (PaymentIntent) на сумму заказа в валюте магазина; номер заказа в Metadata и описании", "breaks": ["валюта магазина ≠ валюте платежа", "модуль Stripe в тестовом режиме, а ключи рабочие (или наоборот)", "способ оплаты Stripe выключен — заказ уходит другим способом"], "count": 1}, {"a": "Stripe", "b": "Google Analytics 4", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0003", "text": "карточка заказа: статус «В обработке» (оплачен), способ оплаты, сумма и валюта; в «Примечаниях к заказу» строка платёжного модуля с номером платежа. Без примечания об оплате заказ создан, но не оплачен", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "Stripe Dashboard в тестовом режиме → Payments: платёж со статусом Succeeded, сумма и валюта заказа, в Metadata номер заказа WooCommerce (order_id); отказ виден там же как Failed с кодом причины", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}, {"id": "З-0002", "text": "DebugView (режим отладки) или realtime: событие purchase есть и у него value, currency, transaction_id. Обычные отчёты для проверки не годятся — данные в них приходят с задержкой", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}], "решения": [], "тупики": [{"id": "З-0002", "text": "realtime показывает только последние 30 минут; вывод «в GA4 нет данных» по обычному отчёту сразу после исправления ложный (исполнитель ошибся так в протоколе №1)", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}, {"id": "З-0003", "text": "заказ, оплаченный не сразу (редирект, 3-D Secure), висит в «Ожидании оплаты», пока не придёт подтверждение; «Тестовый магазин» (demo store) не мешает оплате, это только надпись", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "тестовый и рабочий режимы — разные списки платежей и разные ключи: платёж «пропал», если смотреть не в том режиме", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}]}, "gaps": ["Стык Stripe → Google Analytics 4 — опыта нет"], "more": 0}, "WooCommerce|Stripe|Google Analytics 4#link0": {"summary": {"links": 3, "seams": 2, "ours": 0, "open_only": 1, "empty": 1, "empty_seams": ["Stripe → Google Analytics 4"]}, "seams": [{"a": "WooCommerce", "b": "Stripe", "checkpoint": "Stripe Dashboard (тестовый режим) → платёж → Metadata: order_id совпадает с номером заказа, сумма и валюта совпадают с карточкой заказа WooCommerce", "record": "С-0003", "passes": "платёж (PaymentIntent) на сумму заказа в валюте магазина; номер заказа в Metadata и описании", "breaks": ["валюта магазина ≠ валюте платежа", "модуль Stripe в тестовом режиме, а ключи рабочие (или наоборот)", "способ оплаты Stripe выключен — заказ уходит другим способом"], "count": 1}, {"a": "Stripe", "b": "Google Analytics 4", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0003", "text": "карточка заказа: статус «В обработке» (оплачен), способ оплаты, сумма и валюта; в «Примечаниях к заказу» строка платёжного модуля с номером платежа. Без примечания об оплате заказ создан, но не оплачен", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "Stripe Dashboard в тестовом режиме → Payments: платёж со статусом Succeeded, сумма и валюта заказа, в Metadata номер заказа WooCommerce (order_id); отказ виден там же как Failed с кодом причины", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}, {"id": "З-0002", "text": "DebugView (режим отладки) или realtime: событие purchase есть и у него value, currency, transaction_id. Обычные отчёты для проверки не годятся — данные в них приходят с задержкой", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}], "решения": [], "тупики": [{"id": "З-0002", "text": "realtime показывает только последние 30 минут; вывод «в GA4 нет данных» по обычному отчёту сразу после исправления ложный (исполнитель ошибся так в протоколе №1)", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}, {"id": "З-0003", "text": "заказ, оплаченный не сразу (редирект, 3-D Secure), висит в «Ожидании оплаты», пока не придёт подтверждение; «Тестовый магазин» (demo store) не мешает оплате, это только надпись", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "тестовый и рабочий режимы — разные списки платежей и разные ключи: платёж «пропал», если смотреть не в том режиме", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}]}, "gaps": ["Стык Stripe → Google Analytics 4 — опыта нет"], "more": 0}, "WooCommerce|Stripe|Google Analytics 4#link1": {"summary": {"links": 3, "seams": 2, "ours": 0, "open_only": 1, "empty": 1, "empty_seams": ["Stripe → Google Analytics 4"]}, "seams": [{"a": "WooCommerce", "b": "Stripe", "checkpoint": "Stripe Dashboard (тестовый режим) → платёж → Metadata: order_id совпадает с номером заказа, сумма и валюта совпадают с карточкой заказа WooCommerce", "record": "С-0003", "passes": "платёж (PaymentIntent) на сумму заказа в валюте магазина; номер заказа в Metadata и описании", "breaks": ["валюта магазина ≠ валюте платежа", "модуль Stripe в тестовом режиме, а ключи рабочие (или наоборот)", "способ оплаты Stripe выключен — заказ уходит другим способом"], "count": 1}, {"a": "Stripe", "b": "Google Analytics 4", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0003", "text": "карточка заказа: статус «В обработке» (оплачен), способ оплаты, сумма и валюта; в «Примечаниях к заказу» строка платёжного модуля с номером платежа. Без примечания об оплате заказ создан, но не оплачен", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "Stripe Dashboard в тестовом режиме → Payments: платёж со статусом Succeeded, сумма и валюта заказа, в Metadata номер заказа WooCommerce (order_id); отказ виден там же как Failed с кодом причины", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}, {"id": "З-0002", "text": "DebugView (режим отладки) или realtime: событие purchase есть и у него value, currency, transaction_id. Обычные отчёты для проверки не годятся — данные в них приходят с задержкой", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}], "решения": [], "тупики": [{"id": "З-0002", "text": "realtime показывает только последние 30 минут; вывод «в GA4 нет данных» по обычному отчёту сразу после исправления ложный (исполнитель ошибся так в протоколе №1)", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}, {"id": "З-0003", "text": "заказ, оплаченный не сразу (редирект, 3-D Secure), висит в «Ожидании оплаты», пока не придёт подтверждение; «Тестовый магазин» (demo store) не мешает оплате, это только надпись", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "тестовый и рабочий режимы — разные списки платежей и разные ключи: платёж «пропал», если смотреть не в том режиме", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}]}, "gaps": ["Стык Stripe → Google Analytics 4 — опыта нет"], "more": 0}, "WooCommerce|Stripe|Google Analytics 4#link2": {"summary": {"links": 3, "seams": 2, "ours": 0, "open_only": 1, "empty": 1, "empty_seams": ["Stripe → Google Analytics 4"]}, "seams": [{"a": "WooCommerce", "b": "Stripe", "checkpoint": "Stripe Dashboard (тестовый режим) → платёж → Metadata: order_id совпадает с номером заказа, сумма и валюта совпадают с карточкой заказа WooCommerce", "record": "С-0003", "passes": "платёж (PaymentIntent) на сумму заказа в валюте магазина; номер заказа в Metadata и описании", "breaks": ["валюта магазина ≠ валюте платежа", "модуль Stripe в тестовом режиме, а ключи рабочие (или наоборот)", "способ оплаты Stripe выключен — заказ уходит другим способом"], "count": 1}, {"a": "Stripe", "b": "Google Analytics 4", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0003", "text": "карточка заказа: статус «В обработке» (оплачен), способ оплаты, сумма и валюта; в «Примечаниях к заказу» строка платёжного модуля с номером платежа. Без примечания об оплате заказ создан, но не оплачен", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "Stripe Dashboard в тестовом режиме → Payments: платёж со статусом Succeeded, сумма и валюта заказа, в Metadata номер заказа WooCommerce (order_id); отказ виден там же как Failed с кодом причины", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}, {"id": "З-0002", "text": "DebugView (режим отладки) или realtime: событие purchase есть и у него value, currency, transaction_id. Обычные отчёты для проверки не годятся — данные в них приходят с задержкой", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}], "решения": [], "тупики": [{"id": "З-0002", "text": "realtime показывает только последние 30 минут; вывод «в GA4 нет данных» по обычному отчёту сразу после исправления ложный (исполнитель ошибся так в протоколе №1)", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}, {"id": "З-0003", "text": "заказ, оплаченный не сразу (редирект, 3-D Secure), висит в «Ожидании оплаты», пока не придёт подтверждение; «Тестовый магазин» (demo store) не мешает оплате, это только надпись", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "тестовый и рабочий режимы — разные списки платежей и разные ключи: платёж «пропал», если смотреть не в том режиме", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}]}, "gaps": ["Стык Stripe → Google Analytics 4 — опыта нет"], "more": 0}, "WooCommerce|Stripe|Google Analytics 4#seam0": {"summary": {"links": 3, "seams": 2, "ours": 0, "open_only": 1, "empty": 1, "empty_seams": ["Stripe → Google Analytics 4"]}, "seams": [{"a": "WooCommerce", "b": "Stripe", "checkpoint": "Stripe Dashboard (тестовый режим) → платёж → Metadata: order_id совпадает с номером заказа, сумма и валюта совпадают с карточкой заказа WooCommerce", "record": "С-0003", "passes": "платёж (PaymentIntent) на сумму заказа в валюте магазина; номер заказа в Metadata и описании", "breaks": ["валюта магазина ≠ валюте платежа", "модуль Stripe в тестовом режиме, а ключи рабочие (или наоборот)", "способ оплаты Stripe выключен — заказ уходит другим способом"], "count": 1}, {"a": "Stripe", "b": "Google Analytics 4", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0003", "text": "карточка заказа: статус «В обработке» (оплачен), способ оплаты, сумма и валюта; в «Примечаниях к заказу» строка платёжного модуля с номером платежа. Без примечания об оплате заказ создан, но не оплачен", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "Stripe Dashboard в тестовом режиме → Payments: платёж со статусом Succeeded, сумма и валюта заказа, в Metadata номер заказа WooCommerce (order_id); отказ виден там же как Failed с кодом причины", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}, {"id": "З-0002", "text": "DebugView (режим отладки) или realtime: событие purchase есть и у него value, currency, transaction_id. Обычные отчёты для проверки не годятся — данные в них приходят с задержкой", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}], "решения": [], "тупики": [{"id": "З-0002", "text": "realtime показывает только последние 30 минут; вывод «в GA4 нет данных» по обычному отчёту сразу после исправления ложный (исполнитель ошибся так в протоколе №1)", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}, {"id": "З-0003", "text": "заказ, оплаченный не сразу (редирект, 3-D Secure), висит в «Ожидании оплаты», пока не придёт подтверждение; «Тестовый магазин» (demo store) не мешает оплате, это только надпись", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "тестовый и рабочий режимы — разные списки платежей и разные ключи: платёж «пропал», если смотреть не в том режиме", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}]}, "gaps": ["Стык Stripe → Google Analytics 4 — опыта нет"], "more": 0}, "WooCommerce|Stripe|Google Analytics 4#seam1": {"summary": {"links": 3, "seams": 2, "ours": 0, "open_only": 1, "empty": 1, "empty_seams": ["Stripe → Google Analytics 4"]}, "seams": [{"a": "WooCommerce", "b": "Stripe", "checkpoint": "Stripe Dashboard (тестовый режим) → платёж → Metadata: order_id совпадает с номером заказа, сумма и валюта совпадают с карточкой заказа WooCommerce", "record": "С-0003", "passes": "платёж (PaymentIntent) на сумму заказа в валюте магазина; номер заказа в Metadata и описании", "breaks": ["валюта магазина ≠ валюте платежа", "модуль Stripe в тестовом режиме, а ключи рабочие (или наоборот)", "способ оплаты Stripe выключен — заказ уходит другим способом"], "count": 1}, {"a": "Stripe", "b": "Google Analytics 4", "checkpoint": null, "record": null, "passes": null, "breaks": [], "count": 0}], "groups": {"неисправности": [], "контрольные точки": [{"id": "З-0003", "text": "карточка заказа: статус «В обработке» (оплачен), способ оплаты, сумма и валюта; в «Примечаниях к заказу» строка платёжного модуля с номером платежа. Без примечания об оплате заказ создан, но не оплачен", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "Stripe Dashboard в тестовом режиме → Payments: платёж со статусом Succeeded, сумма и валюта заказа, в Metadata номер заказа WooCommerce (order_id); отказ виден там же как Failed с кодом причины", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}, {"id": "З-0002", "text": "DebugView (режим отладки) или realtime: событие purchase есть и у него value, currency, transaction_id. Обычные отчёты для проверки не годятся — данные в них приходят с задержкой", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}], "решения": [], "тупики": [{"id": "З-0002", "text": "realtime показывает только последние 30 минут; вывод «в GA4 нет данных» по обычному отчёту сразу после исправления ложный (исполнитель ошибся так в протоколе №1)", "why": "", "source": "ours_unconfirmed", "links": ["owner-materials/031-protocol-1.md", "experience-table.md №9", "https://support.google.com/analytics/answer/7201382"], "expired": false, "recheck": "", "complaint": false}, {"id": "З-0003", "text": "заказ, оплаченный не сразу (редирект, 3-D Secure), висит в «Ожидании оплаты», пока не придёт подтверждение; «Тестовый магазин» (demo store) не мешает оплате, это только надпись", "why": "", "source": "open", "links": ["https://woocommerce.com/document/managing-orders/view-edit-or-add-an-order/"], "expired": false, "recheck": "в админке стенда «WooCommerce → Заказы» у заказа видны статус, способ оплаты и «Примечания к заказу»", "complaint": false}, {"id": "З-0004", "text": "тестовый и рабочий режимы — разные списки платежей и разные ключи: платёж «пропал», если смотреть не в том режиме", "why": "", "source": "open", "links": ["https://docs.stripe.com/payments/payment-intents", "https://docs.stripe.com/testing"], "expired": false, "recheck": "Stripe Dashboard, переключатель «Test mode» включён — раздел Payments открывается", "complaint": false}]}, "gaps": ["Стык Stripe → Google Analytics 4 — опыта нет"], "more": 0}};
+function J(d,s){return Promise.resolve(new Response(JSON.stringify(d),{status:s||200}))}
+window.fetch=function(u,o){u=String(u);
+ if(u.indexOf('/api/chain/registry')===0)return J(REG);
+ if(u==='/api/orders')return J({orders:CASES});
+ var m=/\/api\/orders\/([^/]+)\/chain/.exec(u);
+ if(m){if(o&&o.method==='POST')return J({saved_at:'(макет, не записано)'});var c=CASES.filter(function(x){return x.id===decodeURIComponent(m[1])})[0];return J({text:c.text,where:'',kind:'',chain:c.chain,affects:[]})}
+ if(u==='/api/chain/build'){var b=JSON.parse(o.body),k=b.chain.map(function(c){return c.tool||''}).join('|'),s=b.selection||{};return J(BL[k+'#'+s.type+(s.ids||[]).join(',')]||BL[k+'#whole']||{summary:{links:b.chain.length,seams:Math.max(0,b.chain.length-1),ours:0,open_only:0,empty:0,empty_seams:[]},seams:[],groups:{},gaps:[],more:0})}
+ if(u.indexOf('/api/chain/detect')===0)return J({tools:["WooCommerce", "Stripe", "Google Analytics 4"]});
+ return J({error:'в макете не работает'},400)};
+document.addEventListener('click',function(e){if(e.target.closest('#menu007 a'))e.preventDefault()},true);})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  };
+
+  var GROUP_ORDER = ['неисправности', 'контрольные точки', 'решения', 'тупики'];
+  var GROUP_NAME = {
+    'неисправности': 'Типичные неисправности',
+    'контрольные точки': 'Контрольные точки',
+    'решения': 'Решения',
+    'тупики': 'Известные тупики'
+  };
+  var GROUP_EN = {
+    'неисправности': 'faults',
+    'контрольные точки': 'checkpoints',
+    'решения': 'solutions',
+    'тупики': 'dead_ends'
+  };
+  var SOURCE_LABEL = {
+    'ours': 'наша практика',
+    'ours_unconfirmed': 'не подтверждено',
+    'open': 'открытый источник'
+  };
+
+  var places = [];
+  var tools = [];
+  var chain = [];
+  var affects = [];
+  var sel = { type: 'whole', ids: [] };
+  var cat = '';
+  var where = '';
+  var kind = '';
+  var buildData = null;
+  var orders = [];
+  var orderId = '';
+  var buildReq = 0;
+  var orderChainReq = 0;
+  var autofillReq = 0;
+  var saveReq = 0;
+  var siteReq = 0;
+  var siteBusy = false;
+  var siteMarks = {};
+  var siteNotice = '';
+  var chainRev = 0;
+  var saveNotice = '';
+  var research = {};
+  var putNotice = '';
+
+  function bumpChain() { chainRev += 1; }
+
+  function plural(n, one, few, many) {
+    var a = Math.abs(n) % 100;
+    var b = a % 10;
+    if (a > 10 && a < 20) return many;
+    if (b > 1 && b < 5) return few;
+    if (b === 1) return one;
+    return many;
+  }
+
+  function toolByName(name) {
+    for (var i = 0; i < tools.length; i += 1) {
+      if (tools[i].name === name) return tools[i];
+    }
+    return null;
+  }
+
+  function nowBadge(value) {
+    var text = String(value == null ? '' : value).trim();
+    if (text.indexOf('✅') === 0) {
+      var label = text.replace(/^✅\s*/, '').slice(0, 24);
+      return { cls: 'b-ok', label: label || 'нет' };
+    }
+    return { cls: 'b-no', label: 'нет' };
+  }
+
+  function categories() {
+    var seen = {};
+    var out = [];
+    tools.forEach(function (t) {
+      var c = t.category || 'Прочее';
+      if (!seen[c]) { seen[c] = true; out.push(c); }
+    });
+    return out;
+  }
+
+  function categoryForPlace(place) {
+    for (var i = 0; i < tools.length; i += 1) {
+      if (tools[i].place === place) return tools[i].category || cat;
+    }
+    return cat;
+  }
+
+  function normalizePlaces(raw) {
+    var out = [];
+    (raw || []).forEach(function (p) {
+      var name = typeof p === 'string' ? p : (p && (p.name || p.place || p.title || p.key));
+      if (name && out.indexOf(name) < 0) out.push(name);
+    });
+    return out;
+  }
+
+  function derivePlaces() {
+    var out = [];
+    tools.forEach(function (t) {
+      if (t.place && out.indexOf(t.place) < 0) out.push(t.place);
+    });
+    return out;
+  }
+
+  function placeIndex(place) {
+    var i = places.indexOf(place);
+    return i < 0 ? 999 : i;
+  }
+
+  function sortChain() {
+    chain.sort(function (a, b) {
+      return placeIndex(a.place) - placeIndex(b.place);
+    });
+  }
+
+  function insertByPlace(list, item) {
+    var pi = placeIndex(item.place);
+    var at = 0;
+    for (var i = 0; i < list.length; i += 1) {
+      if (placeIndex(list[i].place) < pi) at = i + 1;
+    }
+    list.splice(at, 0, item);
+    return at;
+  }
+
+  function researchKey(a, b) { return b ? a + ' → ' + b : a; }
+
+  function researchHtml(a, b) {
+    var key = researchKey(a, b);
+    var st = research[key];
+    var btn = '<button class="btn sm pri" type="button" data-research="1" data-a="' + esc(a) +
+      '" data-b="' + esc(b || '') + '">Исследовать</button>';
+    if (!st) return btn;
+    var d = st.data || {};
+    if (st.status === 'running') {
+      return '<span class="meta">исследуется… (разведчик, до $0,05)</span>';
+    }
+    if (st.status === 'cap') {
+      return '<span class="meta">месячный потолок расходов достигнут</span>';
+    }
+    if (st.status === 'written') {
+      var tokens = (((d.tokens || {}).input || 0) + ((d.tokens || {}).output || 0)) / 1000;
+      var cost = Number(d.cost_usd || 0).toFixed(2).replace('.', ',');
+      return '<span class="meta">записано ' + esc(d.record || '') + ' · $' + cost + ' · ' +
+        Math.round(tokens) + ' тыс. токенов · доля месячного потолка ' + esc(d.share_pct) + ' %</span>';
+    }
+    var reason = (d.reason || 'не записано');
+    var out = '<span class="meta">не записано: ' + esc(reason) + '</span>';
+    if (d.text) {
+      out += '<details><summary>ответ разведчика</summary><pre>' + esc(d.text) + '</pre></details>';
+    }
+    return out;
+  }
+
+  function researchNotices() {
+    var out = '';
+    Object.keys(research).forEach(function (key) {
+      var st = research[key] || {};
+      if (st.status !== 'written' && st.status !== 'failed') return;
+      out += '<div class="rec">' + esc(key) + ' · ' + researchHtml(st.a, st.b || null) + '</div>';
+    });
+    return out;
+  }
+
+  function gapTarget(gap) {
+    var m = String(gap || '').match(/^Стык (.+?) → (.+) — опыта нет$/);
+    if (m) return { a: m[1], b: m[2] };
+    m = String(gap || '').match(/^Звено (.+) — опыта нет$/);
+    if (m) return { a: m[1], b: null };
+    return null;
+  }
+
+  function setResearch(a, b, state) {
+    var key = researchKey(a, b || null);
+    research[key] = { a: a, b: b || null, status: state.status, data: state.data || {} };
+  }
+
+  function startResearch(a, b) {
+    b = b || null;
+    var key = researchKey(a, b);
+    setResearch(a, b, { status: 'running' });
+    renderAll();
+    return api('/api/chain/research', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ a: a, b: b })
+    }).then(function (data) {
+      if (!research[key] || research[key].status !== 'running') return;
+      research[key].task_id = data && data.task_id;
+      renderAll();
+      pollResearch(a, b, key, Date.now());
+    }).catch(function (err) {
+      if (err && err.status === 409) setResearch(a, b, { status: 'cap' });
+      else setResearch(a, b, { status: 'failed', data: { reason: err && err.message } });
+      renderAll();
+    });
+  }
+
+  function pollResearch(a, b, key, started) {
+    if (!research[key] || research[key].status !== 'running') return;
+    if (Date.now() - started > 600000) {
+      setResearch(a, b, { status: 'failed', data: { reason: 'время ожидания истекло' } });
+      renderAll();
+      return;
+    }
+    setTimeout(function () {
+      if (!research[key] || research[key].status !== 'running') return;
+      var url = '/api/chain/research?a=' + encodeURIComponent(a) +
+        (b ? '&b=' + encodeURIComponent(b) : '');
+      api(url).then(function (data) {
+        if (!research[key] || research[key].status !== 'running') return;
+        if (data && data.state === 'written') {
+          setResearch(a, b, { status: 'written', data: data });
+          renderAll();
+          refreshBuild();
+          return;
+        }
+        if (data && data.reason) {
+          setResearch(a, b, { status: 'failed', data: data });
+          renderAll();
+          return;
+        }
+        research[key].data = data || {};
+        pollResearch(a, b, key, started);
+      }).catch(function (err) {
+        if (err && err.status === 404) {
+          pollResearch(a, b, key, started);
+          return;
+        }
+        setResearch(a, b, { status: 'failed', data: { reason: err && err.message } });
+        renderAll();
+      });
+    }, 10000);
+  }
+
+  function baseChain() {
+    return [];
+  }
+
+  function resetChain() {
+    chain = baseChain();
+    sortChain();
+    affects = [];
+    where = '';
+    kind = '';
+    siteMarks = {};
+    siteNotice = '';
+    if ($('task')) $('task').value = '';
+    if ($('kind')) $('kind').value = '';
+    bumpChain();
+  }
+
+  function normalizeChain(raw) {
+    var out = [];
+    var seen = {};
+    (raw || []).forEach(function (x) {
+      if (x && x.place && !seen[x.place]) {
+        seen[x.place] = true;
+        out.push({ place: x.place, tool: x.tool || null });
+      }
+    });
+    return out;
+  }
+
+  function applyOrderChain(data) {
+    var task = $('task');
+    if (task) task.value = (data && data.text) || '';
+    where = (data && data.where) || '';
+    kind = (data && data.kind) || '';
+    var kk = $('kind');
+    if (kk) kk.value = kind;
+    affects = (data && Array.isArray(data.affects)) ? data.affects.slice() : [];
+    siteMarks = {};
+    siteNotice = '';
+    var list = (data && Array.isArray(data.chain)) ? data.chain : [];
+    chain = list.length ? normalizeChain(list) : [];
+    if (!list.length) sortChain();
+    if (!chain.length) chain = [];
+    bumpChain();
+  }
+
+  function api(url, opts) {
+    return fetch(url, opts).then(function (res) {
+      return res.text().then(function (raw) {
+        var data = null;
+        if (raw) {
+          try { data = JSON.parse(raw); } catch (e) { data = null; }
+        }
+        if (!res.ok) {
+          var msg = (data && (data.error || data.message)) || ('HTTP ' + res.status);
+          var err = new Error(msg);
+          err.status = res.status;
+          throw err;
+        }
+        return data || {};
+      });
+    });
+  }
+
+  function showError(err) {
+    var line = $('err-line');
+    if (!line) return;
+    if (err && err.status === 404) {
+      line.textContent = 'Сборка ещё не выложена — пункт 7.2 (panel/chain_store.py и /api/chain/*) ещё не готов.';
+    } else {
+      line.textContent = 'Не удалось загрузить данные: ' + (err && err.message ? err.message : String(err));
+    }
+  }
+
+  function clearError() {
+    var line = $('err-line');
+    if (line) line.textContent = '';
+  }
+
+  function connCount(name) {
+    var t = toolByName(name);
+    if (!t || !Array.isArray(t.connect)) return 0;
+    return t.connect.length;
+  }
+
+  function findSeam(a, b) {
+    var list = (buildData && Array.isArray(buildData.seams)) ? buildData.seams : [];
+    for (var i = 0; i < list.length; i += 1) {
+      var s = list[i] || {};
+      if (s.a === a && s.b === b) return s;
+    }
+    return null;
+  }
+
+  function selectedToolNames() {
+    if (sel.type === 'whole') {
+      var all = chain.map(function (c) { return c.tool; }).filter(Boolean);
+      return all.concat(affects.filter(function (a) { return all.indexOf(a) < 0; }));
+    }
+    if (sel.type === 'seam') {
+      var i = sel.ids[0];
+      return [chain[i] && chain[i].tool, chain[i + 1] && chain[i + 1].tool].filter(Boolean);
+    }
+    if (sel.type === 'aff') {
+      return [affects[sel.ids[0]]].filter(Boolean);
+    }
+    return sel.ids.map(function (i) { return chain[i] && chain[i].tool; }).filter(Boolean);
+  }
+
+  function selectionPayload() {
+    return { type: sel.type, ids: sel.ids, tools: selectedToolNames() };
+  }
+
+  function selectionTitle() {
+    var ts = selectedToolNames();
+    if (sel.type === 'whole') return 'вся цепочка';
+    if (sel.type === 'seam') return 'стык ' + ts.join(' → ');
+    if (sel.type === 'aff') return ts.join(' + ');
+    return ts.join(' + ');
+  }
+
+  function renderSummary() {
+    var el = $('summary');
+    if (!el) return;
+    var line = '';
+    if (buildData && buildData.summary) {
+      var s = buildData.summary;
+      var links = s.links || 0;
+      var seams = s.seams || 0;
+      line = links + ' ' + plural(links, 'звено', 'звена', 'звеньев') + ', ' +
+        seams + ' ' + plural(seams, 'стык', 'стыка', 'стыков') + ': ' +
+        'наша практика — ' + (s.ours || 0) + ', только открытые источники — ' + (s.open_only || 0) +
+        ', пусто — ' + (s.empty || 0);
+      if (Array.isArray(s.empty_seams) && s.empty_seams.length) {
+        line += ' (' + s.empty_seams.map(esc).join(', ') + ')';
+      }
+    }
+    if (siteNotice) line = line ? line + ' · ' + siteNotice : siteNotice;
+    el.textContent = line;
+  }
+
+  function renderChain() {
+    var host = $('chain');
+    if (!host) return;
+    var h = '';
+    if (!chain.length) {
+      h += '<div class="empty-hint">Цепочка пуста — заполните из задания или добавьте звено</div>';
+    }
+    chain.forEach(function (c, i) {
+      var on = (sel.type === 'link' && sel.ids.indexOf(i) >= 0) || sel.type === 'whole';
+      var target = !c.tool && sel.type === 'link' && sel.ids[0] === i;
+      var has = !!c.tool;
+      var single = sel.type === 'link' && sel.ids.length === 1 && sel.ids[0] === i;
+      var moves = single
+        ? '<span class="move">' +
+          '<button class="x" type="button" data-up="' + i + '" title="Выше (Alt+↑)" aria-label="Переместить выше">↑</button>' +
+          '<button class="x" type="button" data-down="' + i + '" title="Ниже (Alt+↓)" aria-label="Переместить ниже">↓</button>' +
+          '</span>'
+        : '';
+      h += '<div class="slot ' + (has ? '' : 'empty') + ' ' + (on ? 'sel' : '') + ' ' +
+        (target ? 'target' : '') + '" draggable="true" data-i="' + i + '" tabindex="0" role="button">' +
+        '<span class="grip" aria-hidden="true">⋮⋮</span>' +
+        '<span class="pl">' + (i + 1) + '. ' + esc(c.place) + '</span>' +
+        '<span class="tool">' + (has ? esc(c.tool) : '+ Пустая ячейка') + '</span>' +
+        (has && siteMarks[c.tool] ? '<span class="badge b-test" title="' + esc(siteMarks[c.tool]) + '">по сайту</span>' : '') +
+        (has ? '<span class="cnt">' + connCount(c.tool) + ' зап.</span>' : '') +
+        moves +
+        '<button class="x" type="button" data-del="' + i + '" title="Удалить">×</button></div>';
+      if (i < chain.length - 1) {
+        var a = c.tool;
+        var b = chain[i + 1].tool;
+        var seam = (a && b) ? findSeam(a, b) : null;
+        var n = seam ? (seam.count || 0) : 0;
+        var cp = seam && seam.checkpoint ? seam.checkpoint : '';
+        var s = sel.type === 'seam' && sel.ids[0] === i;
+        var text = cp
+          ? '✓ <b>' + esc(cp) + '</b>'
+          : 'стык ' + (a ? esc(a) : '…') + ' → ' + (b ? esc(b) : '…') + ': контрольной точки нет';
+        var researchLine = (a && b && (!cp || research[researchKey(a, b)]))
+          ? ' ' + researchHtml(a, b) : '';
+        h += '<div class="seam ' + (cp ? '' : 'unk') + ' ' + (s ? 'sel' : '') + '" data-seam="' + i + '" tabindex="0" role="button">' +
+          text + ' · ' + (n ? n + ' зап.' : 'записей нет') + researchLine + '</div>';
+      }
+    });
+    host.innerHTML = h;
+
+    var affHost = $('aff');
+    if (affHost) {
+      affHost.innerHTML = affects.map(function (n, i) {
+        var on = sel.type === 'aff' && sel.ids[0] === i;
+        return '<div class="aff ' + (on ? 'sel' : '') + '" data-aff="' + i + '" tabindex="0" role="button"><b>' + esc(n) +
+          '</b> — влияет на всю цепочку · ' + connCount(n) + ' зап.' +
+          (siteMarks[n] ? '<span class="badge b-test" title="' + esc(siteMarks[n]) + '">по сайту</span>' : '') +
+          '<button class="x" type="button" data-delaff="' + i + '" title="Убрать">×</button></div>';
+      }).join('') || '<div class="meta">нет</div>';
+    }
+
+    var whereEl = $('where');
+    if (whereEl) {
+      var opts = '<option value="">не выбрано</option>' + chain.map(function (c) {
+        return '<option value="' + esc(c.place) + '"' + (c.place === where ? ' selected' : '') + '>' + esc(c.place) + '</option>';
+      }).join('');
+      whereEl.innerHTML = opts;
+    }
+
+    var info = $('selinfo');
+    if (info) info.textContent = 'Ctrl/⌘ + щелчок — несколько звеньев';
+  }
+
+  function renderTools() {
+    var catsHost = $('cats');
+    var toolsHost = $('tools');
+    if (!catsHost || !toolsHost) return;
+    var cs = categories();
+    if (!cat || cs.indexOf(cat) < 0) cat = cs[0] || '';
+    catsHost.innerHTML = cs.map(function (c) {
+      return '<button class="chip ' + (c === cat ? 'on' : '') + '" type="button" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+
+    var list = tools.filter(function (t) { return (t.category || 'Прочее') === cat; });
+    toolsHost.innerHTML = list.map(function (t) {
+      var badge = nowBadge(t.now);
+      var cls = badge.cls, label = badge.label;
+      return '<div class="tl" draggable="true" data-tool="' + esc(t.name) + '" title="' + esc(t.name) + '" tabindex="0" role="button">' +
+        esc(t.name) + '<span class="badge ' + cls + '">' + esc(label) + '</span></div>';
+    }).join('') +
+      '<div class="tl" data-other="1" title="новый инструмент добавляет Architect в реестр" tabindex="0" role="button">+ Добавить в реестр…</div>';
+
+    var hint = $('fillhint');
+    if (hint) {
+      if (putNotice) {
+        hint.textContent = putNotice;
+        putNotice = '';
+      } else {
+        var tgt = (sel.type === 'link' && sel.ids.length === 1) ? chain[sel.ids[0]] : null;
+        if (tgt) {
+          hint.innerHTML = 'Нажмите инструмент — он встанет в звено <b>' + esc(tgt.place) + '</b>' +
+            (tgt.tool ? ' вместо ' + esc(tgt.tool) : '') + '. Или перетащите в любое звено слева.';
+        } else {
+          hint.innerHTML = 'Выберите одно звено слева, затем нажмите инструмент; или перетащите инструмент в звено.';
+        }
+      }
+    }
+  }
+
+  function groupRecords(g) {
+    var groups = (buildData && buildData.groups) || {};
+    var list = groups[g];
+    if (!Array.isArray(list)) list = groups[GROUP_EN[g]];
+    return Array.isArray(list) ? list : [];
+  }
+
+  function sourceLabel(rec) {
+    if (rec && rec.expired) return rec.recheck || 'перепроверить';
+    return SOURCE_LABEL[rec && rec.source] || 'не подтверждено';
+  }
+
+  function sourceClass(rec) {
+    if (rec && rec.expired) return 'old';
+    if (rec && rec.source === 'ours') return 'ours';
+    if (rec && rec.source === 'open') return 'open';
+    return 'old';
+  }
+
+  function filterRecords(list, f) {
+    if (!f) return list;
+    if (f === 'open') return list.filter(function (r) { return r && r.source === 'open'; });
+    if (f === 'ours') return list.filter(function (r) { return r && (r.source === 'ours' || r.source === 'ours_unconfirmed'); });
+    return list;
+  }
+
+  function seamBlockHtml(seam) {
+    seam = seam || {};
+    var h = '<div class="grp seam-rec"><h3>Стык ' + esc(seam.a || '…') + ' → ' + esc(seam.b || '…') + '</h3>';
+    h += '<div class="rec">' + (seam.checkpoint
+      ? '✓ <b>' + esc(seam.checkpoint) + '</b>'
+      : 'контрольной точки нет') +
+      (seam.record ? '<span class="s open">запись ' + esc(seam.record) + '</span>' : '') + '</div>';
+    if (seam.passes) {
+      h += '<div class="rec">передаётся: ' + esc(seam.passes) + '</div>';
+    }
+    if (Array.isArray(seam.breaks) && seam.breaks.length) {
+      h += '<div class="rec"><b>Где рвётся</b>' +
+        seam.breaks.map(function (item) { return '<div>— ' + esc(item) + '</div>'; }).join('') +
+        '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function seamBlocksHtml() {
+    var pairs = [];
+    if (sel.type === 'seam') {
+      var i = sel.ids[0];
+      if (chain[i] && chain[i + 1]) pairs.push([chain[i].tool, chain[i + 1].tool]);
+    } else if (sel.type === 'whole') {
+      for (var j = 0; j < chain.length - 1; j += 1) {
+        pairs.push([chain[j].tool, chain[j + 1].tool]);
+      }
+    }
+    var out = '';
+    pairs.forEach(function (pair) {
+      if (!pair[0] || !pair[1]) return;
+      var seam = findSeam(pair[0], pair[1]);
+      if (!seam) return;
+      if (sel.type === 'whole' && !seam.record) return;
+      out += seamBlockHtml(seam);
+    });
+    return out;
+  }
+
+  function renderLib() {
+    var host = $('lib');
+    var info = $('libsel');
+    if (!host) return;
+    var ts = selectedToolNames();
+    var title = selectionTitle();
+    if (info) {
+      info.innerHTML = 'Выбрано: <b>' + esc(title || 'пустая ячейка') + '</b>' +
+        ((sel.type === 'whole' || ts.length > 1) ? ' · сначала записи о совместной работе' : '');
+    }
+
+    var fltEl = $('flt');
+    var f = fltEl ? fltEl.value : '';
+
+    if (!ts.length) {
+      host.innerHTML = '<div class="empty-hint">Ячейка пустая — выберите для неё инструмент сверху.</div>';
+      return;
+    }
+
+    var seamHtml = seamBlocksHtml();
+    var h = seamHtml;
+    var any = false;
+    GROUP_ORDER.forEach(function (g) {
+      if (f && f !== 'open' && f !== 'ours' && f !== g) return;
+      var list = filterRecords(groupRecords(g), f);
+      if (!list.length) return;
+      any = true;
+      h += '<div class="grp"><h3>' + esc(GROUP_NAME[g]) + '</h3>';
+      list.forEach(function (r) {
+        r = r || {};
+        h += '<div class="rec ' + (r.complaint ? 'top' : '') + '">' + esc(r.text || '') +
+          (r.complaint ? '<span class="hl">по жалобе</span>' : '') +
+          '<span class="s ' + sourceClass(r) + '">' + esc(sourceLabel(r)) + '</span>' +
+          '<div class="why">' + esc(r.why || '') + '</div></div>';
+      });
+      h += '</div>';
+    });
+
+    if (buildData && buildData.more) {
+      h += '<div class="meta" style="margin-top:8px">ещё ' + esc(buildData.more) + '</div>';
+    }
+
+    if (!any && !(buildData && buildData.more) && !seamHtml) {
+      h = '<div class="empty-hint">По выбранному записей нет.</div>';
+    }
+
+    checkGaps(ts, function (gapsHtml) {
+      host.innerHTML = h + researchNotices() + gapsHtml;
+    });
+  }
+
+  function checkGaps(ts, done) {
+    var gaps = (buildData && Array.isArray(buildData.gaps)) ? buildData.gaps : [];
+    if (!gaps.length) { done(''); return; }
+    var rows = gaps.map(function (g) {
+      var target = gapTarget(g);
+      return '<div class="gap-row"><b>' + esc(g) + '</b>' +
+        (target ? ' ' + researchHtml(target.a, target.b) : '') + '</div>';
+    }).join('');
+    var extra = '<div class="gap"><div style="flex:1 1 100%">Нет в библиотеке:</div>' + rows +
+      '<span class="meta">Разведчик соберёт из документации со ссылками (пункт 7.3), до $0,05; ' +
+      'запишется как «открытый источник»</span></div>';
+    done(extra);
+  }
+
+  function renderAll() {
+    renderChain();
+    renderSummary();
+    renderTools();
+    renderLib();
+  }
+
+  function refreshBuild() {
+    var seq = ++buildReq;
+    var forOrder = orderId;
+    var body = {
+      chain: chain.map(function (c) { return { place: c.place, tool: c.tool }; }),
+      affects: affects.slice(),
+      where: where,
+      kind: kind,
+      selection: selectionPayload()
+    };
+    return api('/api/chain/build', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (data) {
+      if (seq !== buildReq || forOrder !== orderId) return;
+      buildData = data || {};
+      clearError();
+    }).catch(function (err) {
+      if (seq !== buildReq || forOrder !== orderId) return;
+      buildData = null;
+      showError(err);
+    }).then(function () {
+      if (seq !== buildReq || forOrder !== orderId) return;
+      renderAll();
+    });
+  }
+
+  function put(name) {
+    var tool = toolByName(name);
+    if (!tool) return refreshBuild();
+    bumpChain();
+    if (Array.isArray(tool.affects) && tool.affects.length) {
+      if (affects.indexOf(name) < 0) affects.push(name);
+      sel = { type: 'aff', ids: [affects.indexOf(name)] };
+      putNotice = 'поставлено в «Влияют на всю цепочку»';
+      return refreshBuild();
+    }
+    if (tool.place) {
+      var idx = chain.findIndex(function (c) { return c.place === tool.place; });
+      if (idx < 0) idx = insertByPlace(chain, { place: tool.place, tool: null });
+      chain[idx].tool = name;
+      sel = { type: 'link', ids: [idx] };
+      putNotice = 'поставлено в ' + tool.place;
+      return refreshBuild();
+    }
+    return refreshBuild();
+  }
+
+  function fillFromDetected(names, evidence) {
+    var placed = [];
+    (names || []).forEach(function (name) {
+      var tool = toolByName(name);
+      if (!tool) return;
+      var did = false;
+      if (tool.place) {
+        var idx = -1;
+        for (var i = 0; i < chain.length; i += 1) {
+          if (chain[i].place === tool.place) { idx = i; break; }
+        }
+        if (idx < 0) {
+          insertByPlace(chain, { place: tool.place, tool: name });
+          did = true;
+        } else if (!chain[idx].tool) {
+          chain[idx].tool = name;
+          did = true;
+        }
+      }
+      if (Array.isArray(tool.affects) && tool.affects.length && affects.indexOf(name) < 0) {
+        affects.push(name);
+        did = true;
+      }
+      if (did) placed.push(name);
+    });
+    if (evidence) {
+      placed.forEach(function (name) {
+        if (evidence[name]) siteMarks[name] = evidence[name];
+      });
+    }
+    bumpChain();
+    return placed;
+  }
+
+  function autofill() {
+    var text = $('task') ? $('task').value : '';
+    var seq = ++autofillReq;
+    var forOrder = orderId;
+    var startedRev = chainRev;
+    clearError();
+    return api('/api/chain/detect?text=' + encodeURIComponent(text)).then(function (data) {
+      if (seq !== autofillReq || forOrder !== orderId || chainRev !== startedRev) return;
+      fillFromDetected((data && data.tools) || []);
+      sel = { type: 'whole', ids: [] };
+      return refreshBuild();
+    }).catch(function (err) {
+      if (seq !== autofillReq || forOrder !== orderId || chainRev !== startedRev) return;
+      showError(err);
+    });
+  }
+
+  function updateSiteButton() {
+    var btn = $('site');
+    if (!btn) return;
+    btn.disabled = siteBusy;
+    btn.textContent = siteBusy ? 'смотрю сайт…' : 'Определить по сайту';
+  }
+
+  function applySiteTools(data) {
+    var names = [];
+    var evidence = {};
+    var errors = (data && data.errors) || [];
+    ((data && data.tools) || []).forEach(function (tool) {
+      if (!tool || !tool.name) return;
+      names.push(tool.name);
+      evidence[tool.name] = (tool.evidence || []).join('; ');
+    });
+    var placed = fillFromDetected(names, evidence);
+    if (errors.length) {
+      siteNotice = 'сайт не ответил: ' + errors.join('; ');
+    } else if (!names.length) {
+      siteNotice = 'по сайту ничего не найдено';
+    } else {
+      var empties = chain.filter(function (c) { return !c.tool; }).map(function (c) { return c.place; });
+      siteNotice = 'по сайту найдено ' + names.length + ': ' + names.join(', ') +
+        (empties.length ? '; не найдено для: ' + empties.join(', ') : '');
+    }
+    sel = { type: 'whole', ids: [] };
+    return placed;
+  }
+
+  function siteDetect(url) {
+    var address = String(url == null ? '' : url).trim();
+    if (!address) return Promise.resolve();
+    var seq = ++siteReq;
+    var forOrder = orderId;
+    var startedRev = chainRev;
+    siteBusy = true;
+    updateSiteButton();
+    clearError();
+    return api('/api/chain/site', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: address })
+    }).then(function (data) {
+      if (seq !== siteReq) return;
+      siteBusy = false;
+      updateSiteButton();
+      if (forOrder !== orderId || chainRev !== startedRev) return;
+      applySiteTools(data || {});
+      return refreshBuild();
+    }).catch(function (err) {
+      if (seq !== siteReq) return;
+      siteBusy = false;
+      updateSiteButton();
+      if (forOrder !== orderId || chainRev !== startedRev) return;
+      showError(err);
+    });
+  }
+
+  function promptSite() {
+    if (siteBusy) return;
+    var url = '';
+    if (typeof window !== 'undefined' && typeof window.prompt === 'function') {
+      url = window.prompt('Адрес сайта (http:// или https://)', '');
+    }
+    if (url == null) return;
+    return siteDetect(url);
+  }
+
+  function updateSaveButton() {
+    var disabled = !orderId;
+    ['save', 'save-bottom'].forEach(function (id) {
+      var btn = $(id);
+      if (!btn) return;
+      btn.disabled = disabled;
+      btn.title = disabled ? 'Сначала выберите дело' : 'Сохранить цепочку к делу';
+    });
+  }
+
+  function saveChain() {
+    if (!orderId) return;
+    var seq = ++saveReq;
+    var forOrder = orderId;
+    var startedRev = chainRev;
+    var body = {
+      text: $('task') ? $('task').value : '',
+      where: where,
+      kind: kind,
+      chain: chain.map(function (c) { return { place: c.place, tool: c.tool }; }),
+      affects: affects.slice()
+    };
+    return api('/api/orders/' + encodeURIComponent(forOrder) + '/chain', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (data) {
+      if (seq !== saveReq || forOrder !== orderId) return;
+      clearError();
+      if (chainRev !== startedRev) {
+        saveNotice = 'изменено после сохранения';
+      } else {
+        var bits = ['Сохранено'];
+        if (data && data.saved_at) bits.push(data.saved_at);
+        if (data && data.by) bits.push(data.by);
+        saveNotice = bits.join(' · ');
+      }
+      var info = $('savestate');
+      if (info) info.textContent = saveNotice;
+    }).catch(function (err) {
+      if (seq !== saveReq || forOrder !== orderId) return;
+      showError(err);
+    });
+  }
+
+  function loadRegistry() {
+    return api('/api/chain/registry').then(function (data) {
+      places = normalizePlaces(data.places);
+      tools = Array.isArray(data.tools) ? data.tools.slice() : [];
+      if (!places.length) places = derivePlaces();
+      var cs = categories();
+      if (!cat || cs.indexOf(cat) < 0) cat = cs[0] || '';
+      clearError();
+    });
+  }
+
+  function loadOrders() {
+    return api('/api/orders').then(function (data) {
+      orders = Array.isArray(data.orders) ? data.orders : [];
+      var selEl = $('order');
+      if (!selEl) return;
+      selEl.innerHTML = '<option value="">— без дела —</option>' + ['В работе', 'Архив'].map(function (g) {
+        return '<optgroup label="' + g + '">' + orders.filter(function (o) { return o.state === g; }).map(function (o) {
+          return '<option value="' + esc(o.id) + '">' + esc(o.id + ' · ' + o.title + (o.training ? ' (учебное)' : '')) + '</option>';
+        }).join('') + '</optgroup>';
+      }).join('');
+    }).catch(function (err) {
+      if (err && err.status === 404) return;
+      showError(err);
+    });
+  }
+
+  function loadOrderChain() {
+    if (!orderId) return Promise.resolve();
+    var seq = ++orderChainReq;
+    var forOrder = orderId;
+    return api('/api/orders/' + encodeURIComponent(forOrder) + '/chain').then(function (data) {
+      if (seq !== orderChainReq || forOrder !== orderId) return;
+      applyOrderChain(data || {});
+      clearError();
+    }).catch(function (err) {
+      if (seq !== orderChainReq || forOrder !== orderId) return;
+      if (err && err.status === 404) {
+        resetChain();
+        return;
+      }
+      showError(err);
+      resetChain();
+    });
+  }
+
+  function queryOrder() {
+    try {
+      return new URLSearchParams(location.search).get('order') || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function setAddressOrder(id) {
+    try {
+      var url = new URL(location.href);
+      if (id) url.searchParams.set('order', id);
+      else url.searchParams.delete('order');
+      if (window.history && history.replaceState) history.replaceState(null, '', url.toString());
+    } catch (e) {}
+  }
+
+  function showCase() {
+    var o = orders.filter(function (x) { return x.id === orderId; })[0];
+    $('lead').textContent = !o ? '—' : (o.arch || 'Не назначен');
+    $('casestate').innerHTML = !o ? '' : '<span class="casebadge ' + (o.state === 'Архив' ? 'cb-a' : 'cb-w') + '">' + o.state + '</span>' +
+      (o.kind === 'saved' ? 'Цепочка сохранена архитектором' : o.kind === 'draft' ? 'Цепочку не сохраняли. Показан черновик из текста задания, не проверен' : 'Цепочки ещё нет');
+    var box = $('casebox'); box.hidden = !(o && o.sum);
+    if (!o || !o.sum) return;
+    box.open = o.state === 'Архив';
+    var s = o.sum, kv = function (k, v) { return v ? '<div class="kv"><b>' + k + '</b>' + v + '</div>' : ''; };
+    var li = function (a) { return a.length ? '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : ''; };
+    $('casesum').innerHTML = kv('Итог', esc(s.result)) + kv('Причина', esc(s.cause)) + (s.diag.length ? '<details class="kv"><summary style="font:var(--q-body);padding:0">Что проверили · ' + s.diag.length + '</summary>' + li(s.diag.map(function (d) { return esc(d[2]); })) + '</details>' : '') +
+      kv('Что сделали', li(s.done.map(esc))) + kv('Проверка результата', esc(s.check)) + kv('Следующий шаг', esc(s.next)) +
+      '<div class="kv"><a href="#" onclick="return false">Открыть полное дело →</a></div>';
+  }
+
+  function switchOrder(id) {
+    orderId = id || '';
+    showCase();
+    updateSaveButton();
+    var el = $('order');
+    if (el) el.value = orderId;
+    setAddressOrder(orderId);
+    var job = orderId ? loadOrderChain() : Promise.resolve(resetChain());
+    return job.then(function () {
+      sel = { type: 'whole', ids: [] };
+      return refreshBuild();
+    });
+  }
+
+  function addChainPlace(place) {
+    var idx = insertByPlace(chain, { place: place, tool: null });
+    bumpChain();
+    return idx;
+  }
+
+  function addSlot() {
+    var s = $('newplace');
+    if (!s) return;
+    var present = {};
+    chain.forEach(function (c) { present[c.place] = true; });
+    var options = places.filter(function (p) { return !present[p]; });
+    if (!options.length) {
+      var hint = $('fillhint');
+      if (hint) hint.textContent = 'Все места уже в цепочке.';
+      return;
+    }
+    s.innerHTML = '<option value="">какое звено?</option>' + options.map(function (p) {
+      return '<option value="' + esc(p) + '">' + esc(p) + '</option>';
+    }).join('');
+    s.style.display = '';
+    s.onchange = function () {
+      if (!s.value) return;
+      var idx = addChainPlace(s.value);
+      sel = { type: 'link', ids: [idx] };
+      cat = categoryForPlace(s.value) || cat;
+      s.style.display = 'none';
+      refreshBuild();
+    };
+  }
+
+  function interactiveTarget(node) {
+    return node && node.closest ? node.closest('[data-del],[data-delaff],[data-up],[data-down],[data-i],[data-seam],[data-aff],[data-cat],[data-tool],[data-other],[data-research],#whole,#auto,#site,#addslot,#save,#save-bottom') : null;
+  }
+
+  function moveLink(i, dir) {
+    var to = i + dir;
+    if (to < 0 || to >= chain.length) return Promise.resolve();
+    var moved = chain.splice(i, 1)[0];
+    chain.splice(to, 0, moved);
+    sel = { type: 'link', ids: [to] };
+    bumpChain();
+    return refreshBuild();
+  }
+
+  function activate(t, e) {
+    if (t.dataset.research !== undefined) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      return startResearch(t.dataset.a, t.dataset.b || null);
+    }
+    if (t.dataset.up !== undefined) {
+      return moveLink(+t.dataset.up, -1);
+    }
+    if (t.dataset.down !== undefined) {
+      return moveLink(+t.dataset.down, 1);
+    }
+    if (t.dataset.del !== undefined) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      chain.splice(+t.dataset.del, 1);
+      sel = { type: 'whole', ids: [] };
+      bumpChain();
+      return refreshBuild();
+    }
+    if (t.dataset.delaff !== undefined) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      affects.splice(+t.dataset.delaff, 1);
+      sel = { type: 'whole', ids: [] };
+      bumpChain();
+      return refreshBuild();
+    }
+    if (t.dataset.i !== undefined) {
+      var i = +t.dataset.i;
+      if (e && (e.ctrlKey || e.metaKey) && sel.type === 'link') {
+        sel.ids = sel.ids.indexOf(i) >= 0 ? sel.ids.filter(function (x) { return x !== i; }) : sel.ids.concat([i]);
+      } else {
+        sel = { type: 'link', ids: [i] };
+      }
+      var c = chain[i];
+      if (c && !c.tool) cat = categoryForPlace(c.place) || cat;
+      else if (c && c.tool) {
+        var tt = toolByName(c.tool);
+        if (tt && tt.category) cat = tt.category;
+      }
+      return refreshBuild();
+    }
+    if (t.dataset.seam !== undefined) {
+      sel = { type: 'seam', ids: [+t.dataset.seam] };
+      return refreshBuild();
+    }
+    if (t.dataset.aff !== undefined) {
+      sel = { type: 'aff', ids: [+t.dataset.aff] };
+      return refreshBuild();
+    }
+    if (t.dataset.cat) {
+      cat = t.dataset.cat;
+      return renderTools();
+    }
+    if (t.dataset.tool) {
+      return put(t.dataset.tool);
+    }
+    if (t.dataset.other) {
+      var hint = $('fillhint');
+      if (hint) hint.textContent = 'Новый инструмент добавляет Architect в реестр.';
+      return;
+    }
+    if (t.id === 'whole') {
+      sel = { type: 'whole', ids: [] };
+      return refreshBuild();
+    }
+    if (t.id === 'auto') {
+      return autofill();
+    }
+    if (t.id === 'site') {
+      return promptSite();
+    }
+    if (t.id === 'save' || t.id === 'save-bottom') {
+      return saveChain();
+    }
+    if (t.id === 'research') {
+      return;
+    }
+    if (t.id === 'addslot') {
+      return addSlot();
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = interactiveTarget(e.target);
+    if (!t) return;
+    return activate(t, e);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var t = interactiveTarget(e.target);
+    if (!t) return;
+    if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+      var slot = e.target.closest ? e.target.closest('[data-i]') : null;
+      if (!slot) return;
+      e.preventDefault();
+      return moveLink(+slot.dataset.i, e.key === 'ArrowUp' ? -1 : 1);
+    }
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar' && e.key !== 'Space') return;
+    var tag = String(e.target.tagName || '').toLowerCase();
+    if (tag === 'button' || tag === 'a' || tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (t.dataset.i === undefined && t.dataset.seam === undefined && t.dataset.aff === undefined &&
+        t.dataset.tool === undefined && t.dataset.other === undefined) return;
+    e.preventDefault();
+    return activate(t, e);
+  });
+
+  var flt = $('flt');
+  if (flt) flt.addEventListener('change', renderLib);
+
+  var whereEl = $('where');
+  if (whereEl) whereEl.addEventListener('change', function (e) {
+    where = e.target.value;
+    bumpChain();
+    refreshBuild();
+  });
+
+  var kindEl = $('kind');
+  if (kindEl) kindEl.addEventListener('change', function (e) {
+    kind = e.target.value;
+    bumpChain();
+    refreshBuild();
+  });
+
+  var orderEl = $('order');
+  if (orderEl) orderEl.addEventListener('change', function (e) {
+    switchOrder(e.target.value);
+  });
+
+  var dragFrom = null;
+  var dragTool = null;
+  document.addEventListener('dragstart', function (e) {
+    var s = e.target.closest ? e.target.closest('.slot') : null;
+    var o = e.target.closest ? e.target.closest('[data-tool]') : null;
+    if (s) {
+      dragFrom = +s.dataset.i;
+      dragTool = null;
+    } else if (o) {
+      dragTool = o.dataset.tool;
+      dragFrom = null;
+    }
+  });
+  document.addEventListener('dragend', function () {
+    dragFrom = null;
+    dragTool = null;
+  });
+  document.addEventListener('dragover', function (e) {
+    if (e.target.closest && e.target.closest('.slot')) e.preventDefault();
+  });
+  document.addEventListener('drop', function (e) {
+    var s = e.target.closest ? e.target.closest('.slot') : null;
+    if (!s) return;
+    e.preventDefault();
+    var to = +s.dataset.i;
+    if (dragFrom !== null && dragFrom !== undefined) {
+      var moved = chain.splice(dragFrom, 1)[0];
+      chain.splice(to, 0, moved);
+      sel = { type: 'link', ids: [to] };
+      dragFrom = dragTool = null;
+      bumpChain();
+      return refreshBuild();
+    }
+    if (dragTool) {
+      var name = dragTool;
+      dragFrom = dragTool = null;
+      sel = { type: 'link', ids: [to] };
+      return put(name);
+    }
+    dragFrom = dragTool = null;
+  });
+
+  function init() {
+    return loadRegistry().catch(function (err) {
+      showError(err);
+    }).then(function () {
+      return loadOrders();
+    }).then(function () {
+      var qp = queryOrder();
+      var exists = qp && orders.some(function (o) { return o.id === qp; });
+      orderId = exists ? qp : '';
+      var el = $('order');
+      if (el) el.value = orderId;
+      updateSaveButton();
+      return orderId ? loadOrderChain() : Promise.resolve(resetChain());
+    }).then(function () {
+      sel = { type: 'whole', ids: [] };
+      return refreshBuild();
+    }).catch(function (err) {
+      showError(err);
+      renderAll();
+    });
+  }
+
+  if (typeof window !== 'undefined') {
+    window.Q4Tools = {
+      setPlaces: function (list) { places = (list || []).slice(); },
+      setTools: function (list) { tools = (list || []).slice(); },
+      setChain: function (list) {
+        chain = (list || []).map(function (c) { return { place: c.place, tool: c.tool || null }; });
+        bumpChain();
+      },
+      setOrder: function (id) { orderId = id || ''; },
+      setSel: function (s) { sel = { type: s.type, ids: (s.ids || []).slice() }; },
+      getChain: function () { return chain.map(function (c) { return { place: c.place, tool: c.tool }; }); },
+      getSel: function () { return { type: sel.type, ids: sel.ids.slice() }; },
+      getOrder: function () { return orderId; },
+      getBuildData: function () { return buildData; },
+      setBuildData: function (data) { buildData = data || {}; },
+      seamBlocksHtml: seamBlocksHtml,
+      getChainRev: function () { return chainRev; },
+      getSaveNotice: function () { return saveNotice; },
+      nowBadge: nowBadge,
+      applyOrderChain: applyOrderChain,
+      fillFromDetected: fillFromDetected,
+      addChainPlace: addChainPlace,
+      moveLink: moveLink,
+      put: put,
+      autofill: autofill,
+      siteDetect: siteDetect,
+      promptSite: promptSite,
+      getSiteNotice: function () { return siteNotice; },
+      getSiteMarks: function () { return Object.assign({}, siteMarks); },
+      saveChain: saveChain,
+      getAffects: function () { return affects.slice(); },
+      activate: activate,
+      refreshBuild: refreshBuild,
+      loadOrderChain: loadOrderChain,
+      insertByPlace: insertByPlace
+    };
+  }
+
+  init();
+})();
+</script>
+</body></html>
+
