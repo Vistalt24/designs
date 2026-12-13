@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Макет · Отклик и переписка</title>
+<link rel="stylesheet" href="brandbook.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--q-bg-page);color:var(--q-text-primary);font:var(--q-body)}
+h1,h2,h3,p{margin:0}
+h1{font:var(--q-h1)}h2{font:var(--q-h2)}h3{font:var(--q-h3)}
+button,textarea,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--q-accent-focus);outline-offset:1px}
+[hidden]{display:none!important}
+.mock{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 24px;background:var(--q-bg-subtle);border-bottom:1px solid var(--q-border-default);font:var(--q-caption);color:var(--q-text-secondary)}
+.mock .sp{flex:1}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{min-height:28px;padding:2px 10px;border:1px solid var(--q-border-strong);border-radius:6px;background:var(--q-bg-surface);cursor:pointer;font:var(--q-label)}
+.seg button[aria-pressed=true]{background:var(--q-accent-subtle);border-color:var(--q-accent-primary)}
+main{max-width:1240px;margin:0 auto;padding:24px;display:grid;gap:16px}
+.meta{font:var(--q-caption);color:var(--q-text-secondary)}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs span{padding:7px 14px;border:1px solid var(--q-border-default);border-radius:4px;background:var(--q-bg-surface);font:var(--q-label)}
+.tabs .on{border-color:var(--q-accent-primary);background:var(--q-accent-subtle);color:var(--q-accent-primary)}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font:var(--q-label);white-space:nowrap;background:var(--q-status-not-started-bg);color:var(--q-status-not-started-fg)}
+.tag.wait{background:var(--q-status-waiting-bg);color:var(--q-status-waiting-fg)}
+.tag.ai{background:var(--q-status-in-progress-bg);color:var(--q-status-in-progress-fg)}
+.tag.ok{background:var(--q-status-done-bg);color:var(--q-status-done-fg)}
+.tag.err{background:var(--q-status-error-bg);color:var(--q-status-error-fg)}
+.card{background:var(--q-bg-surface);border:1px solid var(--q-border-default);border-radius:12px}
+.now{padding:16px 20px;display:grid;gap:14px}
+.now .line{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.now .line h2{flex:1 1 320px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;list-style:none;margin:0;padding:0}
+.steps li{border-top:4px solid var(--q-border-strong);padding-top:6px;font:var(--q-caption);color:var(--q-text-secondary)}
+.steps .done{border-color:var(--q-status-done-dot)}
+.steps .cur{border-color:var(--q-accent-primary);color:var(--q-text-primary);font-weight:600}
+.part{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+details.blk{border-left:4px solid var(--c,var(--q-border-strong));overflow:clip}
+.blk>summary{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none}
+.blk>summary::-webkit-details-marker{display:none}
+.blk>summary h2{flex:1 1 220px}
+.blk>summary::after{content:"▸";color:var(--q-text-secondary)}
+.blk[open]>summary::after{content:"▾"}
+.body{padding:4px 18px 18px;display:grid;gap:14px}
+.btn{min-height:36px;padding:7px 16px;border:1px solid var(--q-border-strong);border-radius:6px;background:var(--q-bg-surface);cursor:pointer;font:var(--q-button)}
+.btn:hover{border-color:var(--q-accent-primary)}
+.btn.pri{background:var(--q-accent-primary);border-color:var(--q-accent-primary);color:var(--q-text-on-accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.lnk{border:0;background:none;padding:4px 0;color:var(--q-accent-primary);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.letters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.letter{border:1px solid var(--q-border-default);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.letter.sel{border-color:var(--q-accent-primary);box-shadow:0 0 0 1px var(--q-accent-primary)}
+.letter .txt{white-space:pre-wrap;flex:1}
+.letter .row{justify-content:space-between}
+.price{border-top:1px solid var(--q-border-default);padding-top:8px}
+.price summary{cursor:pointer;font:var(--q-label)}
+.price p{margin-top:6px;color:var(--q-text-secondary)}
+textarea{width:100%;min-height:260px;padding:12px;border:1px solid var(--q-border-input);border-radius:6px;background:var(--q-bg-surface);resize:vertical;line-height:1.6}
+textarea.s{min-height:96px}
+.guide{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px}
+.guide .doc{white-space:pre-wrap}
+.guide aside{display:grid;gap:10px;align-content:start}
+.revs{list-style:none;margin:0;padding:0}
+.revs li{padding:8px 0;border-bottom:1px solid var(--q-border-default)}
+.claims{list-style:none;margin:0;padding:0;border-top:1px solid var(--q-border-default)}
+.claims li{padding:9px 0;border-bottom:1px solid var(--q-border-default);display:grid;gap:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--q-border-default);border-radius:8px;padding:14px;white-space:pre-wrap}
+.feed{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.msg{border:1px solid var(--q-border-default);border-radius:8px;padding:12px 14px;display:grid;gap:8px;max-width:820px}
+.msg.our{margin-left:auto;background:var(--q-accent-subtle)}
+.msg .t{white-space:pre-wrap}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--q-border-default);font-weight:400}
+th{font:var(--q-label);color:var(--q-text-secondary)}
+.scroll{overflow-x:auto}
+@media(max-width:980px){.letters{grid-template-columns:1fr}.guide,.two{grid-template-columns:1fr}}
+@media(max-width:600px){main{padding:14px 12px}.mock{padding:8px 12px}.steps{grid-template-columns:1fr}.steps li{border-top:0;border-left:4px solid var(--q-border-strong);padding:2px 0 2px 8px}.steps .done{border-color:var(--q-status-done-dot)}.steps .cur{border-color:var(--q-accent-primary)}.btn{min-height:44px}.body{padding:4px 12px 14px}.blk>summary{padding:14px 12px}}
+</style>
+</head>
+<body>
+<div class="mock"><b>Макет, заказ вымышленный.</b> Показать состояние:
+  <div class="seg" id="seg"></div><span class="sp"></span>
+  <button class="lnk" id="theme" type="button">Тёмная тема</button></div>
+<main>
+  <div><h1>Экспресс-анализ</h1><p class="meta">Направление: Биржи · Заявки с бирж</p></div>
+  <div class="crumb"><span class="meta">← Журнал</span><span>Н-000</span><b>Пропадают покупки в GA4 после обновления магазина</b></div>
+  <div class="tabs"><span>Карточка (заключение и разбор)</span><span>Конкуренты</span><span class="on">Отклик и переписка</span></div>
+
+  <section class="card now" aria-live="polite">
+    <div class="line"><h2 id="nowT"></h2><span id="nowTag" class="tag"></span><button class="btn pri" id="nowBtn" type="button"></button></div>
+    <ol class="steps" id="steps"></ol>
+    <p class="meta" id="count">На бирже 6 откликов · опубликован 38 мин назад · удачный момент: 5–10 откликов</p>
+  </section>
+
+  <div class="part"><h2>Подготовка письма</h2><span class="meta">видите только вы</span></div>
+
+  <details class="card blk" id="b1" style="--c:var(--q-block-aux)">
+    <summary><h2>1 · Методичка письма</h2><span class="meta" id="gMeta">редакция 3 · 13.12 10:05</span></summary>
+    <div class="body">
+      <div class="guide">
+        <div>
+          <div class="doc" id="gDoc"></div>
+          <textarea id="gEdit" hidden aria-label="Текст методички"></textarea>
+          <div class="row" style="margin-top:12px"><button class="btn" id="gBtn" type="button">Изменить</button><button class="btn" id="gCancel" type="button" hidden>Отмена</button><span class="meta" id="gNote">Меняете только вы. Каждая редакция сохраняется.</span></div>
+        </div>
+        <aside><h3>Редакции</h3><ul class="revs" id="revs"></ul></aside>
+      </div>
+      <details class="price"><summary>Что показывает опыт</summary>
+        <div class="scroll"><table><thead><tr><th>Автор</th><th>Выбрано писем</th><th>Заказчик ответил</th><th>Что вы чаще правили</th></tr></thead>
+        <tbody><tr><td>Советник</td><td>4</td><td>2</td><td>сокращали начало</td></tr><tr><td>DeepSeek</td><td>2</td><td>1</td><td>убирали термины</td></tr><tr><td>Architect</td><td>3</td><td>1</td><td>смягчали вопрос</td></tr></tbody></table></div>
+        <p>Пока мало писем для вывода. Числа в макете вымышленные.</p></details>
+    </div>
+  </details>
+
+  <details class="card blk" id="b2" style="--c:var(--q-block-1)">
+    <summary><h2>2 · Три письма</h2><span id="b2Tag" class="tag"></span></summary>
+    <div class="body">
+      <p class="meta" id="b2Note"></p>
+      <div class="letters" id="letters"></div>
+    </div>
+  </details>
+
+  <details class="card blk" id="b3" style="--c:var(--q-block-2)">
+    <summary><h2>3 · Окончательное письмо</h2><span id="b3Tag" class="tag"></span></summary>
+    <div class="body" id="b3Body"></div>
+  </details>
+
+  <div class="part"><h2>Переписка с заказчиком</h2><span class="meta">только то, что действительно отправлено и получено</span></div>
+
+  <details class="card blk" id="b4" style="--c:var(--q-block-3)">
+    <summary><h2>4 · Сообщения</h2><span id="b4Tag" class="tag"></span></summary>
+    <div class="body" id="b4Body"></div>
+  </details>
+</main>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=[
+{a:'DeepSeek',t:`После обновления магазина покупка может по-прежнему проходить, а сообщение о ней — уже нет. Тогда GA4 работает исправно, просто ему нечего принять.
+
+Похожую картину даёт и другая причина: событие отправляется, но страница благодарности открывается не при каждом способе оплаты. Если пропадают в основном заказы с оплатой через внешний сервис, искать нужно там.
+
+Начнём с двух тестовых заказов с разной оплатой и посмотрим, на каком шаге теряется каждый. Вы получите точное место потери и список исправлений по порядку.
+
+Для диагностики понадобится доступ на просмотр; права на изменения — только после того, как согласуем, что исправлять.
+
+Пропадают заказы со всеми способами оплаты или с каким-то одним?`,p:'Предложить сначала только диагностику отдельным небольшим этапом: причина неизвестна, объём исправления — тоже.'},
+{a:'Architect',t:`Если треть покупок пропала сразу после обновления, это хорошая новость: причина, скорее всего, одна, и её можно найти по дате.
+
+Пропажа покупок в GA4 не обязательно означает ошибку аналитики. Причина может находиться в магазине или при передаче событий через GTM. Менять настройки GA4 до проверки рискованно: можно получить дубли вместо пропусков.
+
+Мы проведём один тестовый заказ от корзины до отчёта, найдём шаг, на котором он теряется, и сверим несколько дней с заказами магазина. Исправление покажем на таком же тестовом заказе.
+
+Для работы понадобятся доступы: сначала только на просмотр, на изменения — после согласования.
+
+Какого числа обновили магазин и что именно обновляли?`,p:'Назвать цену за весь объём: диагностика, исправление и проверка. Заказчику проще решить, когда сумма одна.'},
+{a:'Советник',t:`Самое неприятное в вашей ситуации — не сами пропавшие покупки, а то, что реклама сейчас учится на неполных данных.
+
+Обновление могло задеть любой шаг между оплатой и отчётом: магазин, передачу события или согласие посетителя. Снаружи всё это выглядит одинаково — «в GA4 меньше покупок».
+
+Поэтому начнём не с настроек, а с пути одного заказа. Покажем, где он обрывается, исправим это место и сверим итог с заказами магазина, чтобы вы видели разницу до и после.
+
+Понадобятся доступы. Для поиска причины достаточно просмотра; вносить изменения будем только после вашего согласия.
+
+Показы рекламы сейчас идут? От этого зависит, что исправлять первым.`,p:'Предложить два этапа: сначала причина, затем исправление. Второй этап оценить после первого.'}];
+const G0=`1. Первая фраза — о проблеме заказчика, не о нас.
+2. Одна-две неочевидные вещи о его случае.
+3. Компетентность видна из понимания проблемы, причин и способа решения. О прошлых работах не рассказываем.
+4. С чего начнём и что заказчик получит.
+5. Поясняем, что понадобятся доступы, без перечисления. Просмотр и изменения — разные шаги.
+6. Не обещаем того, чего нет в заключении.
+7. Цена и сроки — только цифры Owner. Нет цифр — о цене в письме не говорим.
+8. Коротко и спокойно: обычно 800–1200 знаков.
+9. Последняя строка — вопрос, на который легко ответить.`;
+const EN=`If a third of your purchases disappeared right after the update, that is good news: there is most likely a single cause, and the date helps to find it.
+
+Purchases missing from GA4 do not necessarily mean an analytics error. The cause may be in the shop itself or in how events pass through GTM. Changing GA4 settings before checking is risky: you could end up with duplicates instead of gaps.
+
+We will take one test order from the cart to the report, find the step where it gets lost, and compare several days with the orders in your shop. We will demonstrate the fix on the same kind of test order.
+
+We will need access: view-only at first, and permission to make changes only after we agree on what to fix.
+
+On what date was the shop updated, and what exactly was changed?`;
+const ST=['Письма пишутся','Выбор письма','Правка и проверка','Готово к отправке','Отправлено','Заказчик ответил'];
+let s={st:1,sel:null,text:'',checked:false,saved:true,rev:3,guide:G0,revs:[['3','13.12 10:05','доступы — без перечисления'],['2','13.12 09:50','о прошлых работах не рассказываем'],['1','13.12 09:20','первая редакция']],form:''};
+function go(st,keep){s.st=st;s.form='';if(!keep){if(st<2)s.sel=null;else if(s.sel===null)s.sel=1;s.text=s.sel===null?'':L[s.sel].t;s.checked=st>2;s.saved=true}draw()}
+function toggle(id,o){$(id).open=o}
+function draw(){
+  $('seg').innerHTML=ST.map((x,i)=>`<button type="button" data-st="${i}" aria-pressed="${i===s.st}">${x}</button>`).join('');
+  const now=[['Авторы пишут письма: готово 1 из 3','работает ИИ','ai','b2','Посмотреть'],['Готовы три письма — выберите лучшее','ждёт вас','wait','b2','Открыть письма'],['Письмо выбрано — проверьте и утвердите','ждёт вас','wait','b3','Открыть письмо'],['Письмо утверждено — отправьте его на биржу','ждёт вас','wait','b3','Открыть письмо'],['Письмо отправлено — ждём ответа заказчика','ход заказчика','','b4','Открыть переписку'],['Заказчик ответил — Architect готовит ответ','работает ИИ','ai','b4','Открыть переписку']][s.st];
+  $('nowT').textContent=now[0];$('nowTag').textContent=now[1];$('nowTag').className='tag '+now[2];$('nowBtn').textContent=now[4];$('nowBtn').onclick=()=>{toggle(now[3],true);$(now[3]).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+  const cur=[1,1,2,3,4,4][s.st];
+  $('steps').innerHTML=['Решение «откликаемся»','Три письма','Окончательное письмо','Отправка','Переписка'].map((x,i)=>`<li class="${i<cur?'done':i===cur?'cur':''}">${x}</li>`).join('');
+  $('count').hidden=s.st>3;
+  $('gDoc').textContent=s.guide;$('gMeta').textContent=`редакция ${s.rev} · ${s.revs[0][1]}`;
+  $('revs').innerHTML=s.revs.map(r=>`<li>Редакция ${r[0]} <span class="meta">· ${r[1]}</span><br><span class="meta">${r[2]}</span></li>`).join('');
+  const open=s.sel!==null;
+  $('b2Tag').textContent=s.st===0?'готово 1 из 3':open?`выбрано письмо ${s.sel+1} · ${L[s.sel].a}`:'выберите письмо';$('b2Tag').className='tag '+(s.st===0?'ai':open?'ok':'wait');
+  $('b2Note').textContent=s.st===0?'Каждый автор пишет сам и не видит чужих писем. Письма откроются все сразу, когда будут готовы.':open?'Имена открыты: теперь видно, кто и как справился. До отправки можно выбрать другое письмо.':'Все три написаны по одному заключению и редакции 3. Порядок случайный, имена авторов откроются после выбора.';
+  $('letters').innerHTML=L.map((x,i)=>s.st===0?`<div class="letter"><div class="row"><h3>Письмо ${i+1}</h3><span class="tag ${i===0?'ok':'ai'}">${i===0?'готово':'пишется'}</span></div></div>`:
+   `<article class="letter ${s.sel===i?'sel':''}"><div class="row"><h3>Письмо ${i+1}${open?' · '+x.a:''}</h3><span class="meta">${x.t.length} знаков</span></div><div class="txt">${esc(x.t)}</div><details class="price"><summary>Предложение автора по цене — только для вас</summary><p>${esc(x.p)}</p></details>${s.sel===i?'<span class="tag ok" style="align-self:start">выбрано</span>':s.st>3?'':`<button class="btn ${open?'':'pri'}" type="button" data-pick="${i}">${open?'Выбрать это':'Выбрать письмо '+(i+1)}</button>`}</article>`).join('');
+  b3();b4();
+}
+function b3(){
+  const T=$('b3Tag'),B=$('b3Body');
+  if(s.sel===null){T.textContent='после выбора письма';T.className='tag';B.innerHTML='<p class="meta">Здесь появится выбранное письмо: его можно править, проверить и утвердить.</p>';return}
+  if(s.st===2){
+    T.textContent=!s.saved?'есть несохранённая правка':s.checked?'проверено':'не проверено';T.className='tag '+(s.saved&&s.checked?'ok':'wait');
+    B.innerHTML=`<div><textarea id="fin" aria-label="Текст письма">${esc(s.text)}</textarea><p class="meta" id="cnt"></p></div>
+    <div class="row"><button class="btn" id="save" type="button" ${s.saved?'disabled':''}>Сохранить</button><button class="btn" id="chk" type="button">Проверить этот текст</button><button class="btn pri" id="ok" type="button" ${s.saved?'':'disabled'}>Утвердить и перевести</button><span class="meta">${s.checked?'':'Утвердить можно и без проверки — решаете вы.'}</span></div>
+    ${s.checked?`<div><h3>Проверка утверждений</h3><p class="meta">Проверял не автор письма. Проверен именно этот текст, 10:42.</p><ul class="claims">
+    <li><span>«причина, скорее всего, одна, и её можно найти по дате»</span><span><span class="tag wait">не подтверждено</span> <span class="meta">Дата обновления сужает поиск, но причин может быть две.</span></span></li>
+    <li><span>«Менять настройки GA4 до проверки рискованно: можно получить дубли»</span><span><span class="tag ok">верно</span> <span class="meta">Заключение, раздел о рисках.</span></span></li>
+    <li><span>«найдём шаг, на котором он теряется»</span><span><span class="tag ok">верно</span> <span class="meta">Проверенный порядок: один заказ по всей цепочке.</span></span></li></ul></div>`:''}`;
+    const f=$('fin'),c=()=>$('cnt').textContent=`${f.value.length} знаков · предел биржи 1500 проверим на переводе`;c();
+    f.oninput=()=>{s.text=f.value;c();if(s.saved||s.checked){s.saved=false;s.checked=false;const p=f.selectionStart;b3();$('fin').focus();$('fin').setSelectionRange(p,p)}};
+    $('save').onclick=()=>{s.saved=true;b3()};$('chk').onclick=()=>{s.saved=true;s.checked=true;b3()};$('ok').onclick=()=>go(3,true);return}
+  const sent=s.st>3;T.textContent=sent?'отправлено 13.12 10:51':'утверждено, не отправлено';T.className='tag '+(sent?'ok':'wait');
+  B.innerHTML=`<div class="two"><div><h3>Для отправки · английский</h3><p class="meta">${EN.length} из 1500 знаков</p><div class="box">${esc(EN)}</div></div><div><h3>Ваш утверждённый текст</h3><p class="meta">${s.checked?'проверен':'после правки не проверен'}</p><div class="box">${esc(s.text)}</div></div></div>
+  ${sent?'':'<div class="row"><button class="btn" id="cp" type="button">Скопировать английский текст</button><button class="btn pri" id="snt" type="button">Я отправил на биржу</button><button class="btn" id="bk" type="button">Вернуться к правке</button></div><p class="meta">Отправляете вы сами. После отметки точный текст попадёт в переписку.</p>'}`;
+  if(!sent){$('cp').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(EN).catch(()=>{});e.target.textContent='Скопировано'};$('snt').onclick=()=>{go(4,true);toggle('b4',true)};$('bk').onclick=()=>go(2,true)}
+}
+function msg(our,who,at,t,o,lang){return `<li class="msg ${our?'our':''}"><div class="row"><b>${who}</b><span class="meta">${at}</span></div><div class="t">${esc(t)}</div><details class="price"><summary>${lang}</summary><p style="white-space:pre-wrap">${esc(o)}</p></details></li>`}
+function b4(){
+  const T=$('b4Tag'),B=$('b4Body');
+  if(s.st<4){T.textContent='пока пусто';T.className='tag';B.innerHTML='<p class="meta">Переписка начнётся с отправленного письма.</p>';return}
+  const r=s.st===5;T.textContent=r?'2 сообщения · заказчик ответил':'1 сообщение';T.className='tag '+(r?'wait':'');
+  B.innerHTML=`<ul class="feed">${msg(1,'Мы · отклик','13.12 10:51',s.text,EN,'Отправлено на английском')}${r?msg(0,'Заказчик','13.12 12:20','Обновили 2 декабря: WooCommerce и плагин оплаты. Сколько дней займёт проверка и что увидим в конце?','We updated on December 2: WooCommerce and the payment plugin. How many days will the check take, and what will we see at the end?','Оригинал на английском'):''}</ul>
+  ${r?`<div class="box" style="display:grid;gap:10px;white-space:normal"><div class="row"><h3>Наш ответ</h3><span class="tag ai">пишет Architect</span></div><p>Обычный ответ готовит Architect, вы правите и утверждаете. Для важного ответа можно запросить три письма, как для отклика.</p><div class="row"><button class="btn" type="button" data-form="own">Написать самому</button><button class="btn" type="button" data-form="three">Запросить три письма</button></div><p class="meta">Заказчик спросил о сроке. Цифру даёте вы — без неё ответ не будет готов к отправке.</p></div>`:''}
+  <div class="row"><button class="btn ${r?'':'pri'}" type="button" data-form="in">Заказчик ответил</button>${r?'':'<button class="btn" type="button" data-form="own">Написать заказчику</button>'}</div>
+  ${s.form==='in'?'<div><h3>Сообщение заказчика</h3><textarea class="s" aria-label="Сообщение заказчика" placeholder="Вставьте текст как есть, на языке заказчика"></textarea><div class="row"><button class="btn pri" type="button" data-form="save">Сохранить и перевести</button><button class="btn" type="button" data-form="">Отмена</button></div></div>':s.form==='own'?'<div><h3>Ваше сообщение</h3><textarea class="s" aria-label="Ваше сообщение" placeholder="Пишите по-русски, перевод появится перед отправкой"></textarea><div class="row"><button class="btn pri" type="button" data-form="">Сохранить</button><button class="btn" type="button" data-form="">Отмена</button></div></div>':s.form==='three'?'<p class="tag ai" style="justify-self:start">Три автора начали писать ответ</p>':''}`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.st!==undefined){['b1','b2','b3','b4'].forEach(x=>toggle(x,false));go(+b.dataset.st);scrollTo(0,0)}
+  else if(b.dataset.pick!==undefined){s.sel=+b.dataset.pick;s.text=L[s.sel].t;s.checked=false;s.saved=true;s.st=2;draw();toggle('b3',true)}
+  else if(b.dataset.form!==undefined){if(b.dataset.form==='save'){go(5,true)}else{s.form=b.dataset.form;b4()}}});
+$('gBtn').onclick=()=>{const ed=$('gEdit');if(ed.hidden){ed.value=s.guide;ed.hidden=false;$('gDoc').hidden=true;$('gCancel').hidden=false;$('gBtn').textContent='Сохранить редакцию '+(s.rev+1)}else{if(ed.value!==s.guide){s.rev++;s.guide=ed.value;s.revs.unshift([s.rev,'13.12 10:30','правка Owner']);$('gNote').textContent='Сохранено. Уже написанные письма остались на прежней редакции.'}close()}};
+function close(){$('gEdit').hidden=true;$('gDoc').hidden=false;$('gCancel').hidden=true;$('gBtn').textContent='Изменить';draw()}
+$('gCancel').onclick=close;
+$('theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';$('theme').textContent=d?'Тёмная тема':'Светлая тема'};
+go(1);
+</script>
+</body>
+</html>
