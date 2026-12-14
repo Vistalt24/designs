@@ -61,7 +61,9 @@ function notes(){const n=cur(),r=m.s[n]||{};$('#nt').textContent=`Этап «${S
 function route(){const h=location.hash.slice(1),k=/^delo-([1-4])$/.exec(h);sel=null;seenNow.clear();ask=null;
  if(k){page='card';e=k[1]-1;if(D[e].p>7)sel=3}else if(['journal','growth','library'].includes(h))page=h;else page='journal'
  render();scrollTo(0,0)}
-addEventListener('hashchange',route);
+const side=o=>{$('#menu007').classList.toggle('q4-open',o);$('#burger').setAttribute('aria-expanded',o);(o?$('.fold'):$('#burger')).focus()};
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#menu007').classList.contains('q4-open'))side(false)});
+addEventListener('hashchange',()=>{if($('#menu007').classList.contains('q4-open'))side(false);route()});
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const q=b.dataset;
  if('e'in q)location.hash='delo-'+(+q.e+1);
  else if(q.go)location.hash=q.go;
@@ -70,7 +72,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if('reset'in q){D[e]={p:0};sel=null;render()}
  else if(q.v){const n=cur(),r=m.s[n]||{};sel=n;m.s[n]={...r,v:r.v===q.v?'':q.v};if(q.v==='ok')m.s[n].t='';save();render();if(m.s[n].v==='no')$('#txt').focus()}
  else if(b.id==='pause'){paused=!paused;b.textContent=paused?'Продолжить':'Пауза'}
- else if(b.id==='theme'){const d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;b.textContent=t==='dark'?'Светлый вид':'Тёмный вид'}
+ else if(q.themeSet){document.documentElement.dataset.theme=q.themeSet;document.querySelectorAll('[data-theme-set]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
+ else if(b.matches('.fold')){if(innerWidth<=760)side(false);else{const c=$('#menu007').classList.toggle('collapsed');b.title=c?'Развернуть меню':'Свернуть меню';b.setAttribute('aria-label',b.title)}}
+ else if(b.matches('.grp')){const o=b.parentElement.classList.toggle('open');b.parentElement.classList.toggle('uopen',o);b.setAttribute('aria-expanded',o)}
+ else if(b.id==='burger')side(true)
  else if(b.id==='copy')copy()});
 document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='miss'){m.miss=t.value;save()}if(t.id==='txt'){const n=cur();sel=n;m.s[n]={...(m.s[n]||{}),t:t.value};save()}});
 function copy(){const a=S.map((s,i)=>{const r=m.s[i]||{},t=(r.t||'').trim();return r.v||t?`${i+1}. ${s.t}: ${r.v==='ok'?'верно':'изменить'}${t?' — '+t:''}`:''}).filter(Boolean);
