@@ -3,26 +3,21 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Большой мозг · Цепочка 1: ответ на вопрос</title>
+<title>Большой мозг · Карточка дела</title>
 <link rel="stylesheet" href="brandbook.css">
 <link rel="stylesheet" href="q-standard.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="app">
-<header><div><h1>Цепочка 1. Как вопрос становится ответом</h1>
-<p class="sub">Схема для обсуждения, не экран Quartet. Примеры вымышленные.</p></div>
-<button class="lnk" id="theme" type="button">Тёмный вид</button></header>
-<div class="pick" id="pick" role="group" aria-label="Пример"></div>
-<p class="question" id="q"></p>
-<div class="cols">
-<nav id="chain" aria-label="Этапы"></nav>
-<section id="step" tabindex="-1" aria-live="polite"></section>
-</div>
-<section class="box"><h2>Дело: что уже записано</h2><p class="sub" id="dsub"></p><dl id="delo"></dl></section>
-<section class="box"><h2>Ваши пометки</h2><label for="miss">Чего не хватает в цепочке</label><textarea id="miss"></textarea>
-<div class="row"><button class="btn primary" id="copy" type="button">Скопировать пометки для Наума</button><span id="cp" role="status"></span></div>
+<header class="top"><b>Большой мозг</b>
+<nav aria-label="Большой мозг"><a href="#journal">Журнал</a><a href="#growth">Развитие</a><a href="#library">Библиотека</a></nav>
+<span class="mock">Макет: записи вымышленные, время ускорено</span>
+<button class="lnk" id="pause" type="button">Пауза</button><button class="lnk" id="theme" type="button">Тёмный вид</button></header>
+<main id="app"></main>
+<section class="notes" id="notes"><div class="row"><b id="nt"></b><button class="btn" type="button" data-v="ok">Верно</button><button class="btn" type="button" data-v="no">Изменить</button></div>
+<textarea id="txt" aria-label="Что изменить на этом этапе" placeholder="Что изменить на этом этапе" hidden></textarea>
+<label for="miss">Чего не хватает в карточке</label><textarea id="miss"></textarea>
+<div class="row"><button class="btn" id="copy" type="button">Скопировать пометки для Наума</button><span id="cp" role="status"></span></div>
 <textarea id="fallback" hidden readonly aria-label="Текст пометок"></textarea></section>
-</main>
 <script src="data.js"></script><script src="app.js"></script>
 </body></html>
