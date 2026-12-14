@@ -45,6 +45,17 @@ main{padding:24px 32px;max-width:1500px;margin:0 auto}
 .s-err{background:var(--q-e-bg);color:var(--q-e-fg)}.s-err-bar{background:var(--q-e-dot)}
 .grid{display:grid;grid-template-columns:3fr 2fr;gap:16px}
 .grid>*{min-width:0}
+.sel{height:32px;border:1px solid var(--q-border-default);border-radius:6px;padding:0 8px;font:400 13px/20px var(--q-font);margin-left:4px;background:var(--q-bg-surface)}
+.jt th{white-space:nowrap}
+.jt td{font-size:13px;line-height:18px}
+.jt tr.click{cursor:pointer}.jt tr.click:hover td{background:var(--q-bg-subtle)}
+.jt td.num{font:400 12px/18px var(--q-font-mono);color:var(--q-text-secondary)}
+.jt th.xcol,.jt td.xcol{color:var(--q-text-disabled);text-decoration:line-through}
+.pre{font:500 11px/14px var(--q-font);color:var(--q-text-secondary);display:block}
+.pre.no{color:var(--q-e-fg)}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sum span{background:var(--q-bg-subtle);border-radius:6px;padding:6px 10px;font:400 13px/18px var(--q-font)}
+.miss{display:inline-block;font:500 11px/14px var(--q-font);padding:1px 6px;border-radius:999px;background:var(--q-w-bg);color:var(--q-w-fg);margin-top:2px}
 .panel{background:var(--q-bg-surface);border:1px solid var(--q-border-default);border-radius:12px;padding:16px 20px}
 .io{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin-bottom:12px}
 .io .k{color:var(--q-text-secondary);font:500 12px/22px var(--q-font)}
@@ -80,9 +91,26 @@ textarea:focus{outline:3px solid var(--q-accent-focus);border-color:var(--q-acce
 <body>
 <header>
   <h1>Большой мозг · Цепочка 1 — рабочая</h1>
+  <div class="tabs" style="margin:12px 0 0"><button class="tab" data-v="journal" id="v-journal">Журнал вопросов и решений</button><button class="tab" data-v="case" id="v-case">Дело по этапам</button></div>
   <div class="sub">План 041 · макет для проработки · Стивен, 14.12.2026 · все записи вымышленные. Этапы — схема Советника; дополнения отмечены: <span class="tag tag-Н">Наум</span> <span class="tag tag-С">Стивен</span></div>
 </header>
 <main>
+  <div id="journalView">
+    <div class="panel">
+      <h2>Журнал вопросов и решений</h2>
+      <div class="muted" style="margin-bottom:12px">Одна строка — одно дело. Нажмите строку с карточкой, чтобы открыть дело по этапам. Сравнение считается только внутри одного типа вопроса. «×» у колонки — пометить колонку как лишнюю.</div>
+      <div class="row" style="margin:0 0 12px;flex-wrap:wrap">
+        <label class="muted">Тип <select id="fType" class="sel"></select></label>
+        <label class="muted">Источник <select id="fSrc" class="sel"></select></label>
+        <label class="muted"><input type="checkbox" id="fMissed"> только «система не заметила сама»</label>
+      </div>
+      <div id="jSum" class="sum"></div>
+      <div style="overflow-x:auto"><table class="jt" id="jTable"></table></div>
+      <div class="note-h">Заметка к журналу</div>
+      <textarea data-n="n:journal" id="jNote" placeholder="что изменить в журнале"></textarea>
+    </div>
+  </div>
+  <div id="caseView">
   <div class="tabs" id="tabs"></div>
   <div class="case" id="case"></div>
   <div class="rail" id="rail"></div>
@@ -100,6 +128,7 @@ textarea:focus{outline:3px solid var(--q-accent-focus);border-color:var(--q-acce
       <div class="panel" id="record"></div>
       <div class="panel c2" id="chain2" style="margin-top:16px"></div>
     </div>
+  </div>
   </div>
   <div class="panel foot">
     <h2>Чего не хватает в цепочке</h2>
@@ -268,6 +297,54 @@ const save=()=>localStorage.setItem(KEY,JSON.stringify(notes));
 let cur=CASES[0].id, stg=1;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tag=t=>t?`<span class="tag tag-${t}">${t==="Н"?"Наум":"Стивен"}</span>`:"";
+
+const COLS=[["n","№"],["date","Дата"],["src","Источник"],["type","Тип вопроса"],["q","Вопрос"],["lvl","Уровень (путь)"],["brain","Решение мозга"],["who","Кто решил · решение"],["match","Совпало"],["stage","Этап"],["cost","Время · расход"],["fact","Фактический результат"],["right","Кто оказался прав"]];
+const JR=[
+ {n:"001",date:"14.12",src:"Навигатор",type:"Т-01 Передача в Конструктор",q:"PDF → Excel, 60 €",lvl:"1",brain:"Отклонить",pre:true,who:"Owner · Отклонить",match:"совпало",stage:"закрыто",cost:"19 мин · 0 $",fact:"заказ взял другой за 45 € (выборочная проверка)",right:"оба",c:"A"},
+ {n:"002",date:"14.12",src:"Конструктор",type:"Т-02 Запуск Экспресс-анализа",q:"GA4 для магазина, 400 €",lvl:"1 → 2",brain:"Запустить",pre:true,who:"Owner · Запустить",match:"совпало",stage:"закрыто",cost:"25 мин · 0,003 $",fact:"заказ З-07, 400 €",right:"оба",c:"B"},
+ {n:"003",date:"14.12",src:"Предзаказы",type:"Т-09 Ответ заказчику",q:"CRM + бот, бюджет не назван",lvl:"3 → 4",brain:"Первый этап",pre:true,who:"Owner · Платный аудит 300 €",match:"расхождение",stage:"закрыто",cost:"6 ч · 0,56 $",fact:"аудит оплачен 19.12",right:"Owner",c:"C"},
+ {n:"004",date:"16.12",src:"Owner · инициатива",type:"кандидат: Сбой площадки",q:"Отклики Freelance.de не уходят",lvl:"3",brain:"Обновить вход, отправить заново",pre:true,who:"Owner · Согласен",match:"совпало",stage:"закрыто",cost:"1 ч 10 мин · 0,08 $",fact:"пришли 2 ответа заказчиков",right:"оба",missed:true,c:"D"},
+ {n:"005",date:"15.12",src:"Навигатор",type:"Т-01 Передача в Конструктор",q:"Перевод сайта на 5 языков, 900 €",lvl:"1",brain:"Отклонить",pre:true,who:"Owner · Передать",match:"расхождение",stage:"закрыто",cost:"12 мин · 0 $",fact:"после Экспресс-анализа не откликнулись: не наша услуга",right:"мозг"},
+ {n:"006",date:"15.12",src:"Конструктор",type:"Т-02 Запуск Экспресс-анализа",q:"Отчёт Looker Studio, 250 €",lvl:"1 → 2",brain:"Запустить",pre:false,who:"Owner · Запустить",match:"не считается",stage:"Экспресс-анализ",cost:"8 мин · 0,003 $",fact:"—",right:"неизвестно"},
+ {n:"007",date:"15.12",src:"Навигатор",type:"Т-01 Передача в Конструктор",q:"Парсер цен Amazon, 120 €",lvl:"1",brain:"Отклонить",pre:true,who:"мозг по полномочиям (пример) · Отклонить",match:"—",stage:"закрыто",cost:"0 мин · 0 $",fact:"выборочная проверка 29.12",right:"неизвестно"},
+ {n:"008",date:"16.12",src:"Советник",type:"Т-05 Дополнительное исследование",q:"Нужен ли разбор конкурентов для П-014?",lvl:"2 → 3",brain:"Не нужен",pre:true,who:"—",match:"—",stage:"4 · Подготовка решения",cost:"идёт · 0,05 $",fact:"—",right:"—"},
+ {n:"009",date:"16.12",src:"Owner · инициатива",type:"кандидат: Загрузка Quartet",q:"Почему Экспресс-анализ идёт 2 часа?",lvl:"3",brain:"Исследование",pre:true,who:"—",match:"—",stage:"4 · Подготовка решения",cost:"идёт · 0,02 $",fact:"—",right:"—",missed:true}
+];
+let view="journal";
+function opts(id,vals,cur0){const el=document.getElementById(id);if(el.options.length)return;el.innerHTML=`<option value="">все</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("")}
+function renderJournal(){
+ opts("fType",[...new Set(JR.map(r=>r.type))]);opts("fSrc",[...new Set(JR.map(r=>r.src))]);
+ const ft=document.getElementById("fType").value,fs=document.getElementById("fSrc").value,fm=document.getElementById("fMissed").checked;
+ const rows=JR.filter(r=>(!ft||r.type===ft)&&(!fs||r.src===fs)&&(!fm||r.missed));
+ const hid=k=>notes["col:"+k]?"xcol":"";
+ let h=`<tr>`+COLS.map(([k,t])=>`<th class="${hid(k)}">${t} <button class="x" data-col="${k}" title="лишняя колонка">×</button></th>`).join("")+`</tr>`;
+ for(const r of rows){
+  h+=`<tr class="${r.c?"click":""}" ${r.c?`data-open="${r.c}"`:""}>`+COLS.map(([k])=>{let v=esc(r[k]);
+   if(k==="n")return `<td class="num ${hid(k)}">${v}${r.c?"":"<span class=pre>без карточки</span>"}</td>`;
+   if(k==="brain")v+=`<span class="pre ${r.pre?"":"no"}">${r.pre?"записано до решения":"записано после — не считается"}</span>`;
+   if(k==="src"&&r.missed)v+=`<br><span class="miss">система не заметила сама</span>`;
+   if(k==="match"){const cls={"совпало":"s-done","расхождение":"s-err","не считается":"s-skip"}[r.match];if(cls)v=`<span class="badge ${cls}" style="margin:0">${v}</span>`}
+   if(k==="right"&&r.right==="Owner")v=`<b>${v}</b>`;
+   return `<td class="${hid(k)} num-${k}">${v}</td>`}).join("")+`</tr>`}
+ if(!rows.length)h+=`<tr><td colspan="${COLS.length}" class="muted">нет дел по фильтру</td></tr>`;
+ document.getElementById("jTable").innerHTML=h;
+ const counted=rows.filter(r=>r.pre&&(r.match==="совпало"||r.match==="расхождение"));
+ const m=counted.filter(r=>r.match==="совпало").length;
+ const rc=k=>rows.filter(r=>r.right===k).length;
+ document.getElementById("jSum").innerHTML=(ft?"":`<span><b>Выберите тип</b> — общий процент по всем типам не считается</span>`)+
+  `<span>дел: <b>${rows.length}</b></span><span>совпало: <b>${m} из ${counted.length}</b> (прогноз до решения)</span>`+
+  `<span>прав мозг: <b>${rc("мозг")}</b> · Owner: <b>${rc("Owner")}</b> · оба: <b>${rc("оба")}</b> · неизвестно: <b>${rc("неизвестно")}</b></span>`+
+  `<span>не заметила сама: <b>${rows.filter(r=>r.missed).length}</b></span>`;
+ document.getElementById("jNote").value=notes["n:journal"]||"";
+ document.getElementById("missing").value=notes.missing||"";
+}
+function show(){
+ document.getElementById("journalView").style.display=view==="journal"?"":"none";
+ document.getElementById("caseView").style.display=view==="case"?"":"none";
+ document.getElementById("v-journal").classList.toggle("on",view==="journal");
+ document.getElementById("v-case").classList.toggle("on",view==="case");
+ if(view==="journal")renderJournal();else render();
+}
 function caseObj(){return CASES.find(c=>c.id===cur)}
 function render(){
  const c=caseObj();
@@ -291,27 +368,33 @@ function render(){
  document.getElementById("missing").value=notes.missing||"";
 }
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-c],[data-s],[data-x]");if(!t)return;
+ const t=e.target.closest("[data-c],[data-s],[data-x],[data-v],[data-open],[data-col]");if(!t)return;
+ if(t.dataset.col){notes["col:"+t.dataset.col]=!notes["col:"+t.dataset.col];save();e.stopPropagation();return show()}
+ if(t.dataset.v){view=t.dataset.v;return show()}
+ if(t.dataset.open){view="case";cur=t.dataset.open;stg=1;window.scrollTo(0,0);return show()}
  if(t.dataset.c){cur=t.dataset.c;stg=1}
  else if(t.dataset.s){stg=+t.dataset.s}
  else if(t.dataset.x){notes[t.dataset.x]=!notes[t.dataset.x];save()}
- render();
+ show();
 });
 document.addEventListener("input",e=>{
  if(e.target.dataset.n){notes[e.target.dataset.n]=e.target.value;save()}
  if(e.target.id==="missing"){notes.missing=e.target.value;save()}
 });
+document.addEventListener("change",e=>{if(["fType","fSrc","fMissed"].includes(e.target.id))renderJournal()});
 document.getElementById("copy").onclick=()=>{
  const out=["Макет 041 · Цепочка 1 — пометки Owner"];
  for(const s of STAGES){const v=notes["n:"+s.n];if(v)out.push(`Этап ${s.n} «${s.t}»: ${v}`)}
  for(const k of Object.keys(notes)){if(k.startsWith("x:")&&notes[k]){const [,c,s,i]=k.split(":");const cs=CASES.find(x=>x.id===c);out.push(`Лишнее: этап ${s}, «${cs.s[s].f[i][0]}» (дело «${cs.title}»)`)}}
+ if(notes["n:journal"])out.push("Журнал: "+notes["n:journal"]);
+ for(const [k,t] of COLS){if(notes["col:"+k])out.push(`Журнал, лишняя колонка: «${t}»`)}
  if(notes.missing)out.push("Чего не хватает: "+notes.missing);
  if(out.length===1)out.push("пометок нет");
  navigator.clipboard.writeText(out.join("\n")).then(()=>{document.getElementById("copied").textContent="Скопировано"},()=>{document.getElementById("copied").textContent=out.join(" · ")});
 };
-document.getElementById("clear").onclick=()=>{if(confirm("Очистить все пометки?")){notes={};save();render()}};
-{const m=location.hash.match(/^#([A-D])(?:-(\d))?$/);if(m){cur=m[1];stg=+(m[2]||1)}}
-render();
+document.getElementById("clear").onclick=()=>{if(confirm("Очистить все пометки?")){notes={};save();show()}};
+{const m=location.hash.match(/^#([A-D])(?:-(\d))?$/);if(m){view="case";cur=m[1];stg=+(m[2]||1)}}
+show();
 </script>
 </body>
 </html>
