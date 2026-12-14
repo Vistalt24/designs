@@ -13,7 +13,7 @@ function step(i,n){const x=E[i],o=OWN[i],b=x.opts[0];
  if(n===6)return{who:'Программа',act:'Прав нет, поэтому мозг ничего не отправляет и не меняет.',out:DO[i],rec:[['Сделал бы',DO[i]],['На самом деле','Ничего: это обучение']]};
  if(n===7)return{who:'Программа',act:'Сравнивает с вашим решением, если оно уже есть. Ничего не ждёт.',out:!o?'Цепочка пройдена, вашего решения пока нет':o.k?'Не совпало с вашим решением':'Совпало с вашим решением',rec:!o?[['Ваше решение','Ещё нет, добавится само']]:[['Ваше решение',x.opts[o.k]],['Совпало',o.k?'нет':'да'],...(o.why?[['Почему вы решили иначе',o.why]]:[])]};
  const[who,act,out,rec]=x.s[n];return{who,act,out,rec}}
-setInterval(()=>{if(paused)return;const ch=D.map(d=>d.p<8&&!!++d.p);if(page==='journal'?ch.some(Boolean):page==='card'&&ch[e])render()},TICK);
+setInterval(()=>{if(paused)return;const ch=D.map(d=>d.p<8&&!!++d.p);if(page==='journal'?ch.some(Boolean)&&!busy():page==='card'&&ch[e])render()},TICK);
 const kv=a=>`<dl class="kv">${a.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const cur=()=>sel===null?Math.min(D[e].p,7):sel;
 function chain(){const d=D[e],c=cur();
@@ -60,8 +60,6 @@ function card(){const x=E[e],[c,t]=status(e);
  <div class="head"><h1>${x.q}</h1><button class="lnk" type="button" data-reset>Пройти сначала</button></div>
  <div class="state ${c}" role="status"><span>${t} · <b>обучение</b>: мозг ничего не исполняет и никого не ждёт</span>${sel!==null&&sel!==Math.min(D[e].p,7)?'<button class="lnk" type="button" data-live>К текущему этапу</button>':''}</div>
  <div class="three"><section class="col"><h2>Цепочка</h2><div id="chain">${chain()}</div></section><section class="col">${info()}</section><section class="col people ">${people()}</section></div>`}
-function journal(){return`<h1>Журнал вопросов и решений</h1><div class="scroll"><table><thead><tr><th>Дата</th><th>Вопрос</th><th>Откуда</th><th>Мнения</th><th>Решение мозга</th><th>Ваше решение</th><th>Совпало</th><th>Состояние</th></tr></thead><tbody>${E.map((x,i)=>{const d=D[i],o=own(i),[c,t]=status(i);
- return`<tr><td>${x.day}</td><td><button class="lnk" type="button" data-e="${i}">${x.short}</button></td><td>${x.from}</td><td>${x.opts.map((t,k)=>[t,OPIN[i].list.filter(a=>a[1]===k).map(a=>a[0])]).filter(a=>a[1].length).map(([t,w])=>`${w.join(', ')}: ${t.toLowerCase()}`).join('<br>')}</td><td>${d.p>5?x.opts[0]:'—'}</td><td>${o?x.opts[o.k]:'ещё нет'}</td><td>${o?`<span class="pill ${o.k?'bad':'ok'}">${o.k?'нет':'да'}</span>`:'—'}</td><td><span class="pill ${c==='done'?'ok':'run'}">${t}</span></td></tr>`}).join('')}</tbody></table></div>`}
 function render(){
  const open=[...document.querySelectorAll('details[open]')].map(x=>x.dataset.d);
  $('#app').innerHTML=page==='card'?card():page==='journal'?journal():`<h1>${page==='growth'?'Развитие':'Библиотека'}</h1><p class="wait">Разберём после карточки дела.</p>`;
@@ -72,8 +70,8 @@ let noteAt=-1;
 function notes(){const n=cur(),r=m.s[n]||{};$('#nt').textContent=`Этап «${S[n].t}»:`;
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',r.v===b.dataset.v));
  $('#txt').hidden=!(r.v==='no'||r.t);if(noteAt!==n||document.activeElement!==$('#txt'))$('#txt').value=r.t||'';noteAt=n}
-function route(){const h=location.hash.slice(1),k=/^delo-([1-4])$/.exec(h);sel=null;
- if(k){page='card';e=k[1]-1;if(D[e].p>7)sel=3}else if(['journal','growth','library'].includes(h))page=h;else{page='card';e=2;sel=3}
+function route(){const h=location.hash.slice(1),k=/^delo-([1-4])$/.exec(h);sel=null;seenNow.clear();ask=null;
+ if(k){page='card';e=k[1]-1;if(D[e].p>7)sel=3}else if(['journal','growth','library'].includes(h))page=h;else page='journal'
  render();scrollTo(0,0)}
 addEventListener('hashchange',route);
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const q=b.dataset;
@@ -92,4 +90,4 @@ function copy(){const a=S.map((s,i)=>{const r=m.s[i]||{},t=(r.t||'').trim();retu
  if(m.miss.trim())a.push('Не хватает: '+m.miss.trim());if(!a.length){$('#cp').textContent='Пометок пока нет.';return}
  const s='Пометки к карточке дела\n'+a.join('\n'),fail=()=>{const f=$('#fallback');f.hidden=false;f.value=s;f.focus();f.select();$('#cp').textContent='Скопируйте текст ниже.'};
  navigator.clipboard?navigator.clipboard.writeText(s).then(()=>{$('#cp').textContent='Скопировано. Вставьте в чат.'},fail):fail()}
-$('#miss').value=m.miss;route();
+$('#miss').value=m.miss;addEventListener('DOMContentLoaded',route);
