@@ -44,13 +44,13 @@ button, textarea { font: inherit; color: inherit; }
 .wraprow { flex-wrap: wrap; }
 .meta { color: var(--q-text-secondary); font: var(--q-caption); }
 .direction { margin: 0 0 var(--q-space-12); }
-.direction a, .lnk, .jt td a, .back, .flow a, .say a, .kv a, .out a, .objection a { color: var(--q-accent-primary); text-decoration: none; }
-.direction a:hover, .lnk:hover, .jt td a:hover, .back:hover, .flow a:hover, .say a:hover, .kv a:hover, .out a:hover, .objection a:hover { text-decoration: underline; }
-.lnk, .back { background: none; border: 0px; box-shadow: none; padding: var(--q-space-4) 0; min-height: var(--q-space-32); font: inherit; cursor: pointer; text-align: left; appearance: none; }
+.direction a, .lnk, .jt td a, .flow a, .say a, .kv a, .out a, .objection a { color: var(--q-accent-primary); text-decoration: none; }
+.direction a:hover, .lnk:hover, .jt td a:hover, .flow a:hover, .say a:hover, .kv a:hover, .out a:hover, .objection a:hover { text-decoration: underline; }
+.lnk { background: none; border: 0px; box-shadow: none; padding: var(--q-space-4) 0; min-height: var(--q-space-32); font: inherit; cursor: pointer; text-align: left; appearance: none; }
 .tabs { display: flex; gap: var(--q-space-4); border-bottom: 1px solid var(--q-border-default); margin: 0 0 var(--q-space-16); flex-wrap: wrap; }
 .tab { font: var(--q-button); background: none; border-width: 0px 0px 2px; border-style: none none solid; border-color: currentcolor currentcolor transparent; border-image: none; padding: var(--q-space-8) var(--q-space-12); color: var(--q-text-secondary); cursor: pointer; min-height: var(--q-button-h); }
 .tab.on { color: var(--q-accent-primary); border-bottom-color: var(--q-accent-primary); }
-.tab:focus-visible, .lnk:focus-visible, .btn:focus-visible, .ic:focus-visible, select:focus-visible, tr[data-case]:focus-visible { outline: 3px solid var(--q-accent-focus); outline-offset: 2px; }
+.tab:focus-visible, .lnk:focus-visible, .backlink:focus-visible, .btn:focus-visible, .ic:focus-visible, select:focus-visible, tr[data-case]:focus-visible { outline: 3px solid var(--q-accent-focus); outline-offset: 2px; }
 .card { background: var(--q-bg-surface); border: 1px solid var(--q-border-default); border-radius: var(--q-radius-panel); padding: var(--q-space-16); margin-bottom: 14px; }
 .wait { color: var(--q-text-secondary); }
 .error { color: var(--q-status-error-fg); background: var(--q-status-error-bg); border-color: var(--q-status-error-fg); }
@@ -59,9 +59,6 @@ button, textarea { font: inherit; color: inherit; }
 .filters { display: flex; flex-wrap: wrap; gap: var(--q-space-8) var(--q-space-20); align-items: center; color: var(--q-text-secondary); margin: 0px; }
 .filters label { display: flex; align-items: center; gap: var(--q-space-8); min-height: var(--q-space-32); }
 .filters select { font: inherit; color: var(--q-text-primary); min-height: 34px; max-width: 260px; padding: 0 var(--q-space-8); border: 1px solid var(--q-border-input); border-radius: var(--q-radius-control); background: var(--q-bg-surface); }
-.chk { background: var(--q-bg-subtle); border-radius: var(--q-radius-card); padding: var(--q-space-12) var(--q-space-16); margin: 0px; }
-.sum { display: flex; flex-wrap: wrap; gap: var(--q-space-8); margin: 0px; }
-.sum span { background: var(--q-bg-subtle); border-radius: var(--q-radius-control); padding: 6px 10px; font-size: 13px; }
 .jscroll { max-width: 100%; overflow-x: auto; padding: 0px; margin: 0px; }
 #journal-table-wrap table.jt { width: 100%; min-width: 0px; border-collapse: collapse; font: var(--q-body); }
 #journal-table-wrap table.jt th, #journal-table-wrap table.jt td { text-align: left; vertical-align: top; }
@@ -89,16 +86,11 @@ button, textarea { font: inherit; color: inherit; }
 .why { font: var(--q-caption); color: var(--q-text-secondary); margin-top: var(--q-space-4); }
 .uni-toggle-row td { background: var(--q-bg-subtle); }
 .uni-toggle { font: var(--q-button); color: var(--q-accent-primary); background: none; border: 0px; cursor: pointer; min-height: var(--q-space-32); padding: 0px; }
-.back { display: inline-block; }
-.back:focus-visible, .lnk:focus-visible { outline: 3px solid var(--q-accent-focus); outline-offset: 2px; }
-.head { display: flex; flex-wrap: wrap; gap: 6px var(--q-space-20); align-items: center; margin: var(--q-space-12) 0 var(--q-space-8); }
-.head h1 { flex: 1 1 420px; font: var(--q-h1); margin: 0px; }
-.q-lead { margin: var(--q-space-4) 0 var(--q-space-8); color: var(--q-text-secondary); }
-.question-hint { margin: 0 0 var(--q-space-8); }
+.backlink { color: var(--q-text-secondary); text-decoration: none; display: inline-block; font-size: 22px; line-height: 1; flex: 0 0 auto; }
+.head { display: flex; flex-wrap: nowrap; gap: var(--q-space-12); align-items: baseline; margin: 0 0 var(--q-space-12); }
+.head h1 { flex: 1 1 auto; min-width: 0px; font: var(--q-h1); margin: 0px; overflow-wrap: break-word; }
+.head .card { margin: 0px; flex: 1 1 auto; min-width: 0px; }
 .page-title { font: var(--q-h2); margin: 0px; }
-.state { display: flex; flex-wrap: wrap; gap: var(--q-space-8) var(--q-space-16); align-items: center; padding: 10px 14px; border-radius: var(--q-radius-card); background: var(--q-status-in-progress-bg); color: var(--q-status-in-progress-fg); margin: var(--q-space-8) 0; }
-.state.done { background: var(--q-status-done-bg); color: var(--q-status-done-fg); }
-.state span { min-width: 0px; overflow-wrap: break-word; }
 .three { display: grid; grid-template-columns: minmax(200px, 2fr) minmax(0px, 4fr) minmax(380px, 5fr); gap: 14px; align-items: start; margin-top: var(--q-space-12); }
 .col { background: var(--q-bg-surface); border: 1px solid var(--q-border-default); border-radius: var(--q-radius-card); padding: 18px; display: grid; grid-template-columns: minmax(0px, 1fr); gap: 14px; min-width: 0px; }
 .col h2 { font: var(--q-h2); }
@@ -175,7 +167,7 @@ dialog::backdrop { background: var(--q-bg-page); opacity: 0.6; }
   .three { grid-template-columns: minmax(0px, 1fr); }
   .col { padding: 14px; }
   .stage-btn { min-height: var(--q-space-48); }
-  .btn, .lnk, .back, .uni-toggle { min-height: 44px; }
+  .btn, .lnk, .backlink, .uni-toggle { min-height: 44px; }
   .ic, .jt .ic { width: 44px; height: 44px; }
   .filters select { min-height: 44px; max-width: 100%; }
   #journal-table-wrap table.jt { width: max-content; min-width: 100%; }
@@ -461,7 +453,7 @@ body.q4-menu-lock { overflow: hidden; }
 
 <main class="content"><div class="wrap">
   <div class="row wraprow" style="margin-bottom:8px">
-    <div class="page-title">Большой мозг</div>
+    <div class="page-title">Журнал вопросов и решений</div>
   </div>
   <p class="direction meta">Направление: <a href="/exchange.html">Биржи</a> · Заявки с бирж</p>
 
@@ -475,10 +467,6 @@ body.q4-menu-lock { overflow: hidden; }
   <section data-panel="journal">
     <div id="journal-view" hidden="">
       <section class="jp">
-        <h1>Журнал вопросов и решений</h1>
-        <p class="wait">Одна строка — одно дело. Нажмите на строку, чтобы открыть карточку;
-          значок рядом показывает полный текст. «Действие» мозг выбирает сам.</p>
-
         <div class="filters">
           <label>Показать
             <select id="filter-show" data-f="show">
@@ -502,12 +490,7 @@ body.q4-menu-lock { overflow: hidden; }
           <label><input type="checkbox" id="filter-missed" data-f="missed"> только «система не заметила сама»</label>
         </div>
 
-        <p class="chk"><b>Идёт обучение.</b> Мозг проходит дело до конца сам, но ничего не исполняет.
-          Если сохранённое дело было интересным, нажмите стрелку вверх: так видны ошибки отбора.</p>
-
-        <div class="sum" id="journal-summary"></div>
         <div id="journal-error" class="error" role="alert" hidden=""></div>
-        <div id="journal-empty" class="wait" hidden="">Дел пока нет. Первое появится, когда завершится следующий Экспресс-анализ</div>
         <div class="jscroll" id="journal-table-wrap" hidden="">
           <table class="jt" data-no-fit="">
             <thead><tr>
@@ -521,7 +504,7 @@ body.q4-menu-lock { overflow: hidden; }
         <p id="journal-note" class="wait" hidden="">По этому отбору дел нет</p>
       </section>
     </div>
-    <div id="card-view"><a class="back" href="#journal">← Журнал вопросов и решений</a><div class="head"><h1>Чем связать магазин, таблицу и CRM?</h1></div><p class="meta question-hint">Заявка Б-002 · Заказы из магазина Shopify в Google-таблицу и CRM</p><div class="meta">№ 004 · 14.12 · Экспресс-анализ · Путь решения</div><div class="three"><section class="col"><h2>Цепочка</h2><div id="chain"><button type="button" class="stage-btn past" data-stage="0"><i>✓</i><b>Источник</b></button><button type="button" class="stage-btn past" data-stage="1"><i>✓</i><b>Понимание</b></button><button type="button" class="stage-btn past" data-stage="2"><i>✓</i><b>Классификация</b></button><button type="button" class="stage-btn past" data-stage="3"><i>✓</i><b>Подготовка</b></button><button type="button" class="stage-btn past" data-stage="4"><i>✓</i><b>Ожидание</b></button><button type="button" class="stage-btn past" data-stage="5"><i>✓</i><b>Решение</b></button><button type="button" class="stage-btn past" data-stage="6"><i>✓</i><b>Исполнение</b></button><button type="button" class="stage-btn past" data-stage="7" aria-current="step"><i>✓</i><b>Результат</b></button></div></section><section class="col"><h2>Информация · 8. Результат</h2><dl class="flow"><div><dt>Что поступило</dt><dd>Мозг взял бы вариант «Готовые модули магазина», но на самом деле ничего не выполнялось.</dd></div><div><dt>Обработка</dt><dd>Решение мозга сравнивается с тем, что вышло на деле.</dd></div><div class="res"><dt>Что получено</dt><dd>Модуль не передал возвраты. Переделали на сервис-посредник, он сработал.</dd></div><div><dt>Что вышло</dt><dd>Модуль не передал возвраты. Переделали на сервис-посредник, он сработал.</dd></div><div><dt>Не подошёл вариант</dt><dd>Готовые модули магазина</dd></div><div><dt>Источник</dt><dd>проверка на тестовом магазине</dd></div><div><dt>Дата</dt><dd>14.12</dd></div><div><dt>Кто сразу выбрал другое</dt><dd>Советник (потом изменил), Помощник</dd></div><div><dt>Что передаётся дальше</dt><dd>Опыт уходит в «Развитие»</dd></div></dl><details data-d="rule"><summary>Правило этапа</summary><dl class="kv"><dt>Правило</dt><dd>Цепочка никого не ждёт. Ждать начнёт, когда Owner даст права.</dd><dt>Если не вышло</dt><dd>Вашего решения ещё нет: цепочка всё равно закончена, сравнение добавится само.</dd><dt>Мозгу на будущее</dt><dd>Совпал ли мозг с вами и кто из участников был ближе.</dd></dl></details></section><section class="col people"><h2>Участники и решения</h2><ol class="say"><li class="end"><span>Кто решил</span><b>Мозг</b></li></ol></section></div></div>
+    <div id="card-view"><div class="head"><a class="backlink" href="#journal" aria-label="Назад" title="Назад">←</a><h1>Чем связать магазин, таблицу и CRM?</h1></div><div class="three"><section class="col"><h2>Цепочка</h2><div id="chain"><button type="button" class="stage-btn past" data-stage="0"><i>✓</i><b>Источник</b></button><button type="button" class="stage-btn past" data-stage="1"><i>✓</i><b>Понимание</b></button><button type="button" class="stage-btn past" data-stage="2"><i>✓</i><b>Классификация</b></button><button type="button" class="stage-btn past" data-stage="3"><i>✓</i><b>Подготовка</b></button><button type="button" class="stage-btn past" data-stage="4"><i>✓</i><b>Ожидание</b></button><button type="button" class="stage-btn past" data-stage="5"><i>✓</i><b>Решение</b></button><button type="button" class="stage-btn past" data-stage="6"><i>✓</i><b>Исполнение</b></button><button type="button" class="stage-btn past" data-stage="7" aria-current="step"><i>✓</i><b>Результат</b></button></div></section><section class="col"><h2>Информация · 8. Результат</h2><dl class="flow"><div><dt>Что поступило</dt><dd>Мозг взял бы вариант «Готовые модули магазина», но на самом деле ничего не выполнялось.</dd></div><div><dt>Обработка</dt><dd>Решение мозга сравнивается с тем, что вышло на деле.</dd></div><div class="res"><dt>Что получено</dt><dd>Модуль не передал возвраты. Переделали на сервис-посредник, он сработал.</dd></div><div><dt>Что вышло</dt><dd>Модуль не передал возвраты. Переделали на сервис-посредник, он сработал.</dd></div><div><dt>Не подошёл вариант</dt><dd>Готовые модули магазина</dd></div><div><dt>Источник</dt><dd>проверка на тестовом магазине</dd></div><div><dt>Дата</dt><dd>14.12</dd></div><div><dt>Кто сразу выбрал другое</dt><dd>Советник (потом изменил), Помощник</dd></div><div><dt>Что передаётся дальше</dt><dd>Опыт уходит в «Развитие»</dd></div></dl><details data-d="rule"><summary>Правило этапа</summary><dl class="kv"><dt>Правило</dt><dd>Цепочка никого не ждёт. Ждать начнёт, когда Owner даст права.</dd><dt>Если не вышло</dt><dd>Вашего решения ещё нет: цепочка всё равно закончена, сравнение добавится само.</dd><dt>Мозгу на будущее</dt><dd>Совпал ли мозг с вами и кто из участников был ближе.</dd></dl></details></section><section class="col people"><h2>Участники и решения</h2><ol class="say"><li class="end"><span>Кто решил</span><b>Мозг</b></li></ol></section></div></div>
   </section>
 
   
