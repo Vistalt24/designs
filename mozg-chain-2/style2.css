@@ -13,3 +13,5 @@ tr.dim td{opacity:.55}
 .flow .goes .g:last-child,.flow .ba .b:last-child{padding:10px 12px}
 .flow .goes .g:last-child{border-left:3px solid var(--q-accent-primary)}
 .flow .ba .b:last-child{border:1px solid var(--q-border-default)}
+.page main{min-width:0}.scroll{max-width:100%;overflow-x:auto}.scroll .pill{white-space:normal}.scroll td,.scroll th{padding:10px 10px}
+.acts{white-space:normal!important;min-width:150px}
