@@ -148,6 +148,8 @@ const I_UNDO=SV('<path d="M5 3 2 6l3 3"/><path d="M2 6h7.5a4 4 0 0 1 0 8H6"/>');
 const I_TRASH=SV('<path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.8 6.5v5M9.2 6.5v5"/>');
 const I_ARCH=SV('<rect x="1.5" y="2.5" width="13" height="3" rx=".5"/><path d="M2.5 5.5v8h11v-8M6.5 8.5h3"/>');
 const I_KEEP=SV('<path d="m3 8.5 3 3 7-7"/>');
+const I_WORK=SV('<path d="M5 3.5v9l7-4.5z"/>');
+const I_NO=SV('<path d="M4 4l8 8M12 4l-8 8"/>');
 const I_DEV=SV('<path d="M8 13.5v-11M3.5 7 8 2.5 12.5 7"/>');
 const IB=(cls,data,title,icon)=>`<button class="ic ${cls}" ${data} title="${title}">${icon}</button>`;
 const ICON=`<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9 1.5V5h4M6 8h5M6 10.5h5"/></svg>`;
@@ -282,16 +284,17 @@ R6:{id:"Р-06",title:"Shopify: события через Customer Events",short:
  8:{st:"done",in:"новая методика",out:"дела «после»",f:[["Применение","заказы З-07 и З-11 сделаны по новой методике",""]]},
  9:{st:"done",in:"время до и после",out:"вывод",f:[["До / после","6 ч → 3,5 ч на магазин",""],["Вывод","закрепить",""]]}}}
 };
-const COLS2=[["n","№"],["date","Дата"],["flow","Откуда"],["cap","Способность"],["obs","Наблюдение"],["hyp","Гипотеза"],["check","Проверка"],["know","Новое знание → куда"],["stage","Этап"],["eval","Оценка"]];
+const COLS2=[["n","№"],["date","Дата"],["flow","Откуда"],["cap","Способность"],["obs","Наблюдение"],["hyp","Гипотеза"],["check","Проверка"],["know","Новое знание → куда"],["stage","Этап"],["eval","Оценка"],["act","Действие"]];
 const J2=[
- {n:"Р-01",date:"19.12",flow:"дела · ошибка этапа 4",cap:"мышление",obs:"Owner выбирает вариант вне списка",full:"Когда бюджет не назван и цель размыта, Owner выбирает платный первый шаг, которого нет среди вариантов Советника. Дела Т-09: Д-0388, Д-0402, Д-0425 — в двух из трёх выбран вариант вне списка.",hyp:"добавлять «платный аудит» в варианты",check:"подтверждена",know:"М-007 ред. 4 → методичка Советника",stage:"9 · Оценка",eval:"закреплено",c:"R1"},
- {n:"Р-02",date:"19.12",flow:"дела · «пригодилось: нет»",cap:"эффективность",obs:"разбор цен конкурентов не пригождается",full:"В делах Т-09 без бюджета исследование цен конкурентов 3 раза из 3 отмечено «не пригодилось». Расход — 0,08 $ и 25 минут на дело.",hyp:"для Т-09 без бюджета не делать разбор цен",check:"идёт",know:"—",stage:"5 · Проверка",eval:"—"},
- {n:"Р-03",date:"17.12",flow:"инициатива Owner",cap:"наблюдение",obs:"сбой площадки заметил Owner",full:"Owner 16.12 сам заметил, что по Freelance.de три дня нет ответов. Сигнал был: отклики уходили без подтверждения отправки. Контроль почты следит только за входящими.",hyp:"наблюдать «нет подтверждения > 24 ч»",check:"подтверждена",know:"наблюдатель Н-03 → Контроль почты; тип «Сбой площадки» → классификатор",stage:"9 · Оценка",eval:"закреплено",c:"R3"},
- {n:"Р-04",date:"16.12",flow:"дела · счётчик правила",cap:"знания",obs:"правило запуска Экспресса 4 из 4",full:"Правило «тема наша, бюджет ≥ 150 €» для Т-02 в состоянии «кандидат» подтвердилось в 4 делах из 4.",hyp:"перевести правило в «проверено»",check:"подтверждена",know:"правило Т-02 → Библиотека правил",stage:"7 · Утверждение",eval:"ждёт Owner"},
- {n:"Р-05",date:"28.12",flow:"дела · счётчик правила",cap:"самостоятельность",obs:"P012 шаг 1: 23 из 23",full:"Отказы по правилу P012 шаг 1 совпали с решением Owner 23 раза подряд; выборочная проверка 5 отказов — все верные. Owner ждёт в среднем 19 минут на такие решения, около 10 в неделю.",hyp:"отказы по P012 шаг 1 — «мозг делает сам»",check:"подтверждена",know:"режим полномочий Т-01 → таблица полномочий",stage:"7 · Утверждение",eval:"ждёт Owner",c:"R5"},
- {n:"Р-06",date:"16.12",flow:"находки",cap:"знания",obs:"Shopify: Customer Events",full:"Находка из исследования по Н-044: Shopify передаёт события через Customer Events. В заказах GA4 ещё 2 магазина на Shopify настраивались вручную (~6 ч).",hyp:"схема в методику GA4 сократит настройку вдвое",check:"подтверждена",know:"тема GA4 → методика GA4 (заказы) и навыки (биржи)",stage:"9 · Оценка",eval:"закреплено",c:"R6"},
- {n:"Р-07",date:"19.12",flow:"дела · консилиум",cap:"коллективный интеллект",obs:"итог консилиума не лучше первого мнения",full:"В Д-0425 общее заключение консилиума (Б) оказалось дальше от решения Owner и факта, чем первое мнение Наума (В). Консилиумов пока 2.",hyp:"разногласие показывать Owner как отдельный вариант",check:"мало данных",know:"—",stage:"5 · Проверка (ждём 10 дел)",eval:"—"},
- {n:"Р-08",date:"20.12",flow:"внешнее изменение",cap:"наблюдение · устаревание",obs:"отказы Looker Studio по старому правилу",full:"С 10.12 у Quartet есть навык Looker Studio (план 019). Правило отсева всё ещё отклоняет такие заявки как «не наша услуга» — за 10 дней 3 отказа.",hyp:"убрать Looker Studio из списка «не берём»",check:"—",know:"—",stage:"3 · Анализ",eval:"—"}
+ {n:"Р-01",date:"19.12",flow:"дела · ошибка этапа 4",cap:"мышление",obs:"Owner выбирает вариант вне списка",full:"Когда бюджет не назван и цель размыта, Owner выбирает платный первый шаг, которого нет среди вариантов Советника. Дела Т-09: Д-0388, Д-0402, Д-0425 — в двух из трёх выбран вариант вне списка.",hyp:"добавлять «платный аудит» в варианты",check:"подтверждена",know:"М-007 ред. 4 → методичка Советника",stage:"9 · Оценка",eval:"закреплено",c:"R1",auto:"arch",why:"закреплено — знание в Библиотеке, запись остаётся историей"},
+ {n:"Р-02",date:"19.12",flow:"дела · «пригодилось: нет»",cap:"эффективность",obs:"разбор цен конкурентов не пригождается",full:"В делах Т-09 без бюджета исследование цен конкурентов 3 раза из 3 отмечено «не пригодилось». Расход — 0,08 $ и 25 минут на дело.",hyp:"для Т-09 без бюджета не делать разбор цен",check:"идёт",know:"—",stage:"5 · Проверка",eval:"—",auto:"work",why:"идёт проверка гипотезы"},
+ {n:"Р-03",date:"17.12",flow:"инициатива Owner",cap:"наблюдение",obs:"сбой площадки заметил Owner",full:"Owner 16.12 сам заметил, что по Freelance.de три дня нет ответов. Сигнал был: отклики уходили без подтверждения отправки. Контроль почты следит только за входящими.",hyp:"наблюдать «нет подтверждения > 24 ч»",check:"подтверждена",know:"наблюдатель Н-03 → Контроль почты; тип «Сбой площадки» → классификатор",stage:"9 · Оценка",eval:"закреплено",c:"R3",auto:"arch",why:"закреплено — наблюдатель Н-03 работает"},
+ {n:"Р-04",date:"16.12",flow:"дела · счётчик правила",cap:"знания",obs:"правило запуска Экспресса 4 из 4",full:"Правило «тема наша, бюджет ≥ 150 €» для Т-02 в состоянии «кандидат» подтвердилось в 4 делах из 4.",hyp:"перевести правило в «проверено»",check:"подтверждена",know:"правило Т-02 → Библиотека правил",stage:"7 · Утверждение",eval:"ждёт Owner",auto:"work",approve:true,why:"этап 7 — нужно ваше утверждение"},
+ {n:"Р-05",date:"28.12",flow:"дела · счётчик правила",cap:"самостоятельность",obs:"P012 шаг 1: 23 из 23",full:"Отказы по правилу P012 шаг 1 совпали с решением Owner 23 раза подряд; выборочная проверка 5 отказов — все верные. Owner ждёт в среднем 19 минут на такие решения, около 10 в неделю.",hyp:"отказы по P012 шаг 1 — «мозг делает сам»",check:"подтверждена",know:"режим полномочий Т-01 → таблица полномочий",stage:"7 · Утверждение",eval:"ждёт Owner",c:"R5",auto:"work",approve:true,why:"этап 7 — нужно ваше утверждение"},
+ {n:"Р-06",date:"16.12",flow:"находки",cap:"знания",obs:"Shopify: Customer Events",full:"Находка из исследования по Н-044: Shopify передаёт события через Customer Events. В заказах GA4 ещё 2 магазина на Shopify настраивались вручную (~6 ч).",hyp:"схема в методику GA4 сократит настройку вдвое",check:"подтверждена",know:"тема GA4 → методика GA4 (заказы) и навыки (биржи)",stage:"9 · Оценка",eval:"закреплено",c:"R6",auto:"arch",why:"закреплено — методика GA4 обновлена"},
+ {n:"Р-07",date:"19.12",flow:"дела · консилиум",cap:"коллективный интеллект",obs:"итог консилиума не лучше первого мнения",full:"В Д-0425 общее заключение консилиума (Б) оказалось дальше от решения Owner и факта, чем первое мнение Наума (В). Консилиумов пока 2.",hyp:"разногласие показывать Owner как отдельный вариант",check:"мало данных",know:"—",stage:"5 · Проверка (ждём 10 дел)",eval:"—",auto:"arch",why:"мало данных — отложено; вернётся в работу само при 10 консилиумах"},
+ {n:"Р-08",date:"20.12",flow:"внешнее изменение",cap:"наблюдение · устаревание",obs:"отказы Looker Studio по старому правилу",full:"С 10.12 у Quartet есть навык Looker Studio (план 019). Правило отсева всё ещё отклоняет такие заявки как «не наша услуга» — за 10 дней 3 отказа.",hyp:"убрать Looker Studio из списка «не берём»",check:"—",know:"—",stage:"3 · Анализ",eval:"—",auto:"work",why:"новое наблюдение — анализ идёт"},
+ {n:"Р-09",date:"20.12",flow:"инициатива Owner",cap:"наблюдение",obs:"тот же пропущенный сигнал на Upwork",full:"Owner 19.12: по Upwork два дня нет ответов. Причина та же, что в Р-03: отклики без подтверждения отправки. Наблюдатель Н-03 включён 20.12 и уже покрывает Upwork.",hyp:"—",check:"—",know:"—",stage:"1 · Сбор",eval:"—",auto:"del",why:"дубль Р-03: наблюдатель Н-03 уже покрывает Upwork"}
 ];
 
 /* ---------- состояние и пометки ---------- */
@@ -331,8 +334,25 @@ function actCell(r,cls){
  if(changed)why=`Owner изменил · мозг: ${CAT[r.auto][0].toLowerCase()}`+(why?` · ${why}`:"");
  return `<td class="act ${cls}" data-stop="1"><div class="qt"><span class="badge ${bc}">${lab}</span>${btn}</div><div class="why">${why}</div></td>`;
 }
+const CAT2={work:["В работе","s-ai"],arch:["В архиве","s-skip"],del:["Предлагает удалить","s-wait"],deleted:["Удалено","s-err"]};
+function cat2(r){return notes["act2:"+r.n]||r.auto}
+function needs2(r){const c=cat2(r);return c==="del"||(r.approve&&!notes["ok2:"+r.n]&&c==="work")}
+function actCell2(r,cls){
+ const c=cat2(r), changed=notes["act2:"+r.n]&&notes["act2:"+r.n]!==r.auto, [lab,bc]=CAT2[c], ok=notes["ok2:"+r.n];
+ let btn="",why=esc(r.why||"");
+ if(c==="work"&&r.approve&&!ok)btn=IB("",`data-ok2="${r.n}:ok"`,"Утвердить новое знание",I_KEEP)+IB("danger",`data-ok2="${r.n}:no"`,"Отклонить: гипотеза уйдёт в архив с вашей причиной",I_NO);
+ if(c==="work")btn+=IB("",`data-set2="${r.n}:arch"`,"В архив: остановить работу, запись сохранится",I_ARCH);
+ else if(c==="arch")btn=IB("",`data-set2="${r.n}:work"`,"В работу: вернуть запись в работу",I_WORK);
+ else if(c==="del")btn=IB("danger",`data-set2="${r.n}:deleted"`,"Удалить (необратимо)",I_TRASH)+IB("",`data-set2="${r.n}:arch"`,"В архив",I_ARCH)+IB("",`data-set2="${r.n}:work"`,"В работу",I_WORK);
+ if(changed)btn+=IB("",`data-reset2="${r.n}"`,"Вернуть, как предлагал мозг",I_UNDO);
+ if(ok==="ok")why=`утверждено Owner — переходит к применению`;
+ if(ok==="no")why=`отклонено Owner`;
+ if(c==="deleted")why="удалено Owner";
+ if(changed)why=`Owner изменил · мозг: ${CAT2[r.auto][0].toLowerCase()}`+(why?` · ${why}`:"");
+ return `<td class="act ${cls}" data-stop="1"><div class="qt"><span class="badge ${bc}">${lab}</span>${btn}</div><div class="why">${why}</div></td>`;
+}
 function cell(k,r,cls){
- if(k==="act")return actCell(r,cls);
+ if(k==="act")return r.n.startsWith("Р-")?actCell2(r,cls):actCell(r,cls);
  let v=esc(r[k]);
  if(k==="n")return `<td class="num ${cls}">${v}${r.c?"":"<span class=pre>без карточки</span>"}</td>`;
  if(k==="q"||k==="obs")v=`<div class="qt"><span>${v}</span><button class="ic" data-full="${esc(r.n)}" title="полный текст">${ICON}</button></div>`;
@@ -361,12 +381,15 @@ function drawJ1(){
  return journal(COLS1,rows,"col1:","c1",filters,()=>check+`<div class="sum">${sum()}</div>`+attHint,"nj1","Журнал вопросов и решений","Одна строка — одно дело. Значок у вопроса — полный текст. «Действие» мозг выбирает сам по признакам; подтверждения требует только удаление.");
 }
 function drawJ2(){
- const f=notes._f2||{};
- const rows=J2.filter(r=>(!f.cap||r.cap===f.cap)&&(!f.flow||r.flow===f.flow));
- const filters=`<label class="muted">Способность ${sel("f2cap",[...new Set(J2.map(r=>r.cap))],f.cap)}</label><label class="muted">Откуда ${sel("f2flow",[...new Set(J2.map(r=>r.flow))],f.flow)}</label>`;
- const cnt=(k,v)=>rows.filter(r=>r[k]===v).length;
- const sum=rows=>`<div class="sum"><span>записей: <b>${rows.length}</b></span><span>гипотезы — подтверждено: <b>${cnt("check","подтверждена")}</b> · идёт: <b>${cnt("check","идёт")}</b> · мало данных: <b>${cnt("check","мало данных")}</b> · опровергнуто: <b>${cnt("check","опровергнута")}</b></span><span>закреплено: <b>${cnt("eval","закреплено")}</b> · ждёт Owner: <b>${cnt("eval","ждёт Owner")}</b> · откат: <b>${cnt("eval","откат")}</b></span><span>из инициатив Owner: <b>${rows.filter(r=>r.flow==="инициатива Owner").length}</b></span></div>`;
- return journal(COLS2,rows,"col2:","c2",filters,sum,"nj2","Журнал развития","Одна строка — одно наблюдение и его путь до нового знания. Значок у наблюдения — полный текст. Нажмите строку с карточкой, чтобы открыть путь по этапам.");
+ const f=notes._f2||{};const show=f.show||"att";
+ const pick=r=>show==="all"?true:show==="att"?needs2(r):cat2(r)===show;
+ const rows=J2.filter(r=>(!f.cap||r.cap===f.cap)&&(!f.flow||r.flow===f.flow)&&pick(r));
+ const shows=[["att","требует внимания"],["all","все записи"],["work","в работе"],["arch","в архиве"],["del","предлагает удалить"]];
+ const filters=`<label class="muted">Показать <select id="f2show" class="sel">${shows.map(([v,t])=>`<option value="${v}" ${v===show?"selected":""}>${t}</option>`).join("")}</select></label><label class="muted">Способность ${sel("f2cap",[...new Set(J2.map(r=>r.cap))],f.cap)}</label><label class="muted">Откуда ${sel("f2flow",[...new Set(J2.map(r=>r.flow))],f.flow)}</label>`;
+ const cnt=(k,v)=>J2.filter(r=>r[k]===v).length, n2=k=>J2.filter(r=>cat2(r)===k).length;
+ const sum=()=>`<div class="sum"><span>требует внимания: <b>${J2.filter(needs2).length}</b></span><span>в работе: <b>${n2("work")}</b> · в архиве: <b>${n2("arch")}</b> · предлагает удалить: <b>${n2("del")}</b></span><span>гипотезы — подтверждено: <b>${cnt("check","подтверждена")}</b> · идёт: <b>${cnt("check","идёт")}</b> · мало данных: <b>${cnt("check","мало данных")}</b></span><span>из инициатив Owner: <b>${cnt("flow","инициатива Owner")}</b></span></div>`+
+  (show==="att"?`<div class="muted" style="margin:-4px 0 12px;font-size:13px">Показано только то, где нужен Owner: утверждение нового знания (этап 7) и предложения удалить. Закреплённое и отложенное мозг сам убирает в архив, новое и идущее — держит в работе.</div>`:"");
+ return journal(COLS2,rows,"col2:","c2",filters,sum,"nj2","Журнал развития","Одна строка — одно наблюдение и его путь до нового знания. Значок у наблюдения — полный текст. «Действие»: мозг сам держит запись в работе или убирает в архив; удаление и утверждение — за вами.");
 }
 function drawCard(kind,id){
  const cs=kind==="c1"?CASES1[id]:CASES2[id], STG=kind==="c1"?STAGES1:STAGES2, n=STG.length;
@@ -404,10 +427,13 @@ function draw(){
  document.getElementById("missing").value=notes.missing||"";
 }
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-go],[data-open],[data-back],[data-s],[data-x],[data-col],[data-full],[data-close],[data-setact],[data-actreset],[data-seen],[data-stop]");
+ const t=e.target.closest("[data-go],[data-open],[data-back],[data-s],[data-x],[data-col],[data-full],[data-close],[data-setact],[data-actreset],[data-seen],[data-set2],[data-reset2],[data-ok2],[data-stop]");
  if(!t){if(e.target.id==="pop")closePop();return}
  if(t.dataset.close)return closePop();
  if(t.dataset.setact){const [n,v]=t.dataset.setact.split(":");if(v==="deleted"&&!confirm("Удалить дело "+n+"? Действие необратимо."))return;const r=J1.find(x=>x.n===n);if(v===r.auto)delete notes["act:"+n];else notes["act:"+n]=v;save();return draw()}
+ if(t.dataset.set2){const [n,v]=t.dataset.set2.split(":");if(v==="deleted"&&!confirm("Удалить запись "+n+"? Действие необратимо."))return;const r=J2.find(x=>x.n===n);if(v===r.auto)delete notes["act2:"+n];else notes["act2:"+n]=v;save();return draw()}
+ if(t.dataset.reset2){delete notes["act2:"+t.dataset.reset2];save();return draw()}
+ if(t.dataset.ok2){const [n,v]=t.dataset.ok2.split(":");notes["ok2:"+n]=v;if(v==="no")notes["act2:"+n]="arch";save();return draw()}
  if(t.dataset.seen){const k="seen:"+t.dataset.seen;if(notes[k]){delete notes[k];seenNow.delete(t.dataset.seen)}else{notes[k]=true;seenNow.add(t.dataset.seen)}save();return draw()}
  if(t.dataset.actreset){delete notes["act:"+t.dataset.actreset];save();return draw()}
  if(t.dataset.stop)return;
@@ -429,7 +455,7 @@ document.addEventListener("input",e=>{
 document.addEventListener("change",e=>{
  const t=e.target,id=t.id;
  if(id.startsWith("f1")){notes._f1=notes._f1||{};notes._f1[{f1type:"type",f1src:"src",f1m:"m",f1show:"show"}[id]]=id==="f1m"?t.checked:t.value;save();draw()}
- if(id.startsWith("f2")){notes._f2=notes._f2||{};notes._f2[{f2cap:"cap",f2flow:"flow"}[id]]=t.value;save();draw()}
+ if(id.startsWith("f2")){notes._f2=notes._f2||{};notes._f2[{f2cap:"cap",f2flow:"flow",f2show:"show"}[id]]=t.value;save();draw()}
 });
 document.getElementById("copy").onclick=()=>{
  const out=["Макет 041 · Большой мозг — пометки Owner"];
@@ -437,6 +463,7 @@ document.getElementById("copy").onclick=()=>{
  for(const [k,t] of COLS1)if(notes["col1:"+k])out.push(`Журнал вопросов, лишняя колонка: «${t}»`);
  for(const r of J1){const d=notes["act:"+r.n];if(d)out.push(`Действие по делу ${r.n}: мозг — ${CAT[r.auto][0]}; Owner — ${CAT[d][0]}`)}
  if(notes.nj2)out.push("Журнал развития: "+notes.nj2);
+ for(const r of J2){const d=notes["act2:"+r.n],o=notes["ok2:"+r.n];if(d)out.push(`Развитие ${r.n}: мозг — ${CAT2[r.auto][0]}; Owner — ${CAT2[d][0]}`);if(o)out.push(`Развитие ${r.n}: ${o==="ok"?"утверждено":"отклонено"} Owner`)}
  for(const [k,t] of COLS2)if(notes["col2:"+k])out.push(`Журнал развития, лишняя колонка: «${t}»`);
  for(const s of STAGES1)if(notes["n:c1:"+s.n])out.push(`Цепочка 1, этап ${s.n} «${s.t}»: ${notes["n:c1:"+s.n]}`);
  for(const s of STAGES2)if(notes["n:c2:"+s.n])out.push(`Цепочка 2, этап ${s.n} «${s.t}»: ${notes["n:c2:"+s.n]}`);
@@ -446,7 +473,7 @@ document.getElementById("copy").onclick=()=>{
  navigator.clipboard.writeText(out.join("\n")).then(()=>{document.getElementById("copied").textContent="Скопировано"},()=>{document.getElementById("copied").textContent=out.join(" · ")});
 };
 document.getElementById("clear").onclick=()=>{if(confirm("Очистить все пометки?")){notes={};save();draw()}};
-{const h=location.hash.slice(1);const m=h.match(/^(c1|c2):(\w+)(?:-(\d))?$/);if(m)view={k:m[1],id:m[2],s:+(m[3]||1)};else if(h==="j2")view={k:"j2"};else if(h.startsWith("j1-")){notes._f1={...(notes._f1||{}),show:h.slice(3)}}}
+{const h=location.hash.slice(1);const m=h.match(/^(c1|c2):(\w+)(?:-(\d))?$/);if(m)view={k:m[1],id:m[2],s:+(m[3]||1)};else if(h==="j2")view={k:"j2"};else if(h.startsWith("j2-")){view={k:"j2"};notes._f2={...(notes._f2||{}),show:h.slice(3)}}else if(h.startsWith("j1-")){notes._f1={...(notes._f1||{}),show:h.slice(3)}}}
 draw();
 </script>
 </body>
