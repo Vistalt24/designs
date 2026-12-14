@@ -60,6 +60,7 @@ td{border-top:1px solid var(--q-border-default);padding:8px;vertical-align:top}
 .miss{display:inline-block;font:500 11px/14px var(--q-font);padding:1px 6px;border-radius:999px;background:var(--q-w-bg);color:var(--q-w-fg);margin-top:2px}
 .qt{display:flex;gap:6px;align-items:flex-start}
 .ic{flex:none;width:22px;height:22px;border:1px solid var(--q-border-default);border-radius:4px;background:var(--q-bg-surface);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;color:var(--q-text-secondary)}
+.ic.seen{background:var(--q-d-bg);border-color:var(--q-d-dot);color:var(--q-d-fg)}
 .ic:hover{border-color:var(--q-accent-primary);color:var(--q-accent-primary)}
 .act{min-width:190px;max-width:240px}
 .act .prop{font:500 12px/16px var(--q-font)}
@@ -138,6 +139,7 @@ textarea:focus{outline:3px solid var(--q-accent-focus);border-color:var(--q-acce
 <script>
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const tag=t=>t?`<span class="tag tag-${t}">${t==="Н"?"Наум":"Стивен"}</span>`:"";
+const EYE=`<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/></svg>`;
 const ICON=`<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9 1.5V5h4M6 8h5M6 10.5h5"/></svg>`;
 const ST={done:["пройден","s-done"],ai:["участники работают","s-ai"],wait:["ждёт человека","s-wait"],skip:["не начат","s-skip"],err:["ошибка найдена","s-err"]};
 
@@ -322,7 +324,7 @@ function cell(k,r,cls){
  if(k==="src"&&r.missed)v+=`<br><span class="miss">система не заметила сама</span>`;
  const B={"совпало":"s-done","расхождение":"s-err","не считается":"s-skip","подтверждена":"s-done","идёт":"s-ai","мало данных":"s-wait","закреплено":"s-done","ждёт Owner":"s-wait","опровергнута":"s-err","откат":"s-err"}[r[k]];
  if((k==="match"||k==="check"||k==="eval")&&B)v=`<span class="badge ${B}">${v}</span>`;
- if(k==="match"&&r.match==="расхождение"&&r.auto)v+=notes["seen:"+r.n]?`<span class="pre">Owner видел</span>`:`<div data-stop="1"><button class="lnkbtn" data-seen="${r.n}">Видел</button></div>`;
+ if(k==="match"&&r.match==="расхождение"&&r.auto)v=`<span class="qt" data-stop="1">${v}<button class="ic ${notes["seen:"+r.n]?"seen":""}" data-seen="${r.n}" title="${notes["seen:"+r.n]?"Просмотрено. Нажмите, чтобы снова показывать в «Требует внимания»":"Отметить просмотренным: дело останется в журнале, но уйдёт из «Требует внимания»"}">${EYE}</button></span>`;
  return `<td class="${cls}">${v}</td>`;
 }
 function sel(id,vals,cur){return `<select id="${id}" class="sel"><option value="">все</option>`+vals.map(v=>`<option ${v===cur?"selected":""}>${esc(v)}</option>`).join("")+`</select>`}
@@ -339,7 +341,7 @@ function drawJ1(){
   const fixes=J1.filter(r=>notes["act:"+r.n]&&notes["act:"+r.n]!==r.auto).length;
   return `<span>требует внимания: <b>${J1.filter(needsOwner).length}</b></span><span>сохранено автоматически: <b>${n("save")}</b> · передано в развитие: <b>${n("dev")}</b> · предлагает удалить: <b>${n("del")}</b> · в архиве: <b>${n("arch")}</b></span><span>совпало${f.type?"":" (выберите тип)"}: <b>${m} из ${c.length}</b></span><span>поправок сортировки Owner: <b>${fixes}</b></span>`};
  const check=`<div class="panel" style="background:var(--q-bg-subtle);border:0;margin-bottom:12px;padding:12px 16px"><b>Проверка сортировки · неделя 1 из 4.</b> <span class="muted">Мозг сам сохранил ${J1.filter(r=>cat(r)==="save").length} дела и сам передал ${J1.filter(r=>cat(r)==="dev").length} в развитие. Ваше подтверждение нужно только для удаления. Если сохранённое дело было интересным — «это интересно → в развитие»: так считаются ошибки сортировки. Через 4 недели без поправок — проверка выборочно, каждое десятое.</span></div>`;
- const attHint=show==="att"?`<div class="muted" style="margin:-4px 0 12px;font-size:13px">Показаны только дела, где нужен Owner: предложения удалить и расхождения. Расхождение уходит из списка после «Видел».</div>`:"";
+ const attHint=show==="att"?`<div class="muted" style="margin:-4px 0 12px;font-size:13px">Показаны только дела, где нужен Owner: предложения удалить и расхождения. Глаз рядом с расхождением — «просмотрено»: дело остаётся в журнале, но уходит из этого списка.</div>`:"";
  return journal(COLS1,rows,"col1:","c1",filters,()=>check+`<div class="sum">${sum()}</div>`+attHint,"nj1","Журнал вопросов и решений","Одна строка — одно дело. Значок у вопроса — полный текст. «Действие» мозг выбирает сам по признакам; подтверждения требует только удаление.");
 }
 function drawJ2(){
@@ -390,7 +392,7 @@ document.addEventListener("click",e=>{
  if(!t){if(e.target.id==="pop")closePop();return}
  if(t.dataset.close)return closePop();
  if(t.dataset.setact){const [n,v]=t.dataset.setact.split(":");if(v==="deleted"&&!confirm("Удалить дело "+n+"? Действие необратимо."))return;const r=J1.find(x=>x.n===n);if(v===r.auto)delete notes["act:"+n];else notes["act:"+n]=v;save();return draw()}
- if(t.dataset.seen){notes["seen:"+t.dataset.seen]=true;save();return draw()}
+ if(t.dataset.seen){const k="seen:"+t.dataset.seen;if(notes[k])delete notes[k];else notes[k]=true;save();return draw()}
  if(t.dataset.actreset){delete notes["act:"+t.dataset.actreset];save();return draw()}
  if(t.dataset.stop)return;
  if(t.dataset.full){const r=J1.find(x=>x.n===t.dataset.full)||J2.find(x=>x.n===t.dataset.full);
