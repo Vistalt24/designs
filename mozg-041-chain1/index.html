@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>041 · Цепочка 1 — макет (Стивен)</title>
+<title>041 · Большой мозг — макет (Стивен)</title>
 <style>
 :root{
 --q-bg-page:#F4F6F9;--q-bg-surface:#FFFFFF;--q-bg-subtle:#EEF1F5;--q-border-default:#DDE2E9;--q-border-strong:#C3CAD5;
@@ -11,390 +11,408 @@
 --q-accent-primary:#2F5BEA;--q-accent-hover:#2449C8;--q-accent-focus:#9DB4F7;--q-accent-subtle:#E8EEFD;
 --q-ns-fg:#4B5563;--q-ns-bg:#EEF0F3;--q-ns-dot:#9CA3AF;
 --q-ip-fg:#5B21B6;--q-ip-bg:#EFE9FE;--q-ip-dot:#7C3AED;
---q-w-fg:#92400E;--q-w-bg:#FEF3C7;--q-w-dot:#D97706;--q-w-surface:#FFFBEB;
+--q-w-fg:#92400E;--q-w-bg:#FEF3C7;--q-w-dot:#D97706;
 --q-d-fg:#065F46;--q-d-bg:#D9F7E8;--q-d-dot:#10B981;
 --q-e-fg:#991B1B;--q-e-bg:#FEE2E2;--q-e-dot:#DC2626;
---q-b2:#0F766E;--q-b3:#6D28D9;--q-b4:#B45309;
+--q-b2:#0F766E;--q-b3:#6D28D9;
 --q-font:"Inter",system-ui,sans-serif;--q-font-mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--q-bg-page);color:var(--q-text-primary);font:400 14px/22px var(--q-font)}
-header{background:var(--q-bg-surface);border-bottom:1px solid var(--q-border-default);padding:20px 32px}
+.layout{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+nav{background:var(--q-bg-subtle);border-right:1px solid var(--q-border-default);padding:20px 12px}
+nav .sec{font:600 15px/22px var(--q-font);padding:0 12px 4px}
+nav .hint{font:400 12px/16px var(--q-font);color:var(--q-text-secondary);padding:0 12px 16px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-radius:6px;font:500 14px/20px var(--q-font);color:var(--q-text-primary);cursor:pointer;margin-bottom:2px}
+nav button small{display:block;font:400 12px/16px var(--q-font);color:var(--q-text-secondary)}
+nav button:hover{background:var(--q-bg-surface)}
+nav button.on{background:var(--q-accent-subtle);color:var(--q-accent-hover)}
+nav .foot{font:400 12px/16px var(--q-font);color:var(--q-text-secondary);padding:16px 12px 0;border-top:1px solid var(--q-border-default);margin-top:16px}
+.content{min-width:0}
+header{background:var(--q-bg-surface);border-bottom:1px solid var(--q-border-default);padding:16px 24px}
 h1{font:600 28px/36px var(--q-font);letter-spacing:-.4px;margin:0}
 h2{font:600 18px/26px var(--q-font);margin:0 0 12px}
 h3{font:600 15px/22px var(--q-font);margin:0 0 8px}
 .sub{color:var(--q-text-secondary);font:400 12px/16px var(--q-font);margin-top:4px}
-main{padding:24px 32px;max-width:1500px;margin:0 auto}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tab{border:1px solid var(--q-border-default);background:var(--q-bg-surface);border-radius:6px;padding:8px 14px;cursor:pointer;font:500 14px/20px var(--q-font);color:var(--q-text-primary);text-align:left}
-.tab small{display:block;color:var(--q-text-secondary);font:400 12px/16px var(--q-font)}
-.tab.on{border-color:var(--q-accent-primary);background:var(--q-accent-subtle)}
-.case{background:var(--q-bg-surface);border:1px solid var(--q-border-default);border-radius:12px;padding:16px 20px;margin-bottom:16px}
-.rail{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-bottom:16px}
-.st{background:var(--q-bg-surface);border:1px solid var(--q-border-default);border-radius:8px;padding:10px;cursor:pointer;position:relative;min-height:92px}
-.st.on{outline:3px solid var(--q-accent-focus);border-color:var(--q-accent-primary)}
-.st .n{font:400 12px/16px var(--q-font-mono);color:var(--q-text-secondary)}
-.st .t{font:600 14px/20px var(--q-font)}
-.st .who{font:400 12px/16px var(--q-font);color:var(--q-text-secondary);margin-top:4px}
-.st .bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:8px 0 0 8px}
-.badge{display:inline-block;font:500 12px/16px var(--q-font);padding:2px 8px;border-radius:999px;margin-top:6px}
+main{padding:20px 24px}
+.panel{background:var(--q-bg-surface);border:1px solid var(--q-border-default);border-radius:12px;padding:16px 20px;min-width:0}
+.muted{color:var(--q-text-secondary)}
+.back{border:1px solid var(--q-border-default);background:var(--q-bg-surface);border-radius:6px;height:32px;padding:0 12px;font:500 13px/20px var(--q-font);cursor:pointer;margin-bottom:12px}
+.back:hover{border-color:var(--q-border-strong)}
+.tag{display:inline-block;font:500 11px/14px var(--q-font);padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.tag-Н{background:#E0F2F1;color:var(--q-b2)}.tag-С{background:#F3E8FF;color:var(--q-b3)}
+.badge{display:inline-block;font:500 12px/16px var(--q-font);padding:2px 8px;border-radius:999px}
 .s-done{background:var(--q-d-bg);color:var(--q-d-fg)}.s-done-bar{background:var(--q-d-dot)}
 .s-wait{background:var(--q-w-bg);color:var(--q-w-fg)}.s-wait-bar{background:var(--q-w-dot)}
 .s-ai{background:var(--q-ip-bg);color:var(--q-ip-fg)}.s-ai-bar{background:var(--q-ip-dot)}
 .s-skip{background:var(--q-ns-bg);color:var(--q-ns-fg)}.s-skip-bar{background:var(--q-ns-dot)}
 .s-err{background:var(--q-e-bg);color:var(--q-e-fg)}.s-err-bar{background:var(--q-e-dot)}
-.grid{display:grid;grid-template-columns:3fr 2fr;gap:16px}
-.grid>*{min-width:0}
-.sel{height:32px;border:1px solid var(--q-border-default);border-radius:6px;padding:0 8px;font:400 13px/20px var(--q-font);margin-left:4px;background:var(--q-bg-surface)}
-.jt th{white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+th{background:var(--q-bg-subtle);text-align:left;font:500 12px/16px var(--q-font);color:var(--q-text-secondary);padding:8px;white-space:nowrap}
+td{border-top:1px solid var(--q-border-default);padding:8px;vertical-align:top}
 .jt td{font-size:13px;line-height:18px}
+.jt th{white-space:normal;vertical-align:bottom}
 .jt tr.click{cursor:pointer}.jt tr.click:hover td{background:var(--q-bg-subtle)}
-.jt td.num{font:400 12px/18px var(--q-font-mono);color:var(--q-text-secondary)}
-.jt th.xcol,.jt td.xcol{color:var(--q-text-disabled);text-decoration:line-through}
+.jt td.num{font:400 12px/18px var(--q-font-mono);color:var(--q-text-secondary);white-space:nowrap}
+.jt .xcol{color:var(--q-text-disabled);text-decoration:line-through}
 .pre{font:500 11px/14px var(--q-font);color:var(--q-text-secondary);display:block}
 .pre.no{color:var(--q-e-fg)}
+.miss{display:inline-block;font:500 11px/14px var(--q-font);padding:1px 6px;border-radius:999px;background:var(--q-w-bg);color:var(--q-w-fg);margin-top:2px}
+.qt{display:flex;gap:6px;align-items:flex-start}
+.ic{flex:none;width:22px;height:22px;border:1px solid var(--q-border-default);border-radius:4px;background:var(--q-bg-surface);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;color:var(--q-text-secondary)}
+.ic:hover{border-color:var(--q-accent-primary);color:var(--q-accent-primary)}
+.act{min-width:190px;max-width:240px}
+.act .prop{font:500 12px/16px var(--q-font)}
+.act .why{font:400 11px/14px var(--q-font);color:var(--q-text-secondary);margin:2px 0 6px}
+.act .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sbtn{height:28px;padding:0 10px;border-radius:6px;border:0;background:var(--q-accent-primary);color:#fff;font:500 12px/16px var(--q-font);cursor:pointer}
+.sbtn:hover{background:var(--q-accent-hover)}
+.ssel{height:28px;max-width:150px;border:1px solid var(--q-border-default);border-radius:6px;font:400 12px/16px var(--q-font);background:var(--q-bg-surface);padding:0 4px}
+.done-act{font:500 12px/16px var(--q-font);color:var(--q-d-fg)}
+.done-act.other{color:var(--q-w-fg)}
+.lnkbtn{border:0;background:none;color:var(--q-accent-primary);font:400 12px/16px var(--q-font);cursor:pointer;padding:0;text-decoration:underline}
+.filters{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.sel{height:32px;border:1px solid var(--q-border-default);border-radius:6px;padding:0 8px;font:400 13px/20px var(--q-font);margin-left:4px;background:var(--q-bg-surface)}
 .sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .sum span{background:var(--q-bg-subtle);border-radius:6px;padding:6px 10px;font:400 13px/18px var(--q-font)}
-.miss{display:inline-block;font:500 11px/14px var(--q-font);padding:1px 6px;border-radius:999px;background:var(--q-w-bg);color:var(--q-w-fg);margin-top:2px}
-.panel{background:var(--q-bg-surface);border:1px solid var(--q-border-default);border-radius:12px;padding:16px 20px}
-.io{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin-bottom:12px}
-.io .k{color:var(--q-text-secondary);font:500 12px/22px var(--q-font)}
-table{width:100%;border-collapse:collapse}
-th{background:var(--q-bg-subtle);text-align:left;font:500 12px/16px var(--q-font);color:var(--q-text-secondary);padding:8px}
-td{border-top:1px solid var(--q-border-default);padding:8px;vertical-align:top}
-td.f{width:34%;font-weight:500}
-tr.extra td{text-decoration:line-through;color:var(--q-text-disabled)}
-.tag{display:inline-block;font:500 11px/14px var(--q-font);padding:1px 6px;border-radius:999px;margin-left:6px;vertical-align:1px}
-.tag-Н{background:#E0F2F1;color:var(--q-b2)}.tag-С{background:#F3E8FF;color:var(--q-b3)}
 .x{cursor:pointer;color:var(--q-text-disabled);font:400 12px/16px var(--q-font);border:0;background:none;padding:0 4px}
 .x:hover{color:var(--q-e-dot)}
+.case{margin-bottom:12px}
+.rail{display:grid;gap:8px;margin-bottom:8px}
+.st{background:var(--q-bg-surface);border:1px solid var(--q-border-default);border-radius:8px;padding:10px 10px 10px 14px;cursor:pointer;position:relative;min-height:92px}
+.st.on{outline:3px solid var(--q-accent-focus);border-color:var(--q-accent-primary)}
+.st .n{font:400 12px/16px var(--q-font-mono);color:var(--q-text-secondary)}
+.st .t{font:600 14px/20px var(--q-font)}
+.st .who{font:400 12px/16px var(--q-font);color:var(--q-text-secondary);margin:4px 0 6px}
+.st .bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:8px 0 0 8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--q-text-secondary);font:400 12px/16px var(--q-font);margin:6px 0 16px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.io{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin-bottom:12px}
+.io .k{color:var(--q-text-secondary);font:500 12px/22px var(--q-font)}
+td.f{width:34%;font-weight:500}
+tr.extra td{text-decoration:line-through;color:var(--q-text-disabled)}
 .seal{background:var(--q-bg-subtle);border-radius:6px;padding:6px 8px;margin:4px 0;font-size:13px}
-.seal b{font-weight:600}
-.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--q-text-secondary);font:400 12px/16px var(--q-font);margin:6px 0 0}
 .rec td{font-size:13px;padding:6px 8px}
 .rec .stg{font:400 12px/16px var(--q-font-mono);color:var(--q-text-secondary);width:28px}
 .c2 li{margin-bottom:6px}
+.lnk{color:var(--q-accent-primary);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 textarea{width:100%;min-height:64px;border:1px solid var(--q-border-default);border-radius:6px;padding:8px 12px;font:400 14px/22px var(--q-font);resize:vertical}
 textarea:focus{outline:3px solid var(--q-accent-focus);border-color:var(--q-accent-primary)}
+.note-h{font:500 12px/16px var(--q-font);color:var(--q-text-secondary);margin:12px 0 4px}
 .btn{height:36px;padding:0 16px;border-radius:6px;border:0;background:var(--q-accent-primary);color:var(--q-text-on-accent);font:500 14px/20px var(--q-font);cursor:pointer}
 .btn:hover{background:var(--q-accent-hover)}
 .btn2{height:36px;padding:0 16px;border-radius:6px;border:1px solid var(--q-border-default);background:var(--q-bg-surface);font:500 14px/20px var(--q-font);cursor:pointer}
 .row{display:flex;gap:8px;align-items:center;margin-top:8px}
-.note-h{font:500 12px/16px var(--q-font);color:var(--q-text-secondary);margin:12px 0 4px}
-.foot{margin-top:16px}
-.muted{color:var(--q-text-secondary)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-@media (max-width:1000px){.rail{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr}}
-@media (max-width:560px){.rail{grid-template-columns:repeat(2,1fr)}main,header{padding:16px}}
+.mt{margin-top:16px}
+.pop{position:fixed;inset:0;background:rgba(17,24,39,.35);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+.pop.on{display:flex}
+.pop .box{background:var(--q-bg-surface);border-radius:12px;max-width:720px;width:100%;max-height:80vh;overflow:auto;padding:20px 24px;box-shadow:0 12px 32px rgba(17,24,39,.2)}
+.pop .box p{white-space:pre-wrap;margin:0 0 12px}
+.pop .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav{border-right:0;border-bottom:1px solid var(--q-border-default)}.grid{grid-template-columns:1fr}.rail{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Большой мозг · Цепочка 1 — рабочая</h1>
-  <div class="tabs" style="margin:12px 0 0"><button class="tab" data-v="journal" id="v-journal">Журнал вопросов и решений</button><button class="tab" data-v="case" id="v-case">Дело по этапам</button></div>
-  <div class="sub">План 041 · макет для проработки · Стивен, 14.12.2026 · все записи вымышленные. Этапы — схема Советника; дополнения отмечены: <span class="tag tag-Н">Наум</span> <span class="tag tag-С">Стивен</span></div>
-</header>
+<div class="layout">
+<nav>
+  <div class="sec">Большой мозг</div>
+  <div class="hint">План 041 · макет · все записи вымышленные</div>
+  <button data-go="j1" id="m-j1">Журнал вопросов и решений<small>цепочка 1 · рабочая</small></button>
+  <button data-go="j2" id="m-j2">Журнал развития<small>цепочка 2 · совершенствование</small></button>
+  <div class="foot">Карточки открываются из журналов, назад — кнопкой над карточкой.<br><br>Дополнения к схеме Советника: <span class="tag tag-Н" style="margin:0">Наум</span> <span class="tag tag-С">Стивен</span></div>
+</nav>
+<div class="content">
+<header><h1 id="title"></h1><div class="sub" id="subtitle"></div></header>
 <main>
-  <div id="journalView">
-    <div class="panel">
-      <h2>Журнал вопросов и решений</h2>
-      <div class="muted" style="margin-bottom:12px">Одна строка — одно дело. Нажмите строку с карточкой, чтобы открыть дело по этапам. Сравнение считается только внутри одного типа вопроса. «×» у колонки — пометить колонку как лишнюю.</div>
-      <div class="row" style="margin:0 0 12px;flex-wrap:wrap">
-        <label class="muted">Тип <select id="fType" class="sel"></select></label>
-        <label class="muted">Источник <select id="fSrc" class="sel"></select></label>
-        <label class="muted"><input type="checkbox" id="fMissed"> только «система не заметила сама»</label>
-      </div>
-      <div id="jSum" class="sum"></div>
-      <div style="overflow-x:auto"><table class="jt" id="jTable"></table></div>
-      <div class="note-h">Заметка к журналу</div>
-      <textarea data-n="n:journal" id="jNote" placeholder="что изменить в журнале"></textarea>
-    </div>
-  </div>
-  <div id="caseView">
-  <div class="tabs" id="tabs"></div>
-  <div class="case" id="case"></div>
-  <div class="rail" id="rail"></div>
-  <div class="legend">
-    <span><span class="dot" style="background:var(--q-d-dot)"></span>пройден</span>
-    <span><span class="dot" style="background:var(--q-ip-dot)"></span>работают участники</span>
-    <span><span class="dot" style="background:var(--q-w-dot)"></span>ждёт человека</span>
-    <span><span class="dot" style="background:var(--q-e-dot)"></span>найдена ошибка</span>
-    <span><span class="dot" style="background:var(--q-ns-dot)"></span>не нужен в этом деле</span>
-    <span>«×» у строки — пометить как лишнее</span>
-  </div>
-  <div class="grid" style="margin-top:16px">
-    <div class="panel" id="stage"></div>
-    <div>
-      <div class="panel" id="record"></div>
-      <div class="panel c2" id="chain2" style="margin-top:16px"></div>
-    </div>
-  </div>
-  </div>
-  <div class="panel foot">
-    <h2>Чего не хватает в цепочке</h2>
-    <textarea id="missing" placeholder="Что должно быть записано, но нет; лишние этапы; вопросы к схеме"></textarea>
+  <div id="view"></div>
+  <div class="panel mt">
+    <h2>Чего не хватает</h2>
+    <textarea id="missing" placeholder="Что должно быть, но нет; что лишнее; вопросы к схеме"></textarea>
     <div class="row"><button class="btn" id="copy">Скопировать пометки</button><button class="btn2" id="clear">Очистить пометки</button><span class="muted" id="copied"></span></div>
   </div>
 </main>
+</div>
+</div>
+<div class="pop" id="pop"><div class="box"><div class="hd"><h2 id="popT"></h2><button class="x" style="font-size:20px" data-close="1">×</button></div><p id="popB"></p><div class="muted" id="popS" style="font-size:12px"></div></div></div>
 <script>
-const STAGES=[
- {n:1,t:"Источник",who:"блок · участник · Owner · мозг"},
- {n:2,t:"Приём вопроса",who:"Механизм + дежурный"},
- {n:3,t:"Классификация",who:"Механизм + классификатор + Библиотека"},
- {n:4,t:"Подготовка решения",who:"уровни 1–4"},
- {n:5,t:"Принятие решения",who:"Quartet по полномочиям · Owner"},
- {n:6,t:"Исполнение",who:"штатные механизмы блока"},
- {n:7,t:"Проверка результата",who:"Механизм · проверяющий"},
- {n:8,t:"Накопление опыта",who:"Механизм + Журнал"}
-];
-const ST={done:["пройден","s-done"],ai:["участники","s-ai"],wait:["ждёт человека","s-wait"],skip:["не нужен","s-skip"],err:["ошибка найдена","s-err"]};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tag=t=>t?`<span class="tag tag-${t}">${t==="Н"?"Наум":"Стивен"}</span>`:"";
+const ICON=`<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9 1.5V5h4M6 8h5M6 10.5h5"/></svg>`;
+const ST={done:["пройден","s-done"],ai:["участники работают","s-ai"],wait:["ждёт человека","s-wait"],skip:["не начат","s-skip"],err:["ошибка найдена","s-err"]};
+const ACTS=["Удалить","Сохранить в памяти","Передать в цепочку развития"];
 
-const CASES=[
-{id:"A",title:"Известный вопрос",short:"Н-041 · PDF → Excel, 60 €",
- summary:"Навигатор спрашивает, передавать ли заявку в Конструктор. Есть действующее правило — дело решается на уровне 1 без модели.",
+/* ---------- Цепочка 1 ---------- */
+const STAGES1=[
+ {n:1,t:"Источник",who:"блок · участник · Owner · мозг"},{n:2,t:"Приём вопроса",who:"Механизм + дежурный"},
+ {n:3,t:"Классификация",who:"Механизм + классификатор + Библиотека"},{n:4,t:"Подготовка решения",who:"уровни 1–4"},
+ {n:5,t:"Принятие решения",who:"Quartet по полномочиям · Owner"},{n:6,t:"Исполнение",who:"штатные механизмы блока"},
+ {n:7,t:"Проверка результата",who:"Механизм · проверяющий"},{n:8,t:"Накопление опыта",who:"Механизм + Журнал"}];
+const CASES1={
+A:{id:"Д-0418",title:"Известный вопрос",short:"Н-041 · PDF → Excel, 60 €",summary:"Навигатор спрашивает, передавать ли заявку в Конструктор. Есть действующее правило — дело решается на уровне 1 без модели.",
  s:{
- 1:{st:"done",in:"Новая карточка Навигатора Н-041 с биржи Freelance.de",out:"Сигнал",next:"2",f:[
-   ["Вид источника","блок Quartet · Навигатор",""],["Объект","Н-041 «Перенести 2000 строк из PDF в Excel», 60 €",""],
-   ["Когда и кем замечено","14.12 09:12 · Навигатор при разборе почты бирж",""],["Отметка «система не заметила сама»","нет — сигнал от блока","С"]]},
- 2:{st:"done",in:"Сигнал",out:"Открытое дело Д-0418",next:"3",f:[
-   ["Вопрос дословно","Передавать Н-041 в Конструктор?",""],["Как понят вопрос","Решить, стоит ли тратить на заявку Конструктор и Экспресс-анализ",""],
-   ["Нужный результат","передать / отклонить / уточнить",""],["Ожидаемый исход","отклонение по правилу; работа не нужна","Н"],
-   ["Снимок сведений","карточка Н-041 ред. 2, текст заявки, бюджет, 14 откликов, срок 3 дня",""],
-   ["Редакции правил","Отсев ред. 7 · P012 ред. 3","С"]]},
- 3:{st:"done",in:"Дело + Библиотека",out:"Тип и начальный уровень",next:"4",f:[
-   ["Тип вопроса","Т-01 «Передача из Навигатора в Конструктор» · уверенность 0,97",""],
-   ["Применённые знания","P012 шаг 1 «ручной ввод без автоматизации — пропустить» · состояние: действует","С"],
-   ["Начальный уровень и почему","уровень 1: правило подходит дословно",""]]},
- 4:{st:"done",in:"Тип, правило",out:"Предложение",next:"5",lv:[["Уровень 1 · правило","достаточно","P012 шаг 1 сработал по словам «перенести строки»","0 с · 0 $"]],f:[
-   ["Предложение","отклонить, P012 шаг 1",""],["Прогноз исхода и уверенность","заказ нам не нужен · 0,95","Н"],["Находки","нет","С"]]},
- 5:{st:"done",in:"Предложение",out:"Решение",next:"6",f:[
-   ["Кто решил","Owner",""],["Где решено","кнопка · «Ждёт вас» на Главной","С"],
-   ["Что было показано","вопрос, бюджет, правило P012 шаг 1, предложение «отклонить»","С"],
-   ["Решение","отклонить · причина из списка: «не наша услуга»",""],["Совпало с прогнозом","да",""]]},
- 6:{st:"done",in:"Решение",out:"Действие в блоке",next:"7",f:[
-   ["Действие","Н-041 → «Отклонённые» в Навигаторе, ответа заказчику нет",""],["Кто и когда","Навигатор · 14.12 09:31",""],["Объект не изменился","да, ред. 2 = снимок",""]]},
- 7:{st:"done",in:"Действие",out:"Проверка и исход",next:"8",f:[
-   ["Исполнено верно","да",""],["Этап, где ошибка","нет",""],
-   ["Поздний результат","выборочная проверка отказов, 28.12: заказ взял другой исполнитель за 45 €","Н"],
-   ["Ожидаемое против фактического","совпало: заказ нам не был нужен","Н"]]},
- 8:{st:"done",in:"Дело целиком",out:"Запись в журнале",next:"Цепочка 2",f:[
-   ["Запись","Д-0418 закрыто 28.12 · исход известен",""],["Изменение в Библиотеке","P012 шаг 1: +1 подтверждение (всего 23, отмен 0)",""]]}
- },
- c2:["P012 шаг 1: 23 подтверждения подряд — кандидат на «мозг делает сам» (решает Owner)","Расход дела: 0 $, 19 мин ожидания Owner — довод за делегирование"]},
-
-{id:"B",title:"Простой вопрос",short:"Н-044 · GA4 для магазина, 400 €",
- summary:"Конструктор спрашивает, запускать ли Экспресс-анализ. Точного правила нет, но есть опыт похожих дел — хватает уровня 2.",
+ 1:{st:"done",in:"Новая карточка Навигатора Н-041 с биржи Freelance.de",out:"Сигнал",next:2,f:[["Вид источника","блок Quartet · Навигатор",""],["Объект","Н-041 «Перенести 2000 строк из PDF в Excel», 60 €",""],["Когда и кем замечено","14.12 09:12 · Навигатор при разборе почты бирж",""],["Отметка «система не заметила сама»","нет — сигнал от блока","С"]]},
+ 2:{st:"done",in:"Сигнал",out:"Открытое дело Д-0418",next:3,f:[["Вопрос дословно","Передавать Н-041 в Конструктор?",""],["Как понят вопрос","Решить, стоит ли тратить на заявку Конструктор и Экспресс-анализ",""],["Нужный результат","передать / отклонить / уточнить",""],["Ожидаемый исход","отклонение по правилу; работа не нужна","Н"],["Снимок сведений","карточка Н-041 ред. 2, текст заявки, бюджет, 14 откликов, срок 3 дня",""],["Редакции правил","Отсев ред. 7 · P012 ред. 3","С"]]},
+ 3:{st:"done",in:"Дело + Библиотека",out:"Тип и начальный уровень",next:4,f:[["Тип вопроса","Т-01 «Передача из Навигатора в Конструктор» · уверенность 0,97",""],["Применённые знания","P012 шаг 1 «ручной ввод без автоматизации — пропустить» · состояние: действует","С"],["Начальный уровень и почему","уровень 1: правило подходит дословно",""]]},
+ 4:{st:"done",in:"Тип, правило",out:"Предложение",next:5,lv:[["Уровень 1 · правило","достаточно","P012 шаг 1 сработал по словам «перенести строки»","0 с · 0 $"]],f:[["Предложение","отклонить, P012 шаг 1",""],["Прогноз исхода и уверенность","заказ нам не нужен · 0,95","Н"],["Находки","нет","С"]]},
+ 5:{st:"done",in:"Предложение",out:"Решение",next:6,f:[["Кто решил","Owner",""],["Где решено","кнопка · «Ждёт вас» на Главной","С"],["Что было показано","вопрос, бюджет, правило P012 шаг 1, предложение «отклонить»","С"],["Решение","отклонить · причина из списка: «не наша услуга»",""],["Совпало с прогнозом","да",""]]},
+ 6:{st:"done",in:"Решение",out:"Действие в блоке",next:7,f:[["Действие","Н-041 → «Отклонённые» в Навигаторе, ответа заказчику нет",""],["Кто и когда","Навигатор · 14.12 09:31",""],["Объект не изменился","да, ред. 2 = снимок",""]]},
+ 7:{st:"done",in:"Действие",out:"Проверка и исход",next:8,f:[["Исполнено верно","да",""],["Этап, где ошибка","нет",""],["Поздний результат","выборочная проверка отказов, 28.12: заказ взял другой исполнитель за 45 €","Н"],["Ожидаемое против фактического","совпало: заказ нам не был нужен","Н"]]},
+ 8:{st:"done",in:"Дело целиком",out:"Запись в журнале",next:0,f:[["Запись","Д-0418 закрыто 28.12 · исход известен",""],["Изменение в Библиотеке","P012 шаг 1: +1 подтверждение (всего 23, отмен 0)",""]]}},
+ c2:[["P012 шаг 1: 23 подтверждения подряд — кандидат на «мозг делает сам»","R5"],["Расход дела: 0 $, 19 мин ожидания Owner — довод за делегирование","R5"]]},
+B:{id:"Д-0421",title:"Простой вопрос",short:"Н-044 · GA4 для магазина, 400 €",summary:"Конструктор спрашивает, запускать ли Экспресс-анализ. Точного правила нет, но есть опыт похожих дел — хватает уровня 2.",
  s:{
- 1:{st:"done",in:"Н-044 собран в Конструкторе",out:"Сигнал",next:"2",f:[
-   ["Вид источника","блок Quartet · Конструктор",""],["Объект","Н-044 «GA4 и события для магазина Shopify», 400 €, 6 откликов",""],["Отметка «система не заметила сама»","нет","С"]]},
- 2:{st:"done",in:"Сигнал",out:"Дело Д-0421",next:"3",f:[
-   ["Вопрос дословно","Запускать Экспресс-анализ для Н-044?",""],["Как понят вопрос","Стоит ли тратить ~0,40 $ и 20 мин на оценку заявки",""],
-   ["Нужный результат","запустить / отклонить / уточнить",""],["Ожидаемый исход","анализ оправдан; вероятность заказа ~30 %","Н"],
-   ["Снимок сведений","Н-044 ред. 3, цепочка Конструктора, бюджет, 6 откликов, заказчик без отзывов",""],["Редакции правил","Запуск Экспресса ред. 2 · навыки GA4 ред. 5","С"]]},
- 3:{st:"done",in:"Дело + Библиотека",out:"Тип и уровень",next:"4",f:[
-   ["Тип вопроса","Т-02 «Запуск Экспресс-анализа» · уверенность 0,93",""],
-   ["Применённые знания","правило «тема наша, бюджет ≥ 150 €» · состояние: кандидат; 3 похожих дела · проверено","С"],
-   ["Начальный уровень и почему","уровень 1, но правило ещё кандидат",""]]},
- 4:{st:"done",in:"Тип, знания",out:"Предложение",next:"5",lv:[
-   ["Уровень 1 · правило","недостаточно","правило в состоянии «кандидат» — само не решает","0 $"],
-   ["Уровень 2 · опыт","достаточно","3 похожих дела: все запущены, 2 дали заказ","0,003 $ · 6 с"]],f:[
-   ["Причина повышения уровня","правило не проверено (кандидат)","С"],
-   ["Предложение","запустить · обоснование: тема наша, бюджет выше порога, 2 из 3 похожих дали заказ",""],
-   ["Прогноз исхода и уверенность","заказ возможен · 0,35","Н"],
-   ["Находки","Shopify передаёт события через Customer Events — для нас новая схема настройки","С"]]},
- 5:{st:"done",in:"Предложение",out:"Решение",next:"6",f:[
-   ["Кто решил","Owner",""],["Где решено","бот «Решения Owner» в Telegram","С"],
-   ["Что было показано","вопрос, бюджет, тема, 3 похожих дела, предложение «запустить»","С"],
-   ["Решение","запустить",""],["Совпало с прогнозом","да",""],["Пригодилось","опыт похожих дел — да","С"]]},
- 6:{st:"done",in:"Решение",out:"Действие",next:"7",f:[
-   ["Действие","Экспресс-анализ Н-044 запущен",""],["Кто и когда","Конструктор · 14.12 10:05",""],["Объект не изменился","да",""]]},
- 7:{st:"done",in:"Действие",out:"Исход",next:"8",f:[
-   ["Исполнено верно","да",""],["Поздний результат","отклик отправлен 14.12; заказчик ответил 16.12; заказ З-07 на 400 €","Н"],
-   ["Ожидаемое против фактического","ожидали 35 % — заказ получен","Н"],["Этап, где ошибка","нет",""]]},
- 8:{st:"done",in:"Дело",out:"Запись",next:"Цепочка 2",f:[
-   ["Запись","Д-0421 закрыто 16.12",""],["Изменение в Библиотеке","правило запуска: 4-е подтверждение (кандидат)",""]]}
- },
- c2:["Правило «тема наша, бюджет ≥ 150 €»: 4 из 4 — предложить перевод в «проверено»","Находка о Shopify Customer Events → проверка → тема «GA4» общей Библиотеки (пригодится и в заказах GA4, не только на биржах)"]},
-
-{id:"C",title:"Сложный многовариантный",short:"П-012 · CRM + бот, бюджет не назван",
- summary:"Предзаказ: что ответить заказчику. Обязательства перед заказчиком — решает только Owner. Дело доходит до уровня 4, Owner выбирает свой вариант.",
+ 1:{st:"done",in:"Н-044 собран в Конструкторе",out:"Сигнал",next:2,f:[["Вид источника","блок Quartet · Конструктор",""],["Объект","Н-044 «GA4 и события для магазина Shopify», 400 €, 6 откликов",""],["Отметка «система не заметила сама»","нет","С"]]},
+ 2:{st:"done",in:"Сигнал",out:"Дело Д-0421",next:3,f:[["Вопрос дословно","Запускать Экспресс-анализ для Н-044?",""],["Как понят вопрос","Стоит ли тратить ~0,40 $ и 20 мин на оценку заявки",""],["Нужный результат","запустить / отклонить / уточнить",""],["Ожидаемый исход","анализ оправдан; вероятность заказа ~30 %","Н"],["Снимок сведений","Н-044 ред. 3, цепочка Конструктора, бюджет, 6 откликов, заказчик без отзывов",""],["Редакции правил","Запуск Экспресса ред. 2 · навыки GA4 ред. 5","С"]]},
+ 3:{st:"done",in:"Дело + Библиотека",out:"Тип и уровень",next:4,f:[["Тип вопроса","Т-02 «Запуск Экспресс-анализа» · уверенность 0,93",""],["Применённые знания","правило «тема наша, бюджет ≥ 150 €» · состояние: кандидат; 3 похожих дела · проверено","С"],["Начальный уровень и почему","уровень 1, но правило ещё кандидат",""]]},
+ 4:{st:"done",in:"Тип, знания",out:"Предложение",next:5,lv:[["Уровень 1 · правило","недостаточно","правило в состоянии «кандидат» — само не решает","0 $"],["Уровень 2 · опыт","достаточно","3 похожих дела: все запущены, 2 дали заказ","0,003 $ · 6 с"]],f:[["Причина повышения уровня","правило не проверено (кандидат)","С"],["Предложение","запустить · тема наша, бюджет выше порога, 2 из 3 похожих дали заказ",""],["Прогноз исхода и уверенность","заказ возможен · 0,35","Н"],["Находки","Shopify передаёт события через Customer Events — для нас новая схема настройки","С"]]},
+ 5:{st:"done",in:"Предложение",out:"Решение",next:6,f:[["Кто решил","Owner",""],["Где решено","бот «Решения Owner» в Telegram","С"],["Что было показано","вопрос, бюджет, тема, 3 похожих дела, предложение «запустить»","С"],["Решение","запустить",""],["Совпало с прогнозом","да",""],["Пригодилось","опыт похожих дел — да","С"]]},
+ 6:{st:"done",in:"Решение",out:"Действие",next:7,f:[["Действие","Экспресс-анализ Н-044 запущен",""],["Кто и когда","Конструктор · 14.12 10:05",""],["Объект не изменился","да",""]]},
+ 7:{st:"done",in:"Действие",out:"Исход",next:8,f:[["Исполнено верно","да",""],["Поздний результат","отклик отправлен 14.12; заказчик ответил 16.12; заказ З-07 на 400 €","Н"],["Ожидаемое против фактического","ожидали 35 % — заказ получен","Н"],["Этап, где ошибка","нет",""]]},
+ 8:{st:"done",in:"Дело",out:"Запись",next:0,f:[["Запись","Д-0421 закрыто 16.12",""],["Изменение в Библиотеке","правило запуска: 4-е подтверждение (кандидат)",""]]}},
+ c2:[["Правило «тема наша, бюджет ≥ 150 €»: 4 из 4 — предложить перевод в «проверено»",""],["Находка о Shopify Customer Events → тема «GA4» общей Библиотеки","R6"]]},
+C:{id:"Д-0425",title:"Сложный многовариантный",short:"П-012 · CRM + бот, бюджет не назван",summary:"Предзаказ: что ответить заказчику. Обязательства перед заказчиком — решает только Owner. Дело доходит до уровня 4, Owner выбирает свой вариант.",
  s:{
- 1:{st:"done",in:"Письмо заказчика в предзаказе П-012",out:"Сигнал",next:"2",f:[
-   ["Вид источника","блок Quartet · Предзаказы",""],["Объект","П-012 «CRM и чат-бот с ИИ за 2 недели», бюджет не назван",""],["Отметка «система не заметила сама»","нет","С"]]},
- 2:{st:"done",in:"Сигнал",out:"Дело Д-0425",next:"3",f:[
-   ["Вопрос дословно","Что ответить заказчику П-012?",""],["Как понят вопрос","Выбрать объём и форму предложения: целиком, этап, вопрос или отказ",""],
-   ["Нужный результат","утверждённый ответ заказчику",""],["Ожидаемый исход","заказчик примет предложение первого этапа · ~40 %","Н"],
-   ["Снимок сведений","письмо, бриф, 2 прошлых похожих дела, навыки CRM ред. 2, загрузка Quartet",""],["Редакции правил","Ответ заказчику ред. 4 · методичка Советника М-007 ред. 3","С"]]},
- 3:{st:"done",in:"Дело + Библиотека",out:"Тип и уровень",next:"4",f:[
-   ["Тип вопроса","Т-09 «Ответ заказчику с предложением» · уверенность 0,81",""],
-   ["Применённые знания","жёсткий список: обязательства → решает Owner; 2 похожих дела (исходы разные)","С"],
-   ["Начальный уровень и почему","уровень 3: правила нет, опыт противоречив",""]]},
- 4:{st:"done",in:"Тип, знания",out:"Заключение",next:"5",lv:[
-   ["Уровень 1 · правило","недостаточно","правила для такого ответа нет","0 $"],
-   ["Уровень 2 · опыт","недостаточно","2 похожих дела с разными исходами","0,003 $"],
-   ["Уровень 3 · Советник + Помощник","недостаточно","варианты близки по оценке; риск сроков","0,21 $ · 40 мин"],
-   ["Уровень 4 · консилиум","достаточно","общее заключение с разногласием","0,35 $ · 3 ч"]],
-   research:[["Помощник: цены конкурентов на CRM-бота","нет"],["Помощник: наши навыки CRM и ботов","да"],["Советник: риски срока 2 недели","да"]],
-   seal:[["Советник","Б · первый этап: CRM за 2 недели, бот потом"],["Наум","В · сначала уточняющий вопрос"],["Стивен","Б · первый этап"]],f:[
-   ["Причины повышения уровня","1→2 нет правила · 2→3 опыт противоречив · 3→4 варианты близки","С"],
-   ["Первые мнения (запечатаны до критики)","Советник — Б · Наум — В · Стивен — Б","С"],
-   ["Критика","Наум: без бюджета первый этап — гадание; Советник: вопрос задерживает на 2–3 дня",""],
-   ["Заключение","рекомендация Б; разногласие: Наум за В",""],
-   ["Прогноз исхода и уверенность","Б примут · 0,55","Н"],
-   ["Находки","конкуренты берут за CRM-бота 2–4 тыс. €; срок 2 недели никто не обещает","С"]]},
- 5:{st:"done",in:"Заключение",out:"Решение",next:"6",f:[
-   ["Кто решил","Owner (жёсткий список)",""],["Где решено","чат с Советником → внесено Советником в дело","С"],
-   ["Что было показано","заключение, варианты А–Г с ценой и риском, разногласие Наума","С"],
-   ["Решение","свой вариант Д · «платный аудит за 300 €»",""],
-   ["Совпало с прогнозом","нет",""],
-   ["Причина расхождения","«заказчик сам не знает, что хочет — сначала деньги за ясность»","С"],
-   ["Пригодилось","цены конкурентов — нет; навыки — да; риски срока — да","С"]]},
- 6:{st:"done",in:"Решение",out:"Действие",next:"7",f:[
-   ["Действие","ответ с вариантом Д отправлен заказчику после утверждения текста Owner",""],["Кто и когда","Предзаказы · 14.12 16:40",""],["Объект не изменился","да; новых писем не было",""]]},
- 7:{st:"err",in:"Действие",out:"Исход",next:"8",f:[
-   ["Исполнено верно","да",""],["Поздний результат","19.12 заказчик согласился на аудит, оплатил 300 €","Н"],
-   ["Ожидаемое против фактического","ожидали Б с 40 % — принят вариант, которого не было в списке","Н"],
-   ["Этап, где ошибка","этап 4: варианты не включали платный аудит","Н"]]},
- 8:{st:"done",in:"Дело",out:"Запись",next:"Цепочка 2",f:[
-   ["Запись","Д-0425 закрыто 19.12",""],["Изменение в Библиотеке","нет — изменение только через цепочку 2",""]]}
- },
- c2:["Ошибка мышления на этапе 4: в вариантах нет «платного аудита» → гипотеза для методички Советника М-007","Исследование цен конкурентов не пригодилось → гипотеза: для Т-09 без бюджета его не делать","Консилиум: итог (Б) не лучше первого мнения Наума (В) по близости к Owner — материал «коллективный интеллект»","Находка о ценах на CRM-бота → тема «CRM» общей Библиотеки"]},
-
-{id:"D",title:"Инициатива Owner",short:"Отклики Freelance.de не уходят",
- summary:"Проблему заметил Owner, а не система. Главное в деле — не только исправление, но и вопрос, почему Quartet не заметил сам.",
+ 1:{st:"done",in:"Письмо заказчика в предзаказе П-012",out:"Сигнал",next:2,f:[["Вид источника","блок Quartet · Предзаказы",""],["Объект","П-012 «CRM и чат-бот с ИИ за 2 недели», бюджет не назван",""],["Отметка «система не заметила сама»","нет","С"]]},
+ 2:{st:"done",in:"Сигнал",out:"Дело Д-0425",next:3,f:[["Вопрос дословно","Что ответить заказчику П-012?",""],["Как понят вопрос","Выбрать объём и форму предложения: целиком, этап, вопрос или отказ",""],["Нужный результат","утверждённый ответ заказчику",""],["Ожидаемый исход","заказчик примет предложение первого этапа · ~40 %","Н"],["Снимок сведений","письмо, бриф, 2 прошлых похожих дела, навыки CRM ред. 2, загрузка Quartet",""],["Редакции правил","Ответ заказчику ред. 4 · методичка Советника М-007 ред. 3","С"]]},
+ 3:{st:"done",in:"Дело + Библиотека",out:"Тип и уровень",next:4,f:[["Тип вопроса","Т-09 «Ответ заказчику с предложением» · уверенность 0,81",""],["Применённые знания","жёсткий список: обязательства → решает Owner; 2 похожих дела (исходы разные)","С"],["Начальный уровень и почему","уровень 3: правила нет, опыт противоречив",""]]},
+ 4:{st:"done",in:"Тип, знания",out:"Заключение",next:5,lv:[["Уровень 1 · правило","недостаточно","правила для такого ответа нет","0 $"],["Уровень 2 · опыт","недостаточно","2 похожих дела с разными исходами","0,003 $"],["Уровень 3 · Советник + Помощник","недостаточно","варианты близки по оценке; риск сроков","0,21 $ · 40 мин"],["Уровень 4 · консилиум","достаточно","общее заключение с разногласием","0,35 $ · 3 ч"]],
+  research:[["Помощник: цены конкурентов на CRM-бота","нет"],["Помощник: наши навыки CRM и ботов","да"],["Советник: риски срока 2 недели","да"]],
+  seal:[["Советник","Б · первый этап: CRM за 2 недели, бот потом"],["Наум","В · сначала уточняющий вопрос"],["Стивен","Б · первый этап"]],
+  f:[["Причины повышения уровня","1→2 нет правила · 2→3 опыт противоречив · 3→4 варианты близки","С"],["Первые мнения (запечатаны до критики)","Советник — Б · Наум — В · Стивен — Б","С"],["Критика","Наум: без бюджета первый этап — гадание; Советник: вопрос задерживает на 2–3 дня",""],["Заключение","рекомендация Б; разногласие: Наум за В",""],["Прогноз исхода и уверенность","Б примут · 0,55","Н"],["Находки","конкуренты берут за CRM-бота 2–4 тыс. €; срок 2 недели никто не обещает","С"]]},
+ 5:{st:"done",in:"Заключение",out:"Решение",next:6,f:[["Кто решил","Owner (жёсткий список)",""],["Где решено","чат с Советником → внесено Советником в дело","С"],["Что было показано","заключение, варианты А–Г с ценой и риском, разногласие Наума","С"],["Решение","свой вариант Д · «платный аудит за 300 €»",""],["Совпало с прогнозом","нет",""],["Причина расхождения","«заказчик сам не знает, что хочет — сначала деньги за ясность»","С"],["Пригодилось","цены конкурентов — нет; навыки — да; риски срока — да","С"]]},
+ 6:{st:"done",in:"Решение",out:"Действие",next:7,f:[["Действие","ответ с вариантом Д отправлен заказчику после утверждения текста Owner",""],["Кто и когда","Предзаказы · 14.12 16:40",""],["Объект не изменился","да; новых писем не было",""]]},
+ 7:{st:"err",in:"Действие",out:"Исход",next:8,f:[["Исполнено верно","да",""],["Поздний результат","19.12 заказчик согласился на аудит, оплатил 300 €","Н"],["Ожидаемое против фактического","ожидали Б с 40 % — принят вариант, которого не было в списке","Н"],["Этап, где ошибка","этап 4: варианты не включали платный аудит","Н"]]},
+ 8:{st:"done",in:"Дело",out:"Запись",next:0,f:[["Запись","Д-0425 закрыто 19.12",""],["Изменение в Библиотеке","нет — изменение только через цепочку 2",""]]}},
+ c2:[["Ошибка мышления на этапе 4: в вариантах нет «платного аудита»","R1"],["Исследование цен конкурентов не пригодилось",""],["Консилиум: итог не лучше первого мнения Наума",""],["Находка о ценах на CRM-бота → тема «CRM» общей Библиотеки",""]]},
+D:{id:"Д-0431",title:"Инициатива Owner",short:"Отклики Freelance.de не уходят",summary:"Проблему заметил Owner, а не система. Главное в деле — не только исправление, но и вопрос, почему Quartet не заметил сам.",
  s:{
- 1:{st:"done",in:"Сообщение Owner в «Связь с Quartet»",out:"Сигнал",next:"2",f:[
-   ["Вид источника","Owner · инициатива",""],["Объект","отклики Freelance.de",""],
-   ["Когда и кем замечено","16.12 08:10 · Owner: «почему по Freelance.de три дня нет ответов?»",""],
-   ["Отметка «система не заметила сама»","да","С"]]},
- 2:{st:"done",in:"Сигнал",out:"Дело Д-0431",next:"3",f:[
-   ["Вопрос дословно","Почему по Freelance.de три дня нет ответов?",""],["Как понят вопрос","Проверить, уходят ли отклики и доходят ли ответы",""],
-   ["Нужный результат","причина и исправление",""],["Ожидаемый исход","сбой входа на площадку","Н"],
-   ["Снимок сведений","журнал откликов за 7 дней, ящик Freelance.de, контроль почты бирж",""],["Редакции правил","Контроль почты ред. 3","С"]]},
- 3:{st:"done",in:"Дело + Библиотека",out:"Тип и уровень",next:"4",f:[
-   ["Тип вопроса","кандидат в новый тип «Сбой площадки» · уверенность 0,52","Н"],
-   ["Применённые знания","правила контроля почты: «тихо > 24 ч» — только тревога о входящих","С"],
-   ["Начальный уровень и почему","уровень 3: тип неизвестен — к дежурному",""]]},
- 4:{st:"done",in:"Дело",out:"Причина",next:"5",lv:[
-   ["Уровень 3 · дежурный организует диагностику","достаточно","Helper нашёл: отклики уходят, но 3 дня без подтверждения отправки","0,08 $ · 50 мин"]],f:[
-   ["Причина повышения уровня","тип неизвестен","С"],["Предложение","перевыпустить вход на площадку, отправить 4 отклика заново",""],
-   ["Прогноз исхода и уверенность","после входа отклики уйдут · 0,8","Н"],["Находки","площадка меняет форму входа без уведомления","С"]]},
- 5:{st:"done",in:"Предложение",out:"Решение",next:"6",f:[
-   ["Кто решил","Owner",""],["Где решено","бот «Решения Owner»","С"],["Что было показано","причина, 4 неотправленных отклика, предложение","С"],["Решение","согласен",""],["Совпало с прогнозом","да",""]]},
- 6:{st:"done",in:"Решение",out:"Действие",next:"7",f:[
-   ["Действие","вход обновлён, 4 отклика отправлены",""],["Кто и когда","дежурный · 16.12 09:20",""]]},
- 7:{st:"done",in:"Действие",out:"Исход",next:"8",f:[
-   ["Исполнено верно","да",""],["Поздний результат","16.12–17.12 пришли 2 ответа заказчиков","Н"],["Этап, где ошибка","этап 1: сигнал был, но его никто не наблюдал","Н"]]},
- 8:{st:"done",in:"Дело",out:"Запись",next:"Цепочка 2",f:[
-   ["Запись","Д-0431 закрыто 17.12",""],["Изменение в Библиотеке","нет — через цепочку 2",""]]}
- },
- c2:["Пропущенный сигнал: 3 дня без подтверждения отправки → гипотеза «наблюдатель: нет подтверждений > 24 ч»","Новый тип вопроса «Сбой площадки» → в классификатор после проверки","Мера «наблюдение»: проблема найдена Owner раньше системы (+1 к пропущенным)"]}
+ 1:{st:"done",in:"Сообщение Owner в «Связь с Quartet»",out:"Сигнал",next:2,f:[["Вид источника","Owner · инициатива",""],["Объект","отклики Freelance.de",""],["Когда и кем замечено","16.12 08:10 · Owner",""],["Отметка «система не заметила сама»","да","С"]]},
+ 2:{st:"done",in:"Сигнал",out:"Дело Д-0431",next:3,f:[["Вопрос дословно","Почему по Freelance.de три дня нет ответов?",""],["Как понят вопрос","Проверить, уходят ли отклики и доходят ли ответы",""],["Нужный результат","причина и исправление",""],["Ожидаемый исход","сбой входа на площадку","Н"],["Снимок сведений","журнал откликов за 7 дней, ящик Freelance.de, контроль почты бирж",""],["Редакции правил","Контроль почты ред. 3","С"]]},
+ 3:{st:"done",in:"Дело + Библиотека",out:"Тип и уровень",next:4,f:[["Тип вопроса","кандидат в новый тип «Сбой площадки» · уверенность 0,52","Н"],["Применённые знания","правила контроля почты: «тихо > 24 ч» — только тревога о входящих","С"],["Начальный уровень и почему","уровень 3: тип неизвестен — к дежурному",""]]},
+ 4:{st:"done",in:"Дело",out:"Причина",next:5,lv:[["Уровень 3 · дежурный организует диагностику","достаточно","Helper нашёл: отклики уходят, но 3 дня без подтверждения отправки","0,08 $ · 50 мин"]],f:[["Причина повышения уровня","тип неизвестен","С"],["Предложение","перевыпустить вход на площадку, отправить 4 отклика заново",""],["Прогноз исхода и уверенность","после входа отклики уйдут · 0,8","Н"],["Находки","площадка меняет форму входа без уведомления","С"]]},
+ 5:{st:"done",in:"Предложение",out:"Решение",next:6,f:[["Кто решил","Owner",""],["Где решено","бот «Решения Owner»","С"],["Что было показано","причина, 4 неотправленных отклика, предложение","С"],["Решение","согласен",""],["Совпало с прогнозом","да",""]]},
+ 6:{st:"done",in:"Решение",out:"Действие",next:7,f:[["Действие","вход обновлён, 4 отклика отправлены",""],["Кто и когда","дежурный · 16.12 09:20",""]]},
+ 7:{st:"done",in:"Действие",out:"Исход",next:8,f:[["Исполнено верно","да",""],["Поздний результат","16.12–17.12 пришли 2 ответа заказчиков","Н"],["Этап, где ошибка","этап 1: сигнал был, но его никто не наблюдал","Н"]]},
+ 8:{st:"done",in:"Дело",out:"Запись",next:0,f:[["Запись","Д-0431 закрыто 17.12",""],["Изменение в Библиотеке","нет — через цепочку 2",""]]}},
+ c2:[["Пропущенный сигнал: 3 дня без подтверждения отправки → наблюдатель","R3"],["Новый тип вопроса «Сбой площадки»","R3"],["Мера «наблюдение»: проблема найдена Owner раньше системы","R3"]]}
+};
+const COLS1=[["n","№"],["date","Дата"],["src","Источник"],["type","Тип вопроса"],["q","Вопрос"],["lvl","Уровень (путь)"],["brain","Решение мозга"],["who","Кто решил · решение"],["match","Совпало"],["stage","Этап"],["act","Действие"]];
+const J1=[
+ {n:"001",date:"14.12",src:"Навигатор",type:"Т-01 Передача в Конструктор",q:"PDF → Excel, 60 €",full:"Вопрос Навигатора: передавать Н-041 в Конструктор?\n\nИсходный текст заявки (Freelance.de, перевод): «Нужен исполнитель, который вручную перенесёт около 2000 строк товаров из PDF-каталогов в таблицу Excel. Важна точность. Бюджет 60 €, срок 3 дня.»",lvl:"1",brain:"Отклонить",pre:true,who:"Owner · Отклонить",match:"совпало",stage:"закрыто",c:"A",
+  act:"Сохранить в памяти",why:"типовой случай: +1 подтверждение правила P012 шаг 1, нового опыта нет"},
+ {n:"002",date:"14.12",src:"Конструктор",type:"Т-02 Запуск Экспресс-анализа",q:"GA4 для магазина, 400 €",full:"Вопрос Конструктора: запускать Экспресс-анализ для Н-044?\n\nИсходный текст заявки (Upwork, перевод): «Магазин на Shopify. Нужно настроить GA4: покупки, добавление в корзину, начало оформления, плюс связать с Google Ads. Бюджет 400 $. Опыт с Shopify обязателен.»",lvl:"1 → 2",brain:"Запустить",pre:true,who:"Owner · Запустить",match:"совпало",stage:"закрыто",c:"B",
+  act:"Передать в цепочку развития",why:"находка о Shopify Customer Events полезна вне этого дела"},
+ {n:"003",date:"14.12",src:"Предзаказы",type:"Т-09 Ответ заказчику",q:"CRM + бот, бюджет не назван",full:"Вопрос: что ответить заказчику П-012?\n\nПисьмо заказчика: «Хотим CRM для отдела продаж (около 10 человек) и чат-бота с ИИ, который отвечает клиентам на сайте и заносит заявки в CRM. Нужно за 2 недели. Сколько это будет стоить и когда можете начать?»",lvl:"3 → 4",brain:"Первый этап",pre:true,who:"Owner · Платный аудит 300 €",match:"расхождение",stage:"закрыто",c:"C",
+  act:"Передать в цепочку развития",why:"расхождение с Owner и ошибка на этапе 4 — варианты Советника неполные"},
+ {n:"004",date:"16.12",src:"Owner · инициатива",type:"кандидат: Сбой площадки",q:"Отклики Freelance.de не уходят",full:"Сообщение Owner в «Связь с Quartet», 16.12 08:10:\n«Почему по Freelance.de три дня нет ни одного ответа? Отклики вообще уходят?»",lvl:"3",brain:"Обновить вход, отправить заново",pre:true,who:"Owner · Согласен",match:"совпало",stage:"закрыто",missed:true,c:"D",
+  act:"Передать в цепочку развития",why:"система не заметила сама — нужен разбор пропущенного сигнала"},
+ {n:"005",date:"15.12",src:"Навигатор",type:"Т-01 Передача в Конструктор",q:"Перевод сайта на 5 языков, 900 €",full:"Вопрос Навигатора: передавать Н-047 в Конструктор?\n\nИсходный текст заявки: «Перевести сайт интернет-магазина (около 120 страниц) на 5 языков и настроить переключатель языков. Бюджет 900 €.»",lvl:"1",brain:"Отклонить",pre:true,who:"Owner · Передать",match:"расхождение",stage:"закрыто",
+  act:"Передать в цепочку развития",why:"расхождение с Owner: понять, что Owner видел в заявке"},
+ {n:"006",date:"15.12",src:"Конструктор",type:"Т-02 Запуск Экспресс-анализа",q:"Отчёт Looker Studio, 250 €",full:"Вопрос Конструктора: запускать Экспресс-анализ для Н-049?\n\nИсходный текст заявки: «Нужен отчёт в Looker Studio по данным GA4 и Google Ads, обновление раз в день. Бюджет 250 €.»",lvl:"1 → 2",brain:"Запустить",pre:false,who:"Owner · Запустить",match:"не считается",stage:"Экспресс-анализ",act:null},
+ {n:"007",date:"15.12",src:"Навигатор",type:"Т-01 Передача в Конструктор",q:"Парсер цен Amazon, 120 €",full:"Вопрос Навигатора: передавать Н-050 в Конструктор?\n\nИсходный текст заявки: «Нужен парсер цен конкурентов на Amazon, выгрузка в Excel раз в неделю. 120 €.»",lvl:"1",brain:"Отклонить",pre:true,who:"мозг по полномочиям (пример) · Отклонить",match:"—",stage:"закрыто",
+  act:"Сохранить в памяти",why:"типовой отказ по правилу; войдёт в счёт подтверждений"},
+ {n:"008",date:"16.12",src:"Советник",type:"Т-05 Дополнительное исследование",q:"Нужен ли разбор конкурентов для П-014?",full:"Вопрос Советника при подготовке ответа по П-014:\n«Нужно ли перед ответом заказчику исследовать цены конкурентов на настройку серверного отслеживания?»",lvl:"2 → 3",brain:"Не нужен",pre:true,who:"—",match:"—",stage:"4 · Подготовка решения",act:null},
+ {n:"009",date:"16.12",src:"Owner · инициатива",type:"кандидат: Загрузка Quartet",q:"Почему Экспресс-анализ идёт 2 часа?",full:"Сообщение Owner, 16.12 13:40:\n«Экспресс-анализ по Н-052 идёт уже два часа. Раньше было 20 минут. Что происходит?»",lvl:"3",brain:"Исследование",pre:true,who:"—",match:"—",stage:"4 · Подготовка решения",missed:true,act:null},
+ {n:"010",date:"16.12",src:"Навигатор",type:"Т-01 Передача в Конструктор",q:"Повтор Н-041 с другой биржи",full:"Вопрос Навигатора: передавать Н-053 в Конструктор?\n\nТа же заявка, что Н-041 (перенос 2000 строк из PDF в Excel), опубликована заказчиком повторно на Upwork. Навигатор отметил дубль.",lvl:"1",brain:"Отклонить как дубль",pre:true,who:"Owner · Отклонить",match:"совпало",stage:"закрыто",
+  act:"Удалить",why:"дубль Н-041: опыта не добавляет, в счёт правила не идёт"}
 ];
 
-const KEY="mozg041-chain1-notes";
+/* ---------- Цепочка 2 ---------- */
+const STAGES2=[
+ {n:1,t:"Сбор",who:"Механизм"},{n:2,t:"Систематизация",who:"Механизм"},{n:3,t:"Анализ",who:"Советник (+ Помощник)"},
+ {n:4,t:"Гипотеза",who:"Советник"},{n:5,t:"Проверка",who:"Помощник · Architect · консилиум"},{n:6,t:"Новое знание",who:"Советник"},
+ {n:7,t:"Утверждение и распределение",who:"Owner по полномочиям"},{n:8,t:"Применение",who:"цепочка 1 любой области"},{n:9,t:"Оценка",who:"Механизм + Советник"}];
+const CASES2={
+R1:{id:"Р-01",title:"Платный аудит в вариантах ответа",short:"мышление · методичка Советника",summary:"Owner дважды выбрал вариант, которого не было среди предложенных. Мозг улучшает не решение, а способ, которым Советник составляет варианты.",
+ s:{
+ 1:{st:"done",in:"закрытое дело Д-0425 с ошибкой на этапе 4",out:"материал",f:[["Повод","ошибка мышления в Д-0425 (поздний результат 19.12) — вне очереди",""],["Основание","Д-0425",""],["Материал","все дела типа Т-09: Д-0388, Д-0402, Д-0425",""]]},
+ 2:{st:"done",in:"материал",out:"сводка",f:[["Группа","Т-09 «Ответ заказчику» · бюджет не назван",""],["Сводка","дел 3 · Owner выбрал вариант вне списка 2 раза · мозг совпал 1 из 3",""],["Редакции","во всех трёх делах — методичка М-007 ред. 3",""]]},
+ 3:{st:"done",in:"сводка",out:"наблюдение",f:[["Наблюдение","когда бюджет не назван и цель размыта, Owner выбирает платный первый шаг, которого нет среди вариантов",""],["Способность","мышление",""],["Возможный перенос","заказы GA4 и Диагностика: «платная диагностика» первым шагом",""]]},
+ 4:{st:"done",in:"наблюдение",out:"гипотеза",f:[["Гипотеза","если в М-007 при отсутствии бюджета всегда добавлять вариант «платный аудит», совпадение с Owner по Т-09 вырастет с 1 из 3 до 2 из 3 и выше, а заказчики будут принимать ответы не реже",""],["Мера успеха","совпадение по Т-09 и доля принятых ответов",""],["Провал","Owner отклоняет аудит в 2 случаях из 3",""]]},
+ 5:{st:"done",in:"гипотеза",out:"подтверждена",f:[["Способ","задним числом: модель по снимкам трёх дел с черновиком М-007 ред. 4",""],["Кто","Помощник; консилиум не нужен",""],["Итог","подтверждена: аудит появился во всех трёх, в двух — первым",""],["Расход","0,04 $ · 15 мин",""]]},
+ 6:{st:"done",in:"подтверждённая гипотеза",out:"знание",f:[["Знание","М-007 ред. 4, правило 5.3: «бюджет не назван → вариант платного аудита»",""],["Состояние","проверено",""],["Область","Т-09, Т-10",""]]},
+ 7:{st:"done",in:"знание",out:"новая редакция",f:[["Кто утвердил","Owner · «Ждёт вас» · 22.12",""],["Куда","методичка Советника М-007 ред. 4; ред. 3 → «заменено»",""]]},
+ 8:{st:"done",in:"новая редакция",out:"дела «после»",f:[["Применение","с 22.12 все дела Т-09 решаются по М-007 ред. 4 (редакция записана в деле)",""],["Дел после","4 к 15.01",""]]},
+ 9:{st:"done",in:"дела до и после",out:"вывод",f:[["До / после","совпадение 1 из 3 → 3 из 4 · принятие ответов 1 из 3 → 2 из 4",""],["Контроль","Т-02 без изменений — точность прежняя",""],["Вывод","закрепить",""]]}}},
+R3:{id:"Р-03",title:"Наблюдатель: нет подтверждения отправки",short:"наблюдение · инициатива Owner",summary:"Проблему нашёл Owner. Мозг ищет, какой сигнал уже был и почему его никто не наблюдал, — и учится замечать такое сам.",
+ s:{
+ 1:{st:"done",in:"инициатива Owner — дело Д-0431",out:"материал",f:[["Повод","инициатива Owner: «система не заметила сама» — вне очереди",""],["Основание","Д-0431",""],["Материал","журнал откликов за 30 дней, контроль почты бирж ред. 3",""]]},
+ 2:{st:"done",in:"материал",out:"сводка",f:[["Группа","инициативы Owner по биржам",""],["Сводка","за месяц 3 инициативы, 2 из них — сбои площадок",""]]},
+ 3:{st:"done",in:"сводка",out:"наблюдение",f:[["Наблюдение","сигнал был: 3 дня откликов без подтверждения отправки; контроль следит только за входящими письмами",""],["Способность","наблюдение",""]]},
+ 4:{st:"done",in:"наблюдение",out:"гипотеза",f:[["Гипотеза","если следить за «отклик без подтверждения > 24 ч», система заметит сбой площадки раньше Owner",""],["Мера успеха","доля сбоев, замеченных системой раньше Owner",""],["Провал","больше одной ложной тревоги в неделю",""]]},
+ 5:{st:"done",in:"гипотеза",out:"подтверждена",f:[["Способ","задним числом на 30 днях журнала",""],["Итог","тревога сработала бы 13.12 — на 3 дня раньше Owner; ложных тревог 0",""]]},
+ 6:{st:"done",in:"подтверждённая гипотеза",out:"знания",f:[["Знание 1","наблюдатель Н-03 «нет подтверждения отправки > 24 ч»",""],["Знание 2","новый тип вопроса «Сбой площадки»",""]]},
+ 7:{st:"done",in:"знания",out:"распределение",f:[["Кто утвердил","Owner · 19.12",""],["Куда","Н-03 → блок «Контроль почты бирж»; тип → классификатор",""]]},
+ 8:{st:"done",in:"наблюдатель включён",out:"первый сигнал",f:[["Применение","с 20.12 наблюдатель работает",""],["Первый случай","04.01 сигнал по Freelance.de → дело Д-0512, источник «Большой мозг»",""]]},
+ 9:{st:"done",in:"сигналы до и после",out:"вывод",f:[["До / после","сбои, замеченные системой раньше Owner: 0 из 2 → 1 из 1",""],["Ложные тревоги","0",""],["Вывод","закрепить",""]]}}},
+R5:{id:"Р-05",title:"P012 шаг 1: отказы без Owner",short:"самостоятельность · делегирование",summary:"Правило 23 раза подряд совпало с решением Owner. Мозг предлагает передать эти отказы системе — решение только за Owner.",
+ s:{
+ 1:{st:"done",in:"счётчик правила P012 шаг 1",out:"материал",f:[["Повод","23 подтверждения подряд без отмен",""],["Основание","Д-0418",""],["Материал","Д-0418 и ещё 22 дела Т-01",""]]},
+ 2:{st:"done",in:"материал",out:"сводка",f:[["Группа","Т-01 · отказы по P012 шаг 1",""],["Сводка","дел 31 · прогноз до решения 31 · совпало 23 из 23 · выборочная проверка 5 отказов — все верные",""]]},
+ 3:{st:"done",in:"сводка",out:"наблюдение",f:[["Наблюдение","ошибок нет; Owner в среднем ждёт 19 мин на такие отказы, около 10 в неделю",""],["Способность","самостоятельность",""]]},
+ 4:{st:"done",in:"наблюдение",out:"гипотеза",f:[["Гипотеза","если отказы по P012 шаг 1 делает мозг сам и раз в день показывает список, у Owner станет на ~10 решений в неделю меньше без роста ошибочных отказов",""],["Провал","выборочная проверка: больше 1 ошибочного отказа из 10",""]]},
+ 5:{st:"done",in:"гипотеза",out:"подтверждена",f:[["Способ","задним числом + оценка последствий",""],["Итог","ошибок 0 из 23; действие обратимо — заявку можно вернуть из отклонённых",""]]},
+ 6:{st:"done",in:"подтверждённая гипотеза",out:"предложение",f:[["Знание","режим для Т-01 / P012 шаг 1: «мозг делает сам», дневной список Owner, выборочная проверка 1 из 10",""]]},
+ 7:{st:"wait",in:"предложение",out:"решение Owner",f:[["Кто решает","Owner · таблица полномочий",""],["Где","«Ждёт вас»: вопрос Р-N со статистикой",""]]},
+ 8:{st:"skip",in:"—",out:"—",f:[["Применение","начнётся после утверждения",""]]},
+ 9:{st:"skip",in:"—",out:"—",f:[["Оценка","через месяц после включения: число решений Owner и ошибочные отказы",""]]}}},
+R6:{id:"Р-06",title:"Shopify: события через Customer Events",short:"знания · находка вне исхода дела",summary:"Находка из исследования по заявке Н-044 полезна независимо от исхода дела — и переносится в заказы GA4, другую область Quartet.",
+ s:{
+ 1:{st:"done",in:"находка из Д-0421, этап 4",out:"материал",f:[["Поток","находки (не исход дела)",""],["Основание","Д-0421",""],["Состояние находки","не проверено",""]]},
+ 2:{st:"done",in:"находка",out:"сводка",f:[["Тема","GA4 · Shopify",""],["Сводка","в заказах GA4 (не биржи) ещё 2 магазина на Shopify",""]]},
+ 3:{st:"done",in:"сводка",out:"наблюдение",f:[["Наблюдение","та же схема нужна в заказах GA4; сейчас её настраивают вручную, ~6 ч",""],["Способность","знания · перенос в другую область",""]]},
+ 4:{st:"done",in:"наблюдение",out:"гипотеза",f:[["Гипотеза","если добавить схему Customer Events в методику GA4, настройка магазина Shopify займёт ~3 ч вместо ~6 ч",""],["Провал","время не сократится или появятся ошибки событий",""]]},
+ 5:{st:"done",in:"гипотеза",out:"подтверждена",f:[["Способ","Помощник: документация Shopify + проба на тестовом магазине",""],["Итог","подтверждена: все 4 события доходят в GA4",""]]},
+ 6:{st:"done",in:"подтверждённая гипотеза",out:"знание",f:[["Знание","Библиотека · тема GA4: «Shopify: события через Customer Events» · проверено",""]]},
+ 7:{st:"done",in:"знание",out:"распределение",f:[["Кто утвердил","Owner · 23.12",""],["Куда","методика GA4 (заказы) + навыки для Экспресс-анализа (биржи)",""]]},
+ 8:{st:"done",in:"новая методика",out:"дела «после»",f:[["Применение","заказы З-07 и З-11 сделаны по новой методике",""]]},
+ 9:{st:"done",in:"время до и после",out:"вывод",f:[["До / после","6 ч → 3,5 ч на магазин",""],["Вывод","закрепить",""]]}}}
+};
+const COLS2=[["n","№"],["date","Дата"],["flow","Откуда"],["cap","Способность"],["obs","Наблюдение"],["hyp","Гипотеза"],["check","Проверка"],["know","Новое знание → куда"],["stage","Этап"],["eval","Оценка"]];
+const J2=[
+ {n:"Р-01",date:"19.12",flow:"дела · ошибка этапа 4",cap:"мышление",obs:"Owner выбирает вариант вне списка",full:"Когда бюджет не назван и цель размыта, Owner выбирает платный первый шаг, которого нет среди вариантов Советника. Дела Т-09: Д-0388, Д-0402, Д-0425 — в двух из трёх выбран вариант вне списка.",hyp:"добавлять «платный аудит» в варианты",check:"подтверждена",know:"М-007 ред. 4 → методичка Советника",stage:"9 · Оценка",eval:"закреплено",c:"R1"},
+ {n:"Р-02",date:"19.12",flow:"дела · «пригодилось: нет»",cap:"эффективность",obs:"разбор цен конкурентов не пригождается",full:"В делах Т-09 без бюджета исследование цен конкурентов 3 раза из 3 отмечено «не пригодилось». Расход — 0,08 $ и 25 минут на дело.",hyp:"для Т-09 без бюджета не делать разбор цен",check:"идёт",know:"—",stage:"5 · Проверка",eval:"—"},
+ {n:"Р-03",date:"17.12",flow:"инициатива Owner",cap:"наблюдение",obs:"сбой площадки заметил Owner",full:"Owner 16.12 сам заметил, что по Freelance.de три дня нет ответов. Сигнал был: отклики уходили без подтверждения отправки. Контроль почты следит только за входящими.",hyp:"наблюдать «нет подтверждения > 24 ч»",check:"подтверждена",know:"наблюдатель Н-03 → Контроль почты; тип «Сбой площадки» → классификатор",stage:"9 · Оценка",eval:"закреплено",c:"R3"},
+ {n:"Р-04",date:"16.12",flow:"дела · счётчик правила",cap:"знания",obs:"правило запуска Экспресса 4 из 4",full:"Правило «тема наша, бюджет ≥ 150 €» для Т-02 в состоянии «кандидат» подтвердилось в 4 делах из 4.",hyp:"перевести правило в «проверено»",check:"подтверждена",know:"правило Т-02 → Библиотека правил",stage:"7 · Утверждение",eval:"ждёт Owner"},
+ {n:"Р-05",date:"28.12",flow:"дела · счётчик правила",cap:"самостоятельность",obs:"P012 шаг 1: 23 из 23",full:"Отказы по правилу P012 шаг 1 совпали с решением Owner 23 раза подряд; выборочная проверка 5 отказов — все верные. Owner ждёт в среднем 19 минут на такие решения, около 10 в неделю.",hyp:"отказы по P012 шаг 1 — «мозг делает сам»",check:"подтверждена",know:"режим полномочий Т-01 → таблица полномочий",stage:"7 · Утверждение",eval:"ждёт Owner",c:"R5"},
+ {n:"Р-06",date:"16.12",flow:"находки",cap:"знания",obs:"Shopify: Customer Events",full:"Находка из исследования по Н-044: Shopify передаёт события через Customer Events. В заказах GA4 ещё 2 магазина на Shopify настраивались вручную (~6 ч).",hyp:"схема в методику GA4 сократит настройку вдвое",check:"подтверждена",know:"тема GA4 → методика GA4 (заказы) и навыки (биржи)",stage:"9 · Оценка",eval:"закреплено",c:"R6"},
+ {n:"Р-07",date:"19.12",flow:"дела · консилиум",cap:"коллективный интеллект",obs:"итог консилиума не лучше первого мнения",full:"В Д-0425 общее заключение консилиума (Б) оказалось дальше от решения Owner и факта, чем первое мнение Наума (В). Консилиумов пока 2.",hyp:"разногласие показывать Owner как отдельный вариант",check:"мало данных",know:"—",stage:"5 · Проверка (ждём 10 дел)",eval:"—"},
+ {n:"Р-08",date:"20.12",flow:"внешнее изменение",cap:"наблюдение · устаревание",obs:"отказы Looker Studio по старому правилу",full:"С 10.12 у Quartet есть навык Looker Studio (план 019). Правило отсева всё ещё отклоняет такие заявки как «не наша услуга» — за 10 дней 3 отказа.",hyp:"убрать Looker Studio из списка «не берём»",check:"—",know:"—",stage:"3 · Анализ",eval:"—"}
+];
+
+/* ---------- состояние и пометки ---------- */
+const KEY="mozg041-notes-v2";
 let notes=JSON.parse(localStorage.getItem(KEY)||"{}");
 const save=()=>localStorage.setItem(KEY,JSON.stringify(notes));
-let cur=CASES[0].id, stg=1;
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const tag=t=>t?`<span class="tag tag-${t}">${t==="Н"?"Наум":"Стивен"}</span>`:"";
+let view={k:"j1"}, hist=[];
+function go(v,push=true){if(push)hist.push(view);view=v;draw();window.scrollTo(0,0)}
+function back(){view=hist.pop()||{k:view.k==="c2"?"j2":"j1"};draw()}
 
-const COLS=[["n","№"],["date","Дата"],["src","Источник"],["type","Тип вопроса"],["q","Вопрос"],["lvl","Уровень (путь)"],["brain","Решение мозга"],["who","Кто решил · решение"],["match","Совпало"],["stage","Этап"],["cost","Время · расход"],["fact","Фактический результат"],["right","Кто оказался прав"]];
-const JR=[
- {n:"001",date:"14.12",src:"Навигатор",type:"Т-01 Передача в Конструктор",q:"PDF → Excel, 60 €",lvl:"1",brain:"Отклонить",pre:true,who:"Owner · Отклонить",match:"совпало",stage:"закрыто",cost:"19 мин · 0 $",fact:"заказ взял другой за 45 € (выборочная проверка)",right:"оба",c:"A"},
- {n:"002",date:"14.12",src:"Конструктор",type:"Т-02 Запуск Экспресс-анализа",q:"GA4 для магазина, 400 €",lvl:"1 → 2",brain:"Запустить",pre:true,who:"Owner · Запустить",match:"совпало",stage:"закрыто",cost:"25 мин · 0,003 $",fact:"заказ З-07, 400 €",right:"оба",c:"B"},
- {n:"003",date:"14.12",src:"Предзаказы",type:"Т-09 Ответ заказчику",q:"CRM + бот, бюджет не назван",lvl:"3 → 4",brain:"Первый этап",pre:true,who:"Owner · Платный аудит 300 €",match:"расхождение",stage:"закрыто",cost:"6 ч · 0,56 $",fact:"аудит оплачен 19.12",right:"Owner",c:"C"},
- {n:"004",date:"16.12",src:"Owner · инициатива",type:"кандидат: Сбой площадки",q:"Отклики Freelance.de не уходят",lvl:"3",brain:"Обновить вход, отправить заново",pre:true,who:"Owner · Согласен",match:"совпало",stage:"закрыто",cost:"1 ч 10 мин · 0,08 $",fact:"пришли 2 ответа заказчиков",right:"оба",missed:true,c:"D"},
- {n:"005",date:"15.12",src:"Навигатор",type:"Т-01 Передача в Конструктор",q:"Перевод сайта на 5 языков, 900 €",lvl:"1",brain:"Отклонить",pre:true,who:"Owner · Передать",match:"расхождение",stage:"закрыто",cost:"12 мин · 0 $",fact:"после Экспресс-анализа не откликнулись: не наша услуга",right:"мозг"},
- {n:"006",date:"15.12",src:"Конструктор",type:"Т-02 Запуск Экспресс-анализа",q:"Отчёт Looker Studio, 250 €",lvl:"1 → 2",brain:"Запустить",pre:false,who:"Owner · Запустить",match:"не считается",stage:"Экспресс-анализ",cost:"8 мин · 0,003 $",fact:"—",right:"неизвестно"},
- {n:"007",date:"15.12",src:"Навигатор",type:"Т-01 Передача в Конструктор",q:"Парсер цен Amazon, 120 €",lvl:"1",brain:"Отклонить",pre:true,who:"мозг по полномочиям (пример) · Отклонить",match:"—",stage:"закрыто",cost:"0 мин · 0 $",fact:"выборочная проверка 29.12",right:"неизвестно"},
- {n:"008",date:"16.12",src:"Советник",type:"Т-05 Дополнительное исследование",q:"Нужен ли разбор конкурентов для П-014?",lvl:"2 → 3",brain:"Не нужен",pre:true,who:"—",match:"—",stage:"4 · Подготовка решения",cost:"идёт · 0,05 $",fact:"—",right:"—"},
- {n:"009",date:"16.12",src:"Owner · инициатива",type:"кандидат: Загрузка Quartet",q:"Почему Экспресс-анализ идёт 2 часа?",lvl:"3",brain:"Исследование",pre:true,who:"—",match:"—",stage:"4 · Подготовка решения",cost:"идёт · 0,02 $",fact:"—",right:"—",missed:true}
-];
-let view="journal";
-function opts(id,vals,cur0){const el=document.getElementById(id);if(el.options.length)return;el.innerHTML=`<option value="">все</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("")}
-function renderJournal(){
- opts("fType",[...new Set(JR.map(r=>r.type))]);opts("fSrc",[...new Set(JR.map(r=>r.src))]);
- const ft=document.getElementById("fType").value,fs=document.getElementById("fSrc").value,fm=document.getElementById("fMissed").checked;
- const rows=JR.filter(r=>(!ft||r.type===ft)&&(!fs||r.src===fs)&&(!fm||r.missed));
- const hid=k=>notes["col:"+k]?"xcol":"";
- let h=`<tr>`+COLS.map(([k,t])=>`<th class="${hid(k)}">${t} <button class="x" data-col="${k}" title="лишняя колонка">×</button></th>`).join("")+`</tr>`;
- for(const r of rows){
-  h+=`<tr class="${r.c?"click":""}" ${r.c?`data-open="${r.c}"`:""}>`+COLS.map(([k])=>{let v=esc(r[k]);
-   if(k==="n")return `<td class="num ${hid(k)}">${v}${r.c?"":"<span class=pre>без карточки</span>"}</td>`;
-   if(k==="brain")v+=`<span class="pre ${r.pre?"":"no"}">${r.pre?"записано до решения":"записано после — не считается"}</span>`;
-   if(k==="src"&&r.missed)v+=`<br><span class="miss">система не заметила сама</span>`;
-   if(k==="match"){const cls={"совпало":"s-done","расхождение":"s-err","не считается":"s-skip"}[r.match];if(cls)v=`<span class="badge ${cls}" style="margin:0">${v}</span>`}
-   if(k==="right"&&r.right==="Owner")v=`<b>${v}</b>`;
-   return `<td class="${hid(k)} num-${k}">${v}</td>`}).join("")+`</tr>`}
- if(!rows.length)h+=`<tr><td colspan="${COLS.length}" class="muted">нет дел по фильтру</td></tr>`;
- document.getElementById("jTable").innerHTML=h;
- const counted=rows.filter(r=>r.pre&&(r.match==="совпало"||r.match==="расхождение"));
- const m=counted.filter(r=>r.match==="совпало").length;
- const rc=k=>rows.filter(r=>r.right===k).length;
- document.getElementById("jSum").innerHTML=(ft?"":`<span><b>Выберите тип</b> — общий процент по всем типам не считается</span>`)+
-  `<span>дел: <b>${rows.length}</b></span><span>совпало: <b>${m} из ${counted.length}</b> (прогноз до решения)</span>`+
-  `<span>прав мозг: <b>${rc("мозг")}</b> · Owner: <b>${rc("Owner")}</b> · оба: <b>${rc("оба")}</b> · неизвестно: <b>${rc("неизвестно")}</b></span>`+
-  `<span>не заметила сама: <b>${rows.filter(r=>r.missed).length}</b></span>`;
- document.getElementById("jNote").value=notes["n:journal"]||"";
- document.getElementById("missing").value=notes.missing||"";
+function journal(cols,rows,colKey,cardKey,filters,sumFn,noteKey,title,hint){
+ const hid=k=>notes[colKey+k]?"xcol":"";
+ let h=`<div class="panel"><h2>${title}</h2><div class="muted" style="margin-bottom:12px">${hint}</div><div class="filters">${filters}</div><div class="sum">${sumFn(rows)}</div><div style="overflow-x:auto"><table class="jt"><tr>`+
+ cols.map(([k,t])=>`<th class="${hid(k)}">${t} <button class="x" data-col="${colKey+k}" title="лишняя колонка">×</button></th>`).join("")+`</tr>`;
+ for(const r of rows){h+=`<tr class="${r.c?"click":""}" ${r.c?`data-open="${cardKey}:${r.c}"`:""}>`+cols.map(([k])=>cell(k,r,hid(k))).join("")+`</tr>`}
+ if(!rows.length)h+=`<tr><td colspan="${cols.length}" class="muted">нет записей по фильтру</td></tr>`;
+ return h+`</table></div><div class="note-h">Заметка к журналу</div><textarea data-n="${noteKey}" placeholder="что изменить в журнале">${esc(notes[noteKey]||"")}</textarea></div>`;
 }
-function show(){
- document.getElementById("journalView").style.display=view==="journal"?"":"none";
- document.getElementById("caseView").style.display=view==="case"?"":"none";
- document.getElementById("v-journal").classList.toggle("on",view==="journal");
- document.getElementById("v-case").classList.toggle("on",view==="case");
- if(view==="journal")renderJournal();else render();
+function actCell(r,cls){
+ if(!r.act)return `<td class="act ${cls}"><span class="muted" style="font-size:12px">предложение после закрытия дела</span></td>`;
+ const d=notes["act:"+r.n];
+ if(d){const other=d!==r.act;return `<td class="act ${cls}" data-stop="1"><div class="done-act ${other?"other":""}">Owner: ${esc(d)}${other?" (вместо предложения)":" — принято"}</div><div class="why">мозг предлагал: ${esc(r.act)}</div><button class="lnkbtn" data-actreset="${r.n}">изменить</button></td>`}
+ return `<td class="act ${cls}" data-stop="1"><div class="prop">Мозг: ${esc(r.act)}</div><div class="why">${esc(r.why)}</div><div class="ctl"><button class="sbtn" data-actacc="${r.n}">Принять</button><select class="ssel" data-actsel="${r.n}"><option value="">другое…</option>${ACTS.filter(a=>a!==r.act).map(a=>`<option>${a}</option>`).join("")}</select></div></td>`;
 }
-function caseObj(){return CASES.find(c=>c.id===cur)}
-function render(){
- const c=caseObj();
- document.getElementById("tabs").innerHTML=CASES.map(x=>`<button class="tab ${x.id===cur?"on":""}" data-c="${x.id}">${esc(x.title)}<small>${esc(x.short)}</small></button>`).join("");
- document.getElementById("case").innerHTML=`<h3>${esc(c.title)} · ${esc(c.short)}</h3><div class="muted">${esc(c.summary)}</div>`;
- document.getElementById("rail").innerHTML=STAGES.map(s=>{const d=c.s[s.n];const [lab,cls]=ST[d.st];
-  return `<div class="st ${s.n===stg?"on":""}" data-s="${s.n}"><span class="bar ${cls}-bar"></span><div class="n">${s.n}</div><div class="t">${esc(s.t)}</div><div class="who">${esc(s.who)}</div><span class="badge ${cls}">${lab}</span></div>`}).join("");
- const d=c.s[stg], S=STAGES[stg-1];
- let h=`<h2>${S.n}. ${esc(S.t)}</h2><div class="io"><div class="k">Поступает</div><div>${esc(d.in)}</div><div class="k">Получаем</div><div>${esc(d.out)}</div><div class="k">Дальше</div><div>${esc(d.next==="Цепочка 2"?"Цепочка 2 · развитие":"этап "+d.next+" · "+STAGES[d.next-1].t)}</div></div>`;
- if(d.lv){h+=`<h3>Уровни мышления</h3><table><tr><th>Ступень</th><th>Итог</th><th>Почему</th><th>Время · расход</th></tr>`+d.lv.map(l=>`<tr><td>${esc(l[0])}</td><td><span class="badge ${l[1]==="достаточно"?"s-done":"s-wait"}" style="margin:0">${esc(l[1])}</span></td><td>${esc(l[2])}</td><td>${esc(l[3])}</td></tr>`).join("")+`</table><div style="height:12px"></div>`}
- if(d.research){h+=`<h3>Исследования ${tag("С")}</h3><table><tr><th>Исследование</th><th>Пригодилось</th></tr>`+d.research.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")+`</table><div style="height:12px"></div>`}
- if(d.seal){h+=`<h3>Первые мнения — запечатаны до критики ${tag("С")}</h3>`+d.seal.map(x=>`<div class="seal"><b>${esc(x[0])}:</b> ${esc(x[1])}</div>`).join("")+`<div style="height:12px"></div>`}
- h+=`<h3>Что записывается в дело</h3><table><tr><th>Поле</th><th>Значение</th><th></th></tr>`+d.f.map((r,i)=>{const k=`x:${cur}:${stg}:${i}`;return `<tr class="${notes[k]?"extra":""}"><td class="f">${esc(r[0])}${tag(r[2])}</td><td>${esc(r[1])}</td><td><button class="x" data-x="${k}" title="лишнее">×</button></td></tr>`}).join("")+`</table>`;
- const nk=`n:${stg}`;
- h+=`<div class="note-h">Заметка к этапу ${stg} (общая для всех дел)</div><textarea data-n="${nk}" placeholder="что изменить на этом этапе">${esc(notes[nk]||"")}</textarea>`;
- document.getElementById("stage").innerHTML=h;
- let r=`<h2>Дело целиком</h2><div class="muted" style="margin-bottom:8px">Что накоплено к этапу ${stg}</div><table class="rec">`;
- for(let n=1;n<=stg;n++){for(const f of c.s[n].f){r+=`<tr><td class="stg">${n}</td><td style="width:40%">${esc(f[0])}${tag(f[2])}</td><td>${esc(f[1])}</td></tr>`}}
- document.getElementById("record").innerHTML=r+`</table>`;
- document.getElementById("chain2").innerHTML=`<h2>Что уходит в цепочку 2</h2><ul>`+c.c2.map(x=>`<li>${esc(x)}</li>`).join("")+`</ul>`;
+function cell(k,r,cls){
+ if(k==="act")return actCell(r,cls);
+ let v=esc(r[k]);
+ if(k==="n")return `<td class="num ${cls}">${v}${r.c?"":"<span class=pre>без карточки</span>"}</td>`;
+ if(k==="q"||k==="obs")v=`<div class="qt"><span>${v}</span><button class="ic" data-full="${esc(r.n)}" title="полный текст">${ICON}</button></div>`;
+ if(k==="brain")v+=`<span class="pre ${r.pre?"":"no"}">${r.pre?"записано до решения":"записано после — не считается"}</span>`;
+ if(k==="src"&&r.missed)v+=`<br><span class="miss">система не заметила сама</span>`;
+ const B={"совпало":"s-done","расхождение":"s-err","не считается":"s-skip","подтверждена":"s-done","идёт":"s-ai","мало данных":"s-wait","закреплено":"s-done","ждёт Owner":"s-wait","опровергнута":"s-err","откат":"s-err"}[r[k]];
+ if((k==="match"||k==="check"||k==="eval")&&B)v=`<span class="badge ${B}">${v}</span>`;
+ return `<td class="${cls}">${v}</td>`;
+}
+function sel(id,vals,cur){return `<select id="${id}" class="sel"><option value="">все</option>`+vals.map(v=>`<option ${v===cur?"selected":""}>${esc(v)}</option>`).join("")+`</select>`}
+
+function drawJ1(){
+ const f=notes._f1||{};
+ const rows=J1.filter(r=>(!f.type||r.type===f.type)&&(!f.src||r.src===f.src)&&(!f.m||r.missed)&&(!f.a||(r.act&&!notes["act:"+r.n])));
+ const filters=`<label class="muted">Тип ${sel("f1type",[...new Set(J1.map(r=>r.type))],f.type)}</label><label class="muted">Источник ${sel("f1src",[...new Set(J1.map(r=>r.src))],f.src)}</label><label class="muted"><input type="checkbox" id="f1m" ${f.m?"checked":""}> только «система не заметила сама»</label><label class="muted"><input type="checkbox" id="f1a" ${f.a?"checked":""}> только ждущие действия Owner</label>`;
+ const sum=rows=>{const c=rows.filter(r=>r.pre&&(r.match==="совпало"||r.match==="расхождение"));const m=c.filter(r=>r.match==="совпало").length;
+  const wait=rows.filter(r=>r.act&&!notes["act:"+r.n]).length, acc=rows.filter(r=>r.act&&notes["act:"+r.n]===r.act).length, oth=rows.filter(r=>r.act&&notes["act:"+r.n]&&notes["act:"+r.n]!==r.act).length;
+  return (f.type?"":`<span><b>Выберите тип</b> — общий процент по всем типам не считается</span>`)+`<span>дел: <b>${rows.length}</b></span><span>совпало: <b>${m} из ${c.length}</b> (прогноз до решения)</span><span>не заметила сама: <b>${rows.filter(r=>r.missed).length}</b></span><span>действие — ждёт Owner: <b>${wait}</b> · принято: <b>${acc}</b> · выбрано другое: <b>${oth}</b></span>`};
+ return journal(COLS1,rows,"col1:","c1",filters,sum,"nj1","Журнал вопросов и решений","Одна строка — одно дело. Значок у вопроса — полный текст. «Действие» — что мозг предлагает сделать с делом; примите или выберите другое. Нажмите строку с карточкой, чтобы открыть дело по этапам.");
+}
+function drawJ2(){
+ const f=notes._f2||{};
+ const rows=J2.filter(r=>(!f.cap||r.cap===f.cap)&&(!f.flow||r.flow===f.flow));
+ const filters=`<label class="muted">Способность ${sel("f2cap",[...new Set(J2.map(r=>r.cap))],f.cap)}</label><label class="muted">Откуда ${sel("f2flow",[...new Set(J2.map(r=>r.flow))],f.flow)}</label>`;
+ const cnt=(k,v)=>rows.filter(r=>r[k]===v).length;
+ const sum=rows=>`<span>записей: <b>${rows.length}</b></span><span>гипотезы — подтверждено: <b>${cnt("check","подтверждена")}</b> · идёт: <b>${cnt("check","идёт")}</b> · мало данных: <b>${cnt("check","мало данных")}</b> · опровергнуто: <b>${cnt("check","опровергнута")}</b></span><span>закреплено: <b>${cnt("eval","закреплено")}</b> · ждёт Owner: <b>${cnt("eval","ждёт Owner")}</b> · откат: <b>${cnt("eval","откат")}</b></span><span>из инициатив Owner: <b>${rows.filter(r=>r.flow==="инициатива Owner").length}</b></span>`;
+ return journal(COLS2,rows,"col2:","c2",filters,sum,"nj2","Журнал развития","Одна строка — одно наблюдение и его путь до нового знания. Значок у наблюдения — полный текст. Нажмите строку с карточкой, чтобы открыть путь по этапам.");
+}
+function drawCard(kind,id){
+ const cs=kind==="c1"?CASES1[id]:CASES2[id], STG=kind==="c1"?STAGES1:STAGES2, n=STG.length;
+ const stg=view.s||1, d=cs.s[stg], S=STG[stg-1];
+ const prev=hist.length?hist[hist.length-1]:null;
+ const backT=prev?({j1:"Журнал вопросов и решений",j2:"Журнал развития",c1:"к делу",c2:"к пути развития"}[prev.k]):(kind==="c1"?"Журнал вопросов и решений":"Журнал развития");
+ let h=`<button class="back" data-back="1">← ${backT}</button><div class="panel case"><h2 style="margin:0">${esc(cs.id)} · ${esc(cs.title)}</h2><div class="muted" style="font-size:13px">${esc(cs.short)}</div><div style="margin-top:6px">${esc(cs.summary)}</div></div>`;
+ h+=`<div class="rail" style="grid-template-columns:repeat(${n},minmax(0,1fr))">`+STG.map(s=>{const x=cs.s[s.n];const [lab,cls]=ST[x.st];return `<div class="st ${s.n===stg?"on":""}" data-s="${s.n}"><span class="bar ${cls}-bar"></span><div class="n">${s.n}</div><div class="t">${esc(s.t)}</div><div class="who">${esc(s.who)}</div><span class="badge ${cls}">${lab}</span></div>`}).join("")+`</div>`;
+ h+=`<div class="legend"><span><span class="dot" style="background:var(--q-d-dot)"></span>пройден</span><span><span class="dot" style="background:var(--q-ip-dot)"></span>участники работают</span><span><span class="dot" style="background:var(--q-w-dot)"></span>ждёт человека</span><span><span class="dot" style="background:var(--q-e-dot)"></span>найдена ошибка</span><span><span class="dot" style="background:var(--q-ns-dot)"></span>не начат</span><span>«×» у строки — лишнее</span></div>`;
+ const nxt=kind==="c1"?(d.next?`этап ${d.next} · ${STG[d.next-1].t}`:"Журнал развития (цепочка 2)"):(stg<n?`этап ${stg+1} · ${STG[stg].t}`:"снова этап 1 · Сбор");
+ let L=`<h2>${S.n}. ${esc(S.t)}</h2><div class="io"><div class="k">Кто</div><div>${esc(S.who)}</div><div class="k">Поступает</div><div>${esc(d.in)}</div><div class="k">Получаем</div><div>${esc(d.out)}</div><div class="k">Дальше</div><div>${esc(nxt)}</div></div>`;
+ if(d.lv)L+=`<h3>Уровни мышления</h3><table><tr><th>Ступень</th><th>Итог</th><th>Почему</th><th>Время · расход</th></tr>`+d.lv.map(l=>`<tr><td>${esc(l[0])}</td><td><span class="badge ${l[1]==="достаточно"?"s-done":"s-wait"}">${esc(l[1])}</span></td><td>${esc(l[2])}</td><td>${esc(l[3])}</td></tr>`).join("")+`</table><div style="height:12px"></div>`;
+ if(d.research)L+=`<h3>Исследования ${tag("С")}</h3><table><tr><th>Исследование</th><th>Пригодилось</th></tr>`+d.research.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")+`</table><div style="height:12px"></div>`;
+ if(d.seal)L+=`<h3>Первые мнения — запечатаны до критики ${tag("С")}</h3>`+d.seal.map(x=>`<div class="seal"><b>${esc(x[0])}:</b> ${esc(x[1])}</div>`).join("")+`<div style="height:12px"></div>`;
+ L+=`<h3>Что записывается</h3><table><tr><th>Поле</th><th>Значение</th><th></th></tr>`+d.f.map((r,i)=>{const k=`x:${kind}:${id}:${stg}:${i}`;
+  let v=esc(r[1]);if(r[0]==="Основание")v=r[1].split(/,\s*/).map(x=>{const key=Object.keys(CASES1).find(c=>CASES1[c].id===x.trim());return key?`<span class="lnk" data-open="c1:${key}">${esc(x)}</span>`:esc(x)}).join(", ");
+  return `<tr class="${notes[k]?"extra":""}"><td class="f">${esc(r[0])}${tag(r[2])}</td><td>${v}</td><td><button class="x" data-x="${k}" title="лишнее">×</button></td></tr>`}).join("")+`</table>`;
+ const nk=`n:${kind}:${stg}`;
+ L+=`<div class="note-h">Заметка к этапу ${stg} (общая для всех карточек этой цепочки)</div><textarea data-n="${nk}" placeholder="что изменить на этом этапе">${esc(notes[nk]||"")}</textarea>`;
+ let R=`<h2>${kind==="c1"?"Дело целиком":"Путь целиком"}</h2><div class="muted" style="margin-bottom:8px">Что накоплено к этапу ${stg}</div><table class="rec">`;
+ for(let i=1;i<=stg;i++)for(const f of cs.s[i].f)R+=`<tr><td class="stg">${i}</td><td style="width:40%">${esc(f[0])}${tag(f[2])}</td><td>${esc(f[1])}</td></tr>`;
+ R+=`</table>`;
+ let R2="";
+ if(kind==="c1")R2=`<div class="panel c2 mt"><h2>Что уходит в журнал развития</h2><ul>`+cs.c2.map(([t,r])=>`<li>${esc(t)}${r&&CASES2[r]?` · <span class="lnk" data-open="c2:${r}">${CASES2[r].id}</span>`:""}</li>`).join("")+`</ul></div>`;
+ return h+`<div class="grid"><div class="panel">${L}</div><div><div class="panel">${R}</div>${R2}</div></div>`;
+}
+function draw(){
+ const k=view.k;
+ document.getElementById("m-j1").classList.toggle("on",k==="j1"||k==="c1");
+ document.getElementById("m-j2").classList.toggle("on",k==="j2"||k==="c2");
+ const T={j1:["Журнал вопросов и решений","Цепочка 1 · рабочая: откуда вопрос, как решён, кем и где, что делать с опытом"],j2:["Журнал развития","Цепочка 2 · совершенствование: что заметили, какую гипотезу проверили, какое знание получили и куда передали"],
+  c1:["Дело по этапам","Цепочка 1 · карточка дела"],c2:["Развитие по этапам","Цепочка 2 · карточка пути от наблюдения до знания"]}[k];
+ document.getElementById("title").textContent="Большой мозг · "+T[0];document.getElementById("subtitle").textContent=T[1]+" · все записи вымышленные";
+ document.getElementById("view").innerHTML=k==="j1"?drawJ1():k==="j2"?drawJ2():drawCard(k,view.id);
  document.getElementById("missing").value=notes.missing||"";
 }
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-c],[data-s],[data-x],[data-v],[data-open],[data-col]");if(!t)return;
- if(t.dataset.col){notes["col:"+t.dataset.col]=!notes["col:"+t.dataset.col];save();e.stopPropagation();return show()}
- if(t.dataset.v){view=t.dataset.v;return show()}
- if(t.dataset.open){view="case";cur=t.dataset.open;stg=1;window.scrollTo(0,0);return show()}
- if(t.dataset.c){cur=t.dataset.c;stg=1}
- else if(t.dataset.s){stg=+t.dataset.s}
- else if(t.dataset.x){notes[t.dataset.x]=!notes[t.dataset.x];save()}
- show();
+ const t=e.target.closest("[data-go],[data-open],[data-back],[data-s],[data-x],[data-col],[data-full],[data-close],[data-actacc],[data-actreset],[data-stop]");
+ if(!t){if(e.target.id==="pop")closePop();return}
+ if(t.dataset.close)return closePop();
+ if(t.dataset.actacc){const r=J1.find(x=>x.n===t.dataset.actacc);notes["act:"+r.n]=r.act;save();return draw()}
+ if(t.dataset.actreset){delete notes["act:"+t.dataset.actreset];save();return draw()}
+ if(t.dataset.stop)return;
+ if(t.dataset.full){const r=J1.find(x=>x.n===t.dataset.full)||J2.find(x=>x.n===t.dataset.full);
+  document.getElementById("popT").textContent=(r.q||r.obs);document.getElementById("popB").textContent=r.full;document.getElementById("popS").textContent=`${r.n} · ${r.date} · ${r.src||r.flow}`;document.getElementById("pop").classList.add("on");return}
+ if(t.dataset.col){notes[t.dataset.col]=!notes[t.dataset.col];save();return draw()}
+ if(t.dataset.go){hist=[];return go({k:t.dataset.go},false)}
+ if(t.dataset.open){const [kind,id]=t.dataset.open.split(":");return go({k:kind,id,s:1})}
+ if(t.dataset.back)return back();
+ if(t.dataset.s){view={...view,s:+t.dataset.s};return draw()}
+ if(t.dataset.x){notes[t.dataset.x]=!notes[t.dataset.x];save();return draw()}
 });
+function closePop(){document.getElementById("pop").classList.remove("on")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
 document.addEventListener("input",e=>{
  if(e.target.dataset.n){notes[e.target.dataset.n]=e.target.value;save()}
  if(e.target.id==="missing"){notes.missing=e.target.value;save()}
 });
-document.addEventListener("change",e=>{if(["fType","fSrc","fMissed"].includes(e.target.id))renderJournal()});
+document.addEventListener("change",e=>{
+ const t=e.target,id=t.id;
+ if(t.dataset.actsel){if(t.value){notes["act:"+t.dataset.actsel]=t.value;save();draw()}return}
+ if(id.startsWith("f1")){notes._f1=notes._f1||{};notes._f1[{f1type:"type",f1src:"src",f1m:"m",f1a:"a"}[id]]=(id==="f1m"||id==="f1a")?t.checked:t.value;save();draw()}
+ if(id.startsWith("f2")){notes._f2=notes._f2||{};notes._f2[{f2cap:"cap",f2flow:"flow"}[id]]=t.value;save();draw()}
+});
 document.getElementById("copy").onclick=()=>{
- const out=["Макет 041 · Цепочка 1 — пометки Owner"];
- for(const s of STAGES){const v=notes["n:"+s.n];if(v)out.push(`Этап ${s.n} «${s.t}»: ${v}`)}
- for(const k of Object.keys(notes)){if(k.startsWith("x:")&&notes[k]){const [,c,s,i]=k.split(":");const cs=CASES.find(x=>x.id===c);out.push(`Лишнее: этап ${s}, «${cs.s[s].f[i][0]}» (дело «${cs.title}»)`)}}
- if(notes["n:journal"])out.push("Журнал: "+notes["n:journal"]);
- for(const [k,t] of COLS){if(notes["col:"+k])out.push(`Журнал, лишняя колонка: «${t}»`)}
+ const out=["Макет 041 · Большой мозг — пометки Owner"];
+ if(notes.nj1)out.push("Журнал вопросов и решений: "+notes.nj1);
+ for(const [k,t] of COLS1)if(notes["col1:"+k])out.push(`Журнал вопросов, лишняя колонка: «${t}»`);
+ for(const r of J1){const d=notes["act:"+r.n];if(d)out.push(`Действие по делу ${r.n}: мозг — ${r.act}; Owner — ${d}`)}
+ if(notes.nj2)out.push("Журнал развития: "+notes.nj2);
+ for(const [k,t] of COLS2)if(notes["col2:"+k])out.push(`Журнал развития, лишняя колонка: «${t}»`);
+ for(const s of STAGES1)if(notes["n:c1:"+s.n])out.push(`Цепочка 1, этап ${s.n} «${s.t}»: ${notes["n:c1:"+s.n]}`);
+ for(const s of STAGES2)if(notes["n:c2:"+s.n])out.push(`Цепочка 2, этап ${s.n} «${s.t}»: ${notes["n:c2:"+s.n]}`);
+ for(const k of Object.keys(notes))if(k.startsWith("x:")&&notes[k]){const [,kind,id,s,i]=k.split(":");const cs=(kind==="c1"?CASES1:CASES2)[id];if(cs)out.push(`Лишнее: ${kind==="c1"?"цепочка 1":"цепочка 2"}, этап ${s}, «${cs.s[s].f[i][0]}» (${cs.id})`)}
  if(notes.missing)out.push("Чего не хватает: "+notes.missing);
  if(out.length===1)out.push("пометок нет");
  navigator.clipboard.writeText(out.join("\n")).then(()=>{document.getElementById("copied").textContent="Скопировано"},()=>{document.getElementById("copied").textContent=out.join(" · ")});
 };
-document.getElementById("clear").onclick=()=>{if(confirm("Очистить все пометки?")){notes={};save();show()}};
-{const m=location.hash.match(/^#([A-D])(?:-(\d))?$/);if(m){view="case";cur=m[1];stg=+(m[2]||1)}}
-show();
+document.getElementById("clear").onclick=()=>{if(confirm("Очистить все пометки?")){notes={};save();draw()}};
+{const h=location.hash.slice(1);const m=h.match(/^(c1|c2):(\w+)(?:-(\d))?$/);if(m)view={k:m[1],id:m[2],s:+(m[3]||1)};else if(h==="j2")view={k:"j2"}}
+draw();
 </script>
 </body>
 </html>
