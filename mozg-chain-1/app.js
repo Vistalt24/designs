@@ -45,16 +45,28 @@ function info(){const x=E[e],d=D[e],n=cur(),s=step(e,n),g=S[n],ok=n<d.p,top=Math
  ${ok&&s.rec.length?`<div><h3>Записано в дело</h3>${kv(s.rec)}</div>`:''}
  ${n===5&&!ok?`<div><h3>Что уже известно по делу</h3>${kv(all)}</div>`:`<details data-d="all"><summary>Всё дело целиком</summary>${all.length?kv(all):'<p class="wait">Пока пусто</p>'}</details>`}
  <details data-d="rule"><summary>Правило этапа</summary>${kv([['Правило',g.rule],['Если не вышло',g.back],['Мозгу на будущее',g.learn]])}</details>`}
-function people(){const x=E[e],d=D[e],n=cur(),s=step(e,n),made=d.p>5;
- const fin=made?x.opts[d.pick]:'';
+const shown=new Set();
+function talk(n){const d=D[e];let t=TALK[e][n]||[];
+ if(n===5)t=d.p>5?[['Owner','',d.pick?d.why:'Согласен: '+E[e].opts[0].toLowerCase()+'.']]:[];
+ if(n===6&&other(d)&&d.p>6)t=[['Программа','','Исполнено: '+E[e].opts[d.pick].toLowerCase()+'.']];
+ if(n===7&&other(d))t=[];
+ if(n===3&&d.back.length&&d.p>3)t=[...t,...d.back.flatMap(w=>[['Owner','','Вернул на доработку: '+w],['Советник','','Учёл замечание. Предложение то же, доводы дополнены.']])];
+ const live=n===d.p;if(live)t=n===7||n===6?[]:t.slice(0,1);
+ const last=t.length-1;
+ return`<div><h3>Кто вёл этап</h3>${t.length?`<ol class="say">${t.map(([w,h,x],k)=>{const key=e+'-'+n+'-'+k,long=x.length>240&&!shown.has(key);
+  const r=n===5?'Решил':live?'Начал':t.length===1?'Сделал один':k===0?'Начал':k===last?'Завершил':'Продолжил';
+  return`<li class="${k===last&&!live?'end':''}"><span>${r}${h?' · '+h:''}</span><b>${w}</b><p>${esc(long?x.slice(0,200).replace(/\s\S*$/,'')+'…':x)}</p>${long?`<button class="lnk" type="button" data-full="${key}">Полностью</button>`:''}</li>`}).join('')}</ol>`:`<p class="wait">${n===5?'Ждёт вас':n===7?'Ждём итога':'Ещё не начали'}</p>`}${live&&t.length?'<p class="wait">Продолжают работать</p>':''}</div>`}
+function alone(){const x=E[e],d=D[e],a=ALONE[e],made=d.p>5,end=d.p>7;if(!a.length||d.p<4)return'';
+ const res=o=>end&&o===d.pick?RES[e]:end?'не проверяли':'—';
+ const rows=[...a,...(a.length>1?[['Вместе',0]]:[])];
+ return`<div><h3>Если бы решал один</h3><p class="wait">Записано до обсуждения</p><div class="mini"><table><thead><tr><th>Кто</th><th>Решил бы</th><th>Как вы?</th><th>Итог</th></tr></thead><tbody>${rows.map(([w,o])=>`<tr${w==='Вместе'?' class="sum"':''}><td>${w}</td><td>${x.opts[o]}</td><td>${made?(o===d.pick?'да':'нет'):'—'}</td><td>${res(o)}</td></tr>`).join('')}</tbody></table></div></div>`}
+function people(){const x=E[e],d=D[e],n=cur(),made=d.p>5;
  return`<h2>Участники и решения</h2><dl class="who">
  <div><dt>От кого поступило</dt><dd>${n?x.s[n-1][0]:x.from}</dd></div>
- <div><dt>Кто работает на этом этапе</dt><dd>${s.who}</dd></div>
- <div><dt>Кто проводит исследование</dt><dd${d.p>=3?'':' class="wait"'}>${d.p>=3?x.research:'Станет ясно после классификации'}</dd></div>
- <div><dt>Кто принимает решение</dt><dd>Owner</dd></div>
- <div class="dec brain"><dt>Решил бы мозг</dt><dd${d.p>3?'':' class="wait"'}>${d.p>3?x.opts[0]:'Ещё думает'}</dd></div>
- <div class="dec"><dt>Ваше решение</dt><dd${made?'':' class="wait"'}>${made?`${fin} <span class="pill ${d.pick?'bad':'ok'}">${d.pick?'не совпало':'совпало'}</span>`:'Ещё не принято'}</dd></div></dl>
- ${x.say&&d.p>3?`<div><h3>${x.say.length>1?'Мнения до обсуждения':'Мнение'}</h3><ul class="say" style="margin-top:8px">${x.say.map(([w,t])=>`<li><b>${w}</b>${t}</li>`).join('')}</ul></div>`:''}${action()}`}
+ <div><dt>Кто проводит исследование</dt><dd${d.p>=3?'':' class="wait"'}>${d.p>=3?x.research:'Станет ясно после классификации'}</dd></div></dl>
+ ${talk(n)}${n>2?alone():''}
+ <dl class="who line"><div class="dec"><dt>Решил бы мозг${ALONE[e].length?' · последним говорил Советник':' · по правилу'}</dt><dd${d.p>3?'':' class="wait"'}>${d.p>3?x.opts[0]:'Ещё думает'}</dd></div>
+ <div class="dec"><dt>Решает Owner</dt><dd${made?'':' class="wait"'}>${made?`${x.opts[d.pick]} <span class="pill ${d.pick?'bad':'ok'}">${d.pick?'не совпало':'совпало'}</span>`:'Ещё не решено'}</dd></div></dl>${action()}`}
 function action(){const x=E[e],d=D[e];if(status(e)[0]!=='you')return'';
  if(d.p===6)return`<div class="act" id="act"><h3>Решение принято</h3><button class="btn primary" type="button" data-send>${x.act}</button></div>`;
  if(ask!==null)return`<form class="act" id="act"><h3>${ask==='back'?'Что доработать?':'Почему «'+x.opts[ask]+'»?'}</h3><textarea id="why" aria-label="Ваш ответ">${esc(askText)}</textarea>${askErr?`<p class="err" role="alert">${askErr}</p>`:''}<button class="btn primary" type="submit">${ask==='back'?'Вернуть на доработку':'Принять решение'}</button><button class="btn" type="button" data-cancel>Отмена</button></form>`;
@@ -88,6 +100,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if('live'in q){sel=null;render()}
  else if('reset'in q){D[e]=fresh();sel=null;ask=null;render()}
  else if('opt'in q){if(q.opt==='0')return decide(0,'');ask=q.opt==='back'?'back':+q.opt;askText='';askErr='';render();$('#why').focus()}
+ else if(q.full){shown.add(q.full);render()}
  else if('cancel'in q){ask=null;render()}
  else if('send'in q){D[e].sent=true;D[e].p=7;sel=null;render()}
  else if(q.v){const n=cur(),r=m.s[n]||{};sel=n;m.s[n]={...r,v:r.v===q.v?'':q.v};if(q.v==='ok')m.s[n].t='';save();render();if(m.s[n].v==='no')$('#txt').focus()}
