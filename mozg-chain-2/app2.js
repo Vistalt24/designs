@@ -92,13 +92,13 @@ function actCell(i){const w=where(i),x=R[i],[c,t]=status(i);
  if(w==='dup')b=IB('danger',`data-act="${i}:deleted"`,'Удалить дубль (необратимо)',I_TRASH)+IB('',`data-act="${i}:kept"`,'Оставить в архиве',I_ARCH);
  const why=w==='dup'?'дубль '+x.dup:w==='arch'&&!D[i].act?(D[i].pick===-1?'отклонено вами':'закрыто — знание в Библиотеке'):D[i].act?'изменено вами':'';
  return`<td class="acts"><span class="pill ${lab[1]}">${lab[0]}</span>${b}${why?`<small>${why}</small>`:''}</td>`}
-function growth(){return`<h1>Журнал развития</h1><p class="wait">Одна строка — одно наблюдение и его путь до нового знания. Карточка открывается по названию.</p><div class="scroll"><table><thead><tr><th>№</th><th>Дата</th><th>Наблюдение</th><th>Откуда</th><th>Способность</th><th>Проверка</th><th>Знание → куда</th><th>Решение Owner</th><th>Оценка</th><th>Состояние</th><th>Действие</th></tr></thead><tbody>${R.map((x,i)=>{const d=D[i],[c,t]=status(i);
- return`<tr class="${where(i)==='del'?'dim':''}"><td>${x.n}</td><td>${x.day}</td><td><button class="lnk" type="button" data-e="${i}">${x.short}</button></td><td>${x.from}</td><td>${x.caps.map(k=>CAPS[k]).join(', ')}</td><td>${d.p>4&&!x.dup?x.s[4][2].split(':')[0]:'—'}</td><td>${d.p>5&&x.goes.length?x.goes.map(g=>g[0]).join('; '):'—'}</td><td>${d.pick===null?'—':d.pick===-1?'отклонено':x.opts[d.pick]}</td><td>${d.p>LAST?x.fin:'—'}</td><td><span class="pill ${c==='done'?'ok':c==='you'?'warn':'run'}">${t}</span></td>${actCell(i)}</tr>`}).join('')}</tbody></table></div>`}
+function growth(){return`<h1>Журнал развития</h1><p class="wait">Одна строка — одно наблюдение и его путь до нового знания. Карточка открывается по строке.</p><div class="scroll"><table><thead><tr><th>№</th><th>Дата</th><th>Наблюдение</th><th>Откуда</th><th>Способность</th><th>Проверка</th><th>Знание → куда</th><th>Решение Owner</th><th>Оценка</th><th>Состояние</th><th>Действие</th></tr></thead><tbody>${R.map((x,i)=>{const d=D[i],[c,t]=status(i);
+ return`<tr data-row="${i}" class="${where(i)==='del'?'dim':''}"><td>${x.n}</td><td>${x.day}</td><td><button class="lnk" type="button" data-e="${i}">${x.short}</button></td><td>${x.from}</td><td>${x.caps.map(k=>CAPS[k]).join(', ')}</td><td>${d.p>4&&!x.dup?x.s[4][2].split(':')[0]:'—'}</td><td>${d.p>5&&x.goes.length?x.goes.map(g=>g[0]).join('; '):'—'}</td><td>${d.pick===null?'—':d.pick===-1?'отклонено':x.opts[d.pick]}</td><td>${d.p>LAST?x.fin:'—'}</td><td><span class="pill ${c==='done'?'ok':c==='you'?'warn':'run'}">${t}</span></td>${actCell(i)}</tr>`}).join('')}</tbody></table></div>`}
 function render(){
  const open=[...document.querySelectorAll('details[open]')].map(x=>x.dataset.d);
  $('#app').innerHTML=page==='card'?card():growth();
  open.forEach(k=>{const x=$(`details[data-d="${k}"]`);if(x)x.open=true});
- document.querySelectorAll('.top a').forEach(a=>{a.hash==='#growth'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('.top nav a').forEach(a=>{a.getAttribute('href')==='#growth'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  $('#notes').hidden=page!=='card';if(page==='card')notes()}
 let noteAt=-1;
 function notes(){const n=cur(),r=m.s[n]||{};$('#nt').textContent=`Этап «${S[n].t}»:`;
@@ -107,7 +107,11 @@ function notes(){const n=cur(),r=m.s[n]||{};$('#nt').textContent=`Этап «${S
 function route(){const h=location.hash.slice(1),k=/^r-([1-5])$/.exec(h);sel=null;ask=null;
  if(k){page='card';e=k[1]-1}else if(h==='growth')page='growth';else{page='card';e=1}
  render();scrollTo(0,0)}
-addEventListener('hashchange',route);
+const side=o=>{$('#menu007').classList.toggle('q4-open',o);$('#burger').setAttribute('aria-expanded',o);(o?$('.fold'):$('#burger')).focus()};
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#menu007').classList.contains('q4-open'))side(false)});
+addEventListener('hashchange',()=>{if($('#menu007').classList.contains('q4-open'))side(false);route()});
+// вся строка журнала открывает карточку; кнопки внутри строки работают сами
+document.addEventListener('click',ev=>{if(ev.target.closest('button,select,input,a,dialog')||String(getSelection()))return;const t=ev.target.closest('tr[data-row]');if(t)location.hash='r-'+(+t.dataset.row+1)});
 function decide(k,why){const d=D[e];if(k==='back'){d.back.push(why);d.p=4}else{d.pick=k;d.why=why;if(k!==-1)d.p=DEC+1}ask=null;sel=null;render()}
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const q=b.dataset;
  if('e'in q)location.hash='r-'+(+q.e+1);
@@ -122,7 +126,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if('cancel'in q){ask=null;render()}
  else if(q.v){const n=cur(),r=m.s[n]||{};sel=n;m.s[n]={...r,v:r.v===q.v?'':q.v};if(q.v==='ok')m.s[n].t='';save();render();if(m.s[n].v==='no')$('#txt').focus()}
  else if(b.id==='pause'){paused=!paused;b.textContent=paused?'Продолжить':'Пауза'}
- else if(b.id==='theme'){const d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;b.textContent=t==='dark'?'Светлый вид':'Тёмный вид'}
+ else if(q.themeSet){document.documentElement.dataset.theme=q.themeSet;document.querySelectorAll('[data-theme-set]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
+ else if(b.matches('.fold')){if(innerWidth<=760)side(false);else{const c=$('#menu007').classList.toggle('collapsed');b.title=c?'Развернуть меню':'Свернуть меню';b.setAttribute('aria-label',b.title)}}
+ else if(b.matches('.grp')){const g=b.parentElement,o=g.classList.toggle('open');g.classList.toggle('uopen',o);b.setAttribute('aria-expanded',o)}
+ else if(b.id==='burger')side(true)
  else if(b.id==='copy')copy()});
 document.addEventListener('submit',ev=>{ev.preventDefault();const t=askText.trim();if(!t){askErr=ask==='back'?'Напишите, что доработать.':'Напишите причину: на ней мозг учится.';render();$('#why').focus();return}decide(ask,t)});
 document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='why')askText=t.value;if(t.id==='miss'){m.miss=t.value;save()}if(t.id==='txt'){const n=cur();sel=n;m.s[n]={...(m.s[n]||{}),t:t.value};save()}});
