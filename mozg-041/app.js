@@ -3,7 +3,7 @@ const MODES=['Решаете вы','Мозг предлагает','Делает
 let st, marks={};
 const diff=r=>r.b&&r.b!==r.c&&r.who==='Owner';
 function fresh(stage){
-  st={stage,page:'home',tab:'journal',asks:ASKS.map(a=>({...a})),auto:AUTO.map(a=>({...a})),j:J0.map(a=>({...a})),sel:null,fk:'',fc:'',next:113,stop:false,exp:{},re:{},
+  st={stage,page:'brain',tab:'src',src:'nav',ini:'',asks:ASKS.map(a=>({...a})),auto:AUTO.map(a=>({...a})),j:J0.map(a=>({...a})),sel:null,fk:'',fc:'',next:113,stop:false,exp:{},re:{},
     modes:[stage===3?2:0,stage>=2?1:0,0,0,0,0,0],hist:[['09.01 09:00','Owner','Журнал включён для всех решений']]};
   if(stage>=2)st.hist.unshift(['28.01 11:20','Owner','«Откликаться или нет»: мозг предлагает']);
   if(stage===3){st.hist.unshift(['25.02 10:05','Owner','«Отсев не наших заявок»: делается само по правилу']);st.auto.filter(a=>a.up).forEach(toAsk)}
@@ -89,11 +89,11 @@ function exp(){
   return B('Б12','Что мозг заметил',st.stage?`<ul class="list">${EXP.map(e=>`<li><div><h3>${e.id} · ${E(e.t)}</h3><p>${E(e.a)}</p><p><b>Предлагает:</b> ${E(e.p)}</p></div>${st.exp[e.id]?pill(st.exp[e.id]==='принято'?'ok':'idle',st.exp[e.id]):[['Принять','принято'],['Отклонить','отклонено'],['Проверить','проверяет Architect']].map(([l,v])=>`<button class="btn sm" type="button" data-ex="${e.id}" data-v="${v}">${l}</button>`).join('')}</li>`).join('')}</ul><p class="meta">Вывод становится правилом только после «Принять».</p>`:'<p class="empty">Выводов пока нет: сначала копятся решения и исходы.</p>')
   +B('Б13','Действующие правила',`<ul class="list">${[['Ручной ввод данных без автоматизации — отказ','Owner · 28.11'],['Услуга не наша — отказ','Owner · 28.11'],['Отправка, цена, заказ и начало работы — решает Owner','Owner · 14.12'],...ok].map(([a,b])=>`<li><div>${E(a)}</div><span class="meta">${b}</span></li>`).join('')}</ul>`);
 }
-const TABS={journal:['Журнал решений',journal],compare:['Сравнение',compare],rights:['Полномочия',rights],exp:['Опыт',exp]};
+const TABS={src:['Откуда вопросы',sources],journal:['Журнал решений',journal],compare:['Сравнение',compare],rights:['Полномочия',rights],exp:['Опыт',exp]};
 function render(top){
   const y=scrollY, ae=document.activeElement, f=ae&&ae.dataset&&Object.keys(ae.dataset).length?{...ae.dataset}:null, fid=ae&&ae.id;
   $('#stages').innerHTML=STAGES.map((s,i)=>`<button type="button" data-stage="${i}" aria-pressed="${i===st.stage}">${s}</button>`).join('');
-  $('#hint').textContent=HINT[st.stage];
+  $('#hint').textContent=st.page==='brain'&&st.tab==='src'?'Новое 14.12: начинаем с источника вопроса. Этапы 1–4 относятся к остальным вкладкам.':HINT[st.stage];
   const left=st.asks.filter(a=>!a.ans).length, th=document.documentElement.dataset.theme;
   $('#menu').innerHTML=`<div class="brand"><i>Q4</i><div><b>Quartet 4</b><span class="meta">панель Owner</span></div></div><button type="button" data-page="home" class="${st.page==='home'?'on':''}">Главная <span>${left}</span></button><div class="off">Заказы и планы</div><div class="off">Биржи</div><div class="off">Проекты</div><div class="off">Система</div><div class="off">Развитие</div><div class="off kid">Библиотека памяти</div><button type="button" data-page="brain" class="kid ${st.page==='brain'?'on':''}">Большой мозг</button><div class="off kid">Механизмы</div><div class="off kid">Навыки интерфейса</div><div class="theme"><button type="button" data-th="light" class="${th==='light'?'on':''}">Светлая</button><button type="button" data-th="dark" class="${th==='dark'?'on':''}">Тёмная</button></div>`;
   const n=count();
@@ -103,7 +103,8 @@ function render(top){
   const el=fid?document.getElementById(fid):f&&[...document.querySelectorAll('button')].find(e=>Object.keys(f).every(q=>e.dataset[q]===f[q]));
   if(el)el.focus({preventScroll:true});
 }
-function count(){return Object.keys(marks).filter(k=>k[0]==='Б'&&(marks[k].x||marks[k].t)).length+(marks.miss?1:0)}
+const ideas=()=>Object.entries(marks.ideas||{});
+function count(){return ideas().length+Object.keys(marks).filter(k=>k[0]==='Б'&&(marks[k].x||marks[k].t)).length+(marks.miss?1:0)}
 function saveM(){const h=$('#foot summary');if(h)h.textContent='Ваши пометки к макету · '+count();try{localStorage.setItem('mk041',JSON.stringify(marks))}catch(e){}}
 function answer(i,c,r,rt){
   const a=st.asks[i],d=new Date(),p=x=>String(x).padStart(2,'0'),id='Р-'+st.next++;
@@ -111,7 +112,7 @@ function answer(i,c,r,rt){
   a.ans=id;a.no=false;render();
 }
 function copyMarks(){
-  const s='Пометки к макету 041\n'+Object.keys(marks).filter(k=>k[0]==='Б'&&(marks[k].x||marks[k].t)).map(k=>`${k}: ${[marks[k].x?'лишнее':'',marks[k].t||''].filter(Boolean).join('; ')}`).join('\n')+(marks.miss?'\nНе хватает: '+marks.miss:'');
+  const s='Пометки к макету 041\n'+Object.keys(marks).filter(k=>k[0]==='Б'&&(marks[k].x||marks[k].t)).map(k=>`${k}: ${[marks[k].x?'лишнее':'',marks[k].t||''].filter(Boolean).join('; ')}`).join('\n')+ideas().map(([k,v])=>`\nИ${k} · ${IDEAS[k-1][0]}: ${v}`).join('')+(marks.miss?'\nНе хватает: '+marks.miss:'');
   const fail=()=>{const x=$('#miss');x.value=s;x.select();$('#cp').textContent='Скопируйте текст из поля.'};
   if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>{$('#cp').textContent='Скопировано. Вставьте в чат.'},fail);else fail();
 }
@@ -123,6 +124,9 @@ document.addEventListener('click',ev=>{
   if(d.go){st.page='brain';st.tab=d.go;return render(1)}
   if(d.tab){st.tab=d.tab;return render(1)}
   if(d.th){document.documentElement.dataset.theme=d.th;return render()}
+  if(d.src){st.src=d.src;return render()}
+  if(d.ini){st.ini=d.ini;return render()}
+  if(d.idea){const v=marks.ideas=marks.ideas||{};if(v[d.idea]===d.v)delete v[d.idea];else v[d.idea]=d.v;saveM();return render()}
   if(d.ans){const a=st.asks[d.ans],o=a.o[d.o];if(o==='Не откликаемся'){a.no=true;return render()}return answer(d.ans,o)}
   if(d.rs){if(d.v==='другое'){st.asks[d.rs].other=true;render();$('[data-ot]').focus();return}return answer(d.rs,'Не откликаемся',d.v)}
   if(d.os){const x=$(`[data-ot="${d.os}"]`),v=x.value.trim();if(v.length<3){x.placeholder='Напишите хотя бы пару слов';x.value='';x.focus();return}return answer(d.os,'Не откликаемся','другое',v)}
