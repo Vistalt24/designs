@@ -10,22 +10,21 @@ const I_KEEP=SV('<path d="m3 8.5 3 3 7-7"/>');
 const I_DEV=SV('<path d="M8 13.5v-11M3.5 7 8 2.5 12.5 7"/>');
 const IB=(cls,data,title,icon)=>`<button class="ic ${cls}" type="button" ${data} title="${title}" aria-label="${title}">${icon}</button>`;
 const COLS=[['n','№'],['date','Дата'],['src','Источник'],['type','Тип вопроса'],['q','Вопрос'],['lvl','Уровень (путь)'],['brain','Решение мозга'],['who','Кто решил · решение'],['match','Совпало'],['stage','Этап'],['act','Действие']];
-// c — номер дела с карточкой; остальные строки без карточки
+// c — номер дела, карточка есть у каждого
 const ROWS=[
  {n:'001',c:0,type:'Подходит ли заявка',lvl:'1',auto:'save',signs:[]},
  {n:'002',c:1,type:'Какое письмо отправить',lvl:'1 → 3',auto:'dev',signs:['расхождение','мнения разошлись']},
  {n:'003',c:2,type:'Можем ли выполнить',lvl:'1 → 4',auto:'dev',signs:['мнения разошлись','Советник изменил своё решение']},
  {n:'004',c:3,type:'кандидат: Особые условия заказчика',lvl:'1 → 3',auto:'dev',signs:['новый тип вопроса','находка']},
- {n:'005',date:'13.12',src:'Навигатор',type:'Подходит ли заявка',q:'Перевод сайта на пять языков',full:'Заявка: перевести около 120 страниц на пять языков и настроить переключатель языков.',lvl:'1',brain:'Отклонить',who:'Owner · Передать дальше',match:'расхождение',stage:'закрыто',auto:'dev',signs:['расхождение']},
- {n:'006',date:'13.12',src:'Owner · инициатива',type:'кандидат: Сбой площадки',q:'Отклики с биржи не уходят',full:'Сообщение Owner: «Почему три дня нет ни одного ответа? Отклики вообще уходят?»',lvl:'1 → 3',brain:'Обновить вход и отправить заново',who:'Owner · Согласен',match:'совпало',stage:'закрыто',missed:true,auto:'dev',signs:['система не заметила сама']},
- {n:'007',date:'13.12',src:'Навигатор',type:'Подходит ли заявка',q:'Повтор заявки с другой биржи',full:'Та же заявка на ручной ввод товаров, заказчик опубликовал её второй раз. Навигатор отметил повтор.',lvl:'1',brain:'Отклонить как повтор',who:'Owner · Отклонить',match:'совпало',stage:'закрыто',auto:'del',why:'повтор дела 001'},
- {n:'008',date:'12.12',src:'Навигатор',type:'Подходит ли заявка',q:'Заявка снята до разбора',full:'Заказчик снял заявку с биржи через 20 минут после публикации.',lvl:'1',brain:'Передать дальше',who:'—',match:'—',stage:'закрыто',auto:'arch',why:'заказчик снял заявку'}];
+ {n:'005',c:4,type:'Подходит ли заявка',lvl:'1 → 3',auto:'dev',signs:['расхождение','мнения разошлись']},
+ {n:'006',c:5,type:'кандидат: Сбой площадки',lvl:'1 → 3',missed:true,auto:'dev',signs:['система не заметила сама','находка']},
+ {n:'007',c:6,type:'Подходит ли заявка',lvl:'1',auto:'del',why:'повтор дела 001'},
+ {n:'008',c:7,type:'Подходит ли заявка',lvl:'1',auto:'arch',why:'заказчик снял заявку'}];
 const CAT={save:['Сохранено автоматически','s-done'],dev:['Передано в развитие','s-ai'],del:['Предлагает удалить','s-wait'],arch:['Убрано в архив','s-skip'],deleted:['Удалено','s-err'],kept:['Оставлено','s-done']};
 const J=()=>m.j||(m.j={act:{},seen:{},col:{},f:{},note:'',miss:''});
 let seenNow=new Set(),ask=null;
 const lc=s=>s.toLowerCase();
-function row(r){if(r.c===undefined)return r;
- const i=r.c,x=E[i],p=D[i].p,o=own(i),done=p>7;
+function row(r){const i=r.c,x=E[i],p=D[i].p,o=own(i),done=p>7;
  return{...r,date:x.day,src:x.from,q:x.short,full:x.q,brain:p>5?x.opts[0]:'—',who:o?'Owner · '+x.opts[o.k]:done?'Owner ещё не решил':'—',match:o?(o.k?'расхождение':'совпало'):'—',stage:done?'закрыто':`${p+1} · ${S[p].t}`,lvl:p>3?r.lvl:'—',auto:done?r.auto:null}}
 const cat=r=>J().act[r.n]||r.auto;
 const needs=r=>!!r.auto&&(cat(r)==='del'||r.match==='расхождение'&&!J().seen[r.n]);
@@ -40,8 +39,8 @@ function actCell(r,cls){if(!r.auto)return`<td class="jact ${cls}"><span class="p
  if(ch)why='Owner изменил · мозг: '+lc(CAT[r.auto][0])+(why?' · '+why:'');
  return`<td class="jact ${cls}"><div class="qt"><span class="badge ${bc}">${lab}</span>${b}</div><div class="why">${why}</div></td>`}
 function cell(k,r){const cls=J().col[k]?'xcol':'';if(k==='act')return actCell(r,cls);let v=esc(r[k]);
- if(k==='n')return`<td class="num ${cls}">${v}${r.c===undefined?'<span class="pre">без карточки</span>':''}</td>`;
- if(k==='q')v=`<div class="qt">${r.c===undefined?`<span>${v}</span>`:`<button class="lnk" type="button" data-e="${r.c}">${v}</button>`}${IB('',`data-text="${r.n}"`,'Полный текст',ICON)}</div>`;
+ if(k==='n')return`<td class="num ${cls}">${v}</td>`;
+ if(k==='q')v=`<div class="qt"><button class="lnk" type="button" data-e="${r.c}">${v}</button>${IB('',`data-text="${r.n}"`,'Полный текст',ICON)}</div>`;
  if(k==='brain'&&r.brain!=='—')v+='<span class="pre">записано до решения</span>';
  if(k==='src'&&r.missed)v+='<span class="badge s-wait small">система не заметила сама</span>';
  if(k==='match'&&r.match!=='—'){const s=J().seen[r.n];v=`<span class="badge ${r.match==='совпало'?'s-done':'s-err'}">${v}</span>`;
@@ -54,12 +53,12 @@ function journal(){const f=J().f,show=f.show||'all',all=ROWS.map(row);
  const sel=(id,vals,cur)=>`<select data-f="${id}"><option value="">все</option>${[...new Set(vals)].map(v=>`<option ${v===cur?'selected':''}>${esc(v)}</option>`).join('')}</select>`;
  const n=k=>all.filter(r=>r.auto&&cat(r)===k).length,c=all.filter(r=>r.match!=='—'&&(!f.type||r.type===f.type)),ok=c.filter(r=>r.match==='совпало').length;
  return`<h1>Журнал вопросов и решений</h1><section class="jp">
- <p class="wait">Одна строка — одно дело. Нажмите на вопрос, чтобы открыть карточку; значок рядом показывает полный текст. «Действие» мозг выбирает сам, подтверждение нужно только для удаления.</p>
+ <p class="wait">Одна строка — одно дело. Нажмите на строку, чтобы открыть карточку; значок рядом показывает полный текст. «Действие» мозг выбирает сам, подтверждение нужно только для удаления.</p>
  <div class="filters"><label>Показать <select data-f="show">${SHOW.map(([v,t])=>`<option value="${v}" ${v===show?'selected':''}>${t}</option>`).join('')}</select></label><label>Тип ${sel('type',all.map(r=>r.type),f.type)}</label><label>Источник ${sel('src',all.map(r=>r.src),f.src)}</label><label><input type="checkbox" data-f="missed" ${f.missed?'checked':''}> только «система не заметила сама»</label></div>
  <p class="chk"><b>Идёт обучение.</b> Мозг проходит дело до конца сам, но ничего не исполняет. Если сохранённое дело было интересным, нажмите стрелку вверх: так видны ошибки отбора.</p>
  <div class="sum"><span>требует внимания: <b>${all.filter(needs).length}</b></span><span>сохранено автоматически: <b>${n('save')}</b> · передано в развитие: <b>${n('dev')}</b> · предлагает удалить: <b>${n('del')}</b> · в архиве: <b>${n('arch')}</b></span><span>совпало${f.type?'':' (выберите тип)'}: <b>${ok} из ${c.length}</b></span><span>поправок Owner: <b>${all.filter(r=>r.auto&&cat(r)!==r.auto).length}</b></span></div>
  ${show==='att'?'<p class="wait">Показаны дела, где нужны вы: предложения удалить и расхождения. Глаз рядом с расхождением отмечает дело просмотренным.</p>':''}
- <div class="jscroll"><table class="jt"><thead><tr>${COLS.map(([k,t])=>`<th class="${J().col[k]?'xcol':''}">${t} <button class="x" type="button" data-col="${k}" title="Лишний столбец" aria-label="Лишний столбец: ${t}">×</button></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${J().seen[r.n]&&show!=='all'?'dim':''}">${COLS.map(([k])=>cell(k,r)).join('')}</tr>`).join('')||`<tr><td colspan="${COLS.length}" class="wait">По этому отбору дел нет</td></tr>`}</tbody></table></div>
+ <div class="jscroll"><table class="jt"><thead><tr>${COLS.map(([k,t])=>`<th class="${J().col[k]?'xcol':''}">${t} <button class="x" type="button" data-col="${k}" title="Лишний столбец" aria-label="Лишний столбец: ${t}">×</button></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr data-row="${r.c}" class="${J().seen[r.n]&&show!=='all'?'dim':''}">${COLS.map(([k])=>cell(k,r)).join('')}</tr>`).join('')||`<tr><td colspan="${COLS.length}" class="wait">По этому отбору дел нет</td></tr>`}</tbody></table></div>
  <label for="jnote">Заметка к журналу</label><textarea id="jnote" placeholder="что изменить в журнале">${esc(J().note)}</textarea>
  <div class="row"><button class="btn" type="button" id="jcopy">Скопировать пометки</button><span id="jcp" role="status"></span></div></section>
  <dialog id="pop" aria-labelledby="popT"><h2 id="popT"></h2><p id="popB"></p><button class="btn" type="button" data-close>Закрыть</button></dialog>`}
@@ -77,3 +76,5 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  save();render();if(k&&$(k))$(k).focus()});
 document.addEventListener('change',ev=>{const t=ev.target,k=t.dataset.f;if(!k)return;J().f[k]=t.type==='checkbox'?t.checked:t.value;save();render();$(`[data-f="${k}"]`).focus()});
 document.addEventListener('input',ev=>{if(ev.target.id==='jnote'){J().note=ev.target.value;save()}});
+// вся строка открывает карточку; кнопки внутри строки работают сами
+document.addEventListener('click',ev=>{if(ev.target.closest('button,select,input,a,dialog')||String(getSelection()))return;const t=ev.target.closest('tr[data-row]');if(t)location.hash='delo-'+(+t.dataset.row+1)});

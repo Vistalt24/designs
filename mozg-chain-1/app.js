@@ -34,11 +34,11 @@ const li=(role,who,h,b,body,end)=>`<li class="${end?'end':''}"><span>${role}${h?
 function people(){const x=E[e],d=D[e],n=cur(),o=own(e),v=OPIN[e],ok=n<d.p;let h='';
  if(!ok&&n!==3)h='<p class="wait">Ещё думают</p>';
  else if(n===3)h=`<h3>Кто думал</h3><p class="wait">Каждый ответил сам, до того как увидел остальных</p><ol class="say">${v.list.slice(0,ok?3:1).map(([w,k,t,z,at],i)=>li(i?'Продолжил':'Начал',w,at,x.opts[k],`<p>${t}</p><p class="wait">Не знает: ${z[0].toLowerCase()+z.slice(1)}</p>`)).join('')}</ol>${!ok?'<p class="wait">Продолжают работать</p>':`
-  <h3>Что возразили</h3><dl class="kv">${v.spor.map(([w,t])=>`<dt>${w}</dt><dd>${t}</dd>`).join('')}</dl>
+  <h3>Что возразили</h3>${v.spor.length?kv(v.spor):'<p class="wait">Возражений не было</p>'}
   <div class="out"><span>Завершил · ${v.at} · вывод Советника</span><b>${x.opts[0]}</b><p>${v.why}</p><p>${v.took}</p>${v.no?`<p><strong>Остался при своём:</strong> ${v.no}</p>`:''}</div>`}`;
  else if(n===5)h=`<div class="out"><span>Решил за мозг · Советник</span><b>${x.opts[0]}</b></div><p class="wait">Почему так, видно на этапе «Подготовка». Настоящее решение за вами.</p>`;
  else if(n===6)h='<p>Никто: в обучении мозг ничего не исполняет.</p>';
- else if(n===7){if(!o)h='<h3>Ваше решение</h3><p class="wait">Его ещё нет. Когда решите в обычном месте, оно появится здесь само.</p>';
+ else if(n===7){if(!o)h=SAID[e][7]?`<p>${SAID[e][7][0][2]} Сравнивать не с чем.</p>`:'<h3>Ваше решение</h3><p class="wait">Его ещё нет. Когда решите в обычном месте, оно появится здесь само.</p>';
   else{const a=v.list.filter(q=>q[1]===o.k).map(q=>q[0]),z=v.list.filter(q=>q[1]!==o.k).map(q=>q[0]);
    h=`<div class="out"><span>Решил Owner</span><b>${x.opts[o.k]}</b>${o.why?`<p>${o.why}</p>`:''}</div><h3>Кто был ближе к вам</h3>${kv([['Решили так же',a.join(', ')||'никто'],['Решили иначе',z.join(', ')||'никто']])}`}}
  else{const t=SAID[e][n];h=t?`<h3>Кто думал</h3><ol class="say">${t.map(([w,at,q])=>li('Решил сам',w,at,'',`<p>${q}</p>`,1)).join('')}</ol>`:'<p>Всё сделала программа, думать не пришлось.</p>'}
@@ -58,7 +58,7 @@ let noteAt=-1;
 function notes(){const n=cur(),r=m.s[n]||{};$('#nt').textContent=`Этап «${S[n].t}»:`;
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',r.v===b.dataset.v));
  $('#txt').hidden=!(r.v==='no'||r.t);if(noteAt!==n||document.activeElement!==$('#txt'))$('#txt').value=r.t||'';noteAt=n}
-function route(){const h=location.hash.slice(1),k=/^delo-([1-4])$/.exec(h);sel=null;seenNow.clear();ask=null;
+function route(){const h=location.hash.slice(1),k=/^delo-([1-8])$/.exec(h);sel=null;seenNow.clear();ask=null;
  if(k){page='card';e=k[1]-1;if(D[e].p>7)sel=3}else if(['journal','growth','library'].includes(h))page=h;else page='journal'
  render();scrollTo(0,0)}
 const side=o=>{$('#menu007').classList.toggle('q4-open',o);$('#burger').setAttribute('aria-expanded',o);(o?$('.fold'):$('#burger')).focus()};
