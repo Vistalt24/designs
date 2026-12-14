@@ -30,19 +30,26 @@ function info(){const x=E[e],d=D[e],n=cur(),s=step(e,n),g=S[n],ok=n<d.p;
  <div><dt>Что передаётся дальше</dt><dd${ok?'':' class="wait"'}>${ok?g.pass[0].toUpperCase()+g.pass.slice(1):'Пока ничего'}</dd></div></dl>
  ${n===7&&ok?`<details data-d="all"><summary>Всё дело целиком</summary>${kv(all)}</details>`:''}
  <details data-d="rule"><summary>Правило этапа</summary>${kv([['Правило',g.rule],['Если не вышло',g.back],['Мозгу на будущее',g.learn]])}</details>`}
-const li=(role,who,h,b,body,end)=>`<li class="${end?'end':''}"><span>${role}${h?' · '+h:''}</span><b>${who}${b?': '+b.toLowerCase():''}</b>${body}</li>`;
-function people(){const x=E[e],d=D[e],n=cur(),o=own(e),v=OPIN[e],ok=n<d.p;let h='';
- if(!ok&&n!==3)h='<p class="wait">Ещё думают</p>';
- else if(n===3)h=`<h3>Кто думал</h3><p class="wait">Каждый ответил сам, до того как увидел остальных</p><ol class="say">${v.list.slice(0,ok?3:1).map(([w,k,t,z,at],i)=>li(i?'Продолжил':'Начал',w,at,x.opts[k],`<p>${t}</p><p class="wait">Не знает: ${z[0].toLowerCase()+z.slice(1)}</p>`)).join('')}</ol>${!ok?'<p class="wait">Продолжают работать</p>':`
-  <h3>Что возразили</h3>${v.spor.length?kv(v.spor):'<p class="wait">Возражений не было</p>'}
-  <div class="out"><span>Завершил · ${v.at} · вывод Советника</span><b>${x.opts[0]}</b><p>${v.why}</p><p>${v.took}</p>${v.no?`<p><strong>Остался при своём:</strong> ${v.no}</p>`:''}</div>`}`;
- else if(n===5)h=`<div class="out"><span>Решил за мозг · Советник</span><b>${x.opts[0]}</b></div><p class="wait">Почему так, видно на этапе «Подготовка». Настоящее решение за вами.</p>`;
- else if(n===6)h='<p>Никто: в обучении мозг ничего не исполняет.</p>';
- else if(n===7){if(!o)h=SAID[e][7]?`<p>${SAID[e][7][0][2]} Сравнивать не с чем.</p>`:'<h3>Ваше решение</h3><p class="wait">Его ещё нет. Когда решите в обычном месте, оно появится здесь само.</p>';
-  else{const a=v.list.filter(q=>q[1]===o.k).map(q=>q[0]),z=v.list.filter(q=>q[1]!==o.k).map(q=>q[0]);
-   h=`<div class="out"><span>Решил Owner</span><b>${x.opts[o.k]}</b>${o.why?`<p>${o.why}</p>`:''}</div><h3>Кто был ближе к вам</h3>${kv([['Решили так же',a.join(', ')||'никто'],['Решили иначе',z.join(', ')||'никто']])}`}}
- else{const t=SAID[e][n];h=t?`<h3>Кто думал</h3><ol class="say">${t.map(([w,at,q])=>li('Решил сам',w,at,'',`<p>${q}</p>`,1)).join('')}</ol>`:'<p>Всё сделала программа, думать не пришлось.</p>'}
- return`<h2>Участники и решения</h2>${n===0?`<dl class="who"><div><dt>От кого поступило</dt><dd>${x.from}</dd></div></dl>`:''}${h}`}
+// Запись об участнике одинакова на всех этапах: роль · время / имя: решение / собственные слова
+const say=(role,at,who,b,words,unknown,end)=>`<li class="${end?'end':''}"><span>${role}${at?' · '+at:''}</span><b>${who}${b?': '+b.toLowerCase():''}</b>${words?`<p>${words}</p>`:''}${unknown?`<p class="wait">Не знает: ${unknown[0].toLowerCase()+unknown.slice(1)}</p>`:''}</li>`;
+const plus=(t,k)=>{const[h,q]=t.split(':').map(Number),x=h*60+q+k;return`${String(x/60|0).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`};
+const list=a=>`<ol class="say">${a.join('')}</ol>`;
+function voices(n){const x=E[e],v=OPIN[e],t=SAID[e][n],o=own(e),first=SAID[e][0]?.[0][1]||SAID[e][1]?.[0][1]||v.list[0][4];
+ if(n===0)return[t?say('Сообщил',t[0][1],t[0][0],'',t[0][2]):say('Передал',plus(first,-4),x.from,'',''),say('Сделала сама',plus(first,t?1:-3),'Программа','',e===6?'Похоже на дело 001. Завела отдельно, чтобы проверить.':'Такого дела в журнале ещё нет, завела новое.','',1)];
+ if(n===5)return[say('Решил за мозг',plus(v.at,2),'Советник',x.opts[0],`Беру свой вывод с этапа «Подготовка».${v.no?` С ним не согласен ${v.no}, это остаётся в деле.`:''}`,'',1)];
+ if(n===6)return[say('Сделала сама',plus(v.at,2),'Программа','','Прав пока нет. Действие только записала, не выполняла.','',1)];
+ if(n===7&&!t)return[say('Сделала сама',plus(v.at,3),'Программа','',o?'Ваше решение взяла из обычного места.':'Вашего решения ещё нет. Дело закончила, ваше решение допишу, когда оно появится.','',!o),...(o?[say('Решил','','Owner',x.opts[o.k],o.why?o.why+'.':'Причину не указал.','',1)]:[])];
+ if(t)return t.map(([w,at,q])=>say(w==='Программа'?'Сделала сама':'Решил один',at,w,'',q,'',1));
+ if(n===4)return[say('Решил один',plus(v.at,1),'Советник','',WAIT[e],'',1)];
+ const rule=FACT[e][2][1].find(r=>r[0]==='Правило');
+ return[say('Сделала сама',plus(first,SAID[e][0]?n:n-3),'Программа','',n===1?'Суть понятна из текста, уточнять не нужно.':rule&&rule[1]!=='нет'?'Правило подошло. Пока идёт обучение, всё равно спрашиваю троих.':'Точного правила нет. Передаю участникам то, что нашла.','',1)]}
+function people(){const x=E[e],n=cur(),o=own(e),v=OPIN[e],ok=n<D[e].p;let h;
+ if(n===3){h=list(v.list.slice(0,ok?3:1).map(([w,k,t,z,at])=>say('Мнение до обсуждения',at,w,x.opts[k],t,z)));
+  h+=ok?`<h3>Что возразили</h3>${v.spor.length?kv(v.spor):'<p class="wait">Возражений не было</p>'}
+  <div class="out"><span>Завершил · ${v.at}</span><b>Советник: ${x.opts[0].toLowerCase()}</b><p>${v.why}</p><p>${v.took}</p>${v.no?`<p><strong>Остался при своём:</strong> ${v.no}</p>`:''}</div>`:'<p class="wait">Остальные ещё думают</p>'}
+ else h=ok?list(voices(n)):'<p class="wait">Ещё думают</p>';
+ if(n===7&&o){const who=f=>v.list.filter(f).map(q=>q[0]).join(', ')||'никто';h+=`<h3>Кто был ближе к вам</h3>${kv([['Решили так же',who(q=>q[1]===o.k)],['Решили иначе',who(q=>q[1]!==o.k)]])}`}
+ return`<h2>Участники и решения</h2>${h}`}
 function card(){const x=E[e],[c,t]=status(e);
  return`<button class="lnk" type="button" data-go="journal">← Журнал вопросов и решений</button>
  <div class="head"><h1>${x.q}</h1><button class="lnk" type="button" data-reset>Пройти сначала</button></div>
