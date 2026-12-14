@@ -98,13 +98,7 @@ button, textarea { font: inherit; color: inherit; }
 .page-title { font: var(--q-h2); margin: 0px; }
 .state { display: flex; flex-wrap: wrap; gap: var(--q-space-8) var(--q-space-16); align-items: center; padding: 10px 14px; border-radius: var(--q-radius-card); background: var(--q-status-in-progress-bg); color: var(--q-status-in-progress-fg); margin: var(--q-space-8) 0; }
 .state.done { background: var(--q-status-done-bg); color: var(--q-status-done-fg); }
-.state.ok { background: var(--q-status-done-bg); color: var(--q-status-done-fg); }
-.state.err { background: var(--q-status-error-bg); color: var(--q-status-error-fg); }
-.state.warn { background: var(--q-status-waiting-bg); color: var(--q-status-waiting-fg); }
-.state.idle { background: var(--q-status-not-started-bg); color: var(--q-status-not-started-fg); }
-.state span, .state small, .state a { min-width: 0px; overflow-wrap: break-word; }
-.state small { font: var(--q-caption); }
-.state a { color: inherit; text-decoration: underline; }
+.state span { min-width: 0px; overflow-wrap: break-word; }
 .three { display: grid; grid-template-columns: minmax(200px, 2fr) minmax(0px, 4fr) minmax(380px, 5fr); gap: 14px; align-items: start; margin-top: var(--q-space-12); }
 .col { background: var(--q-bg-surface); border: 1px solid var(--q-border-default); border-radius: var(--q-radius-card); padding: 18px; display: grid; grid-template-columns: minmax(0px, 1fr); gap: 14px; min-width: 0px; }
 .col h2 { font: var(--q-h2); }
