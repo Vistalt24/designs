@@ -7,54 +7,42 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(m))}catch(_){}};
 const D=E.map((_,i)=>({p:i===1?0:8}));
 let page='journal',e=0,sel=null,paused=false;
 function status(i){const d=D[i];return d.p>=8?['done','Цепочка пройдена']:['now','Идёт сама: '+S[d.p].t.toLowerCase()]}
-const own=i=>D[i].p>=8?OWN[i]:null,last=i=>ALONE[i].length?'Советник':'Правило';
-function step(i,n){const x=E[i],o=OWN[i],b=x.opts[0];
- if(n===5)return{who:last(i),act:'Принимает учебное решение, как если бы права были.',out:'Решение мозга: '+b.toLowerCase(),rec:[['Решение мозга',b],['Последнее слово',last(i)],['Права','Пока нет, решает Owner']]};
- if(n===6)return{who:'Программа',act:'Прав нет, поэтому мозг ничего не отправляет и не меняет.',out:DO[i],rec:[['Сделал бы',DO[i]],['На самом деле','Ничего: это обучение']]};
- if(n===7)return{who:'Программа',act:'Сравнивает с вашим решением, если оно уже есть. Ничего не ждёт.',out:!o?'Цепочка пройдена, вашего решения пока нет':o.k?'Не совпало с вашим решением':'Совпало с вашим решением',rec:!o?[['Ваше решение','Ещё нет, добавится само']]:[['Ваше решение',x.opts[o.k]],['Совпало',o.k?'нет':'да'],...(o.why?[['Почему вы решили иначе',o.why]]:[])]};
- const[who,act,out,rec]=x.s[n];return{who,act,out,rec}}
+const own=i=>D[i].p>=8?OWN[i]:null;
+const cntNo=i=>OPIN[i].no?'есть несогласный':'несогласных нет';
+function step(i,n){const o=OWN[i],f=FACT[i][n];
+ if(n===3)return{act:ACT[3],out:`Три мнения и общий вывод, ${cntNo(i)}`,rec:f[1]};
+ if(n<5)return{act:ACT[n],out:f[0],rec:f[1]};
+ if(n===5)return{act:'Мозг принимает учебное решение, как если бы права у него были.',out:'Учебное решение записано',rec:[]};
+ if(n===6)return{act:'Прав пока нет, поэтому ничего не отправляется и не меняется.',out:DO[i],rec:[]};
+ return{act:'Решение мозга сравнивается с вашим. Если вашего ещё нет, цепочка его не ждёт.',out:!o?'Сравнивать пока не с чем':o.k?'Мозг решил иначе, чем вы':'Мозг решил так же, как вы',rec:[]}}
 setInterval(()=>{if(paused)return;const ch=D.map(d=>d.p<8&&!!++d.p);if(page==='journal'?ch.some(Boolean)&&!busy():page==='card'&&ch[e])render()},TICK);
 const kv=a=>`<dl class="kv">${a.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const cur=()=>sel===null?Math.min(D[e].p,7):sel;
 function chain(){const d=D[e],c=cur();
  return S.map((s,n)=>{const past=n<d.p,now=n===d.p;
-  const t=past?'пройден':now?'идёт сейчас':'впереди';
-  return`<button type="button" data-i="${n}" class="${past?'past':now?'now':''}" ${n===c?'aria-current="step"':''} ${n>d.p?'disabled':''}><i>${past?'✓':n+1}</i><b>${s.t}</b><small>${t}</small></button>`}).join('')}
-function info(){const x=E[e],d=D[e],n=cur(),s=step(e,n),g=S[n],ok=n<d.p,top=Math.max(...x.lvl);
- const run='В работе';
- const all=x.s.slice(0,d.p).flatMap((_,k)=>step(e,k).rec);
- return`<h2>Информация · ${n+1}. ${g.t}</h2>${n===3||n===5||n===7?views(n):''}
- <dl class="flow"><div><dt>Что поступило</dt><dd>${n===5?x.s[3][2]+'<br>'+x.s[4][2]:n?step(e,n-1).out:x.src}</dd></div><div><dt>Обработка</dt><dd>${s.act}</dd></div>
- <div class="res"><dt>Что получено</dt><dd${ok?'':' class="wait"'}>${ok?s.out:run}</dd></div><div><dt>Что передаётся дальше</dt><dd${ok?'':' class="wait"'}>${ok?(n<7?`На этап «${S[n+1].t}»: ${g.pass}`:g.pass[0].toUpperCase()+g.pass.slice(1)):'Пока ничего'}</dd></div></dl>
- ${n===3?`<div><p class="wait">Чего хватило бы для ответа</p><ol class="ladder">${L.map((t,k)=>`<li class="${k===top?'on':x.lvl.includes(k)?'was':''}">${t}</li>`).join('')}</ol></div>`:''}
- ${ok&&s.rec.length?`<div><h3>Записано в дело</h3>${kv(s.rec)}</div>`:''}
- <details data-d="all"><summary>Всё дело целиком</summary>${all.length?kv(all):'<p class="wait">Пока пусто</p>'}</details>
+  const t=now?'идёт сейчас':'';
+  return`<button type="button" data-i="${n}" class="${past?'past':now?'now':''}" ${n===c?'aria-current="step"':''} ${n>d.p?'disabled':''}><i>${past?'✓':n+1}</i><b>${s.t}</b>${t?`<small>${t}</small>`:''}</button>`}).join('')}
+function info(){const x=E[e],d=D[e],n=cur(),s=step(e,n),g=S[n],ok=n<d.p;
+ const all=S.slice(0,d.p).flatMap((q,k)=>[[q.t,step(e,k).out],...step(e,k).rec]);
+ return`<h2>Информация · ${n+1}. ${g.t}</h2>
+ <dl class="flow"><div><dt>Что поступило</dt><dd>${n?step(e,n-1).out:'Сигнал от источника'}</dd></div><div><dt>Обработка</dt><dd>${s.act}</dd></div>
+ <div class="res"><dt>${n===4?'Чего ждёт мозг':n===6?'Что сделал бы мозг':'Что получено'}</dt><dd${ok?'':' class="wait"'}>${ok?s.out:'В работе'}</dd></div>${ok?s.rec.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join(''):''}
+ <div><dt>Что передаётся дальше</dt><dd${ok?'':' class="wait"'}>${ok?g.pass[0].toUpperCase()+g.pass.slice(1):'Пока ничего'}</dd></div></dl>
+ ${n===7&&ok?`<details data-d="all"><summary>Всё дело целиком</summary>${kv(all)}</details>`:''}
  <details data-d="rule"><summary>Правило этапа</summary>${kv([['Правило',g.rule],['Если не вышло',g.back],['Мозгу на будущее',g.learn]])}</details>`}
-const shown=new Set();
-function talk(n){const d=D[e];let t=TALK[e][n]||[];
- if(n===3){const o=OPIN[e];t=[...o.list.map(a=>[a[0],a[4],E[e].opts[a[1]]+'. '+a[2]]),['Советник',o.at,E[e].opts[0]+'. '+o.why]]}
- if(n===5)t=[[last(e),'',OPIN[e].why]];
- if(n===6)t=[['Программа','',DO[e]+'. Прав нет, ничего не сделано.']];
- if(n===7)t=[['Программа','',step(e,7).out+'.'],...(OWN[e]?[['Owner','',OWN[e].why||'Решил так же.']]:[])];
- const live=n===d.p;if(live)t=t.slice(0,1);const end=t.length-1;
- return`<div><h3>Кто вёл этап</h3>${t.length?`<ol class="say">${t.map(([w,h,x],k)=>{const key=e+'-'+n+'-'+k,long=x.length>240&&!shown.has(key);
-  const r=n===5?'Решил за мозг':live?'Начал':t.length===1?'Сделал один':k===0?'Начал':k===end?(n===7?'Ваше решение':'Завершил'):'Продолжил';
-  return`<li class="${k===end&&!live?'end':''}"><span>${r}${h?' · '+h:''}</span><b>${w}</b><p>${esc(long?x.slice(0,200).replace(/\s\S*$/,'')+'…':x)}</p>${long?`<button class="lnk" type="button" data-full="${key}">Полностью</button>`:''}</li>`}).join('')}</ol>`:`<p class="wait">Ещё не начали</p>`}${live&&t.length?'<p class="wait">Продолжают работать</p>':''}</div>`}
-function alone(){const x=E[e],o=own(e),a=ALONE[e];if(a.length<2||D[e].p<4)return'';
- const rows=[...a,['Вместе',0]];
- return`<div><h3>Кто как решил бы один</h3><div class="mini"><table><thead><tr><th>Кто</th><th>Решил бы</th><th>Как вы?</th></tr></thead><tbody>${rows.map(([w,k])=>`<tr${w==='Вместе'?' class="sum"':''}><td>${w}</td><td>${x.opts[k]}</td><td>${o?(k===o.k?'да':'нет'):'вы ещё не решили'}</td></tr>`).join('')}</tbody></table></div></div>`}
-function views(n){const x=E[e],o=OPIN[e];if(D[e].p<4)return'';
- return`<div class="views"><h3>Кто что решил и почему</h3><p class="wait">Каждый ответил сам, до того как увидел остальных</p>
- <div class="ops">${o.list.map(([w,k,t,z])=>`<article><span>${w}</span><b>${x.opts[k]}</b><p><strong>Почему.</strong> ${t}</p><p><strong>Не знает.</strong> ${z}</p></article>`).join('')}</div>
- <h4>Что возразили друг другу</h4><dl class="kv">${o.spor.map(([w,t])=>`<dt>${w}</dt><dd>${t}</dd>`).join('')}</dl>
- <div class="out"><span>Вывод · Советник · ${o.at}</span><b>${x.opts[0]}</b><p><strong>Почему.</strong> ${o.why}</p><p>${o.took}</p><p>${o.no?`<strong>Не согласен.</strong> ${o.no}`:'Несогласных нет.'}</p></div></div>`}
-function people(){const x=E[e],d=D[e],n=cur(),o=own(e);
- return`<h2>Участники и решения</h2><dl class="who">
- <div><dt>От кого поступило</dt><dd>${n?x.s[n-1][0]:x.from}</dd></div>
- <div><dt>Кто проводит исследование</dt><dd${d.p>=3?'':' class="wait"'}>${d.p>=3?x.research:'Станет ясно после классификации'}</dd></div></dl>
- ${talk(n)}${n>2?alone():''}
- <dl class="who line"><div class="dec"><dt>Решение мозга · учебное${ALONE[e].length?' · последнее слово за Советником':' · по правилу'}</dt><dd${d.p>3?'':' class="wait"'}>${d.p>3?x.opts[0]:'Ещё думает'}</dd></div>
- <div class="dec"><dt>Ваше решение · из обычного места</dt><dd${o?'':' class="wait"'}>${o?`${x.opts[o.k]} <span class="pill ${o.k?'bad':'ok'}">${o.k?'не совпало':'совпало'}</span>`:'Ещё нет. Добавится само'}</dd></div></dl>`}
+const li=(role,who,h,b,body,end)=>`<li class="${end?'end':''}"><span>${role}${h?' · '+h:''}</span><b>${who}${b?': '+b.toLowerCase():''}</b>${body}</li>`;
+function people(){const x=E[e],d=D[e],n=cur(),o=own(e),v=OPIN[e],ok=n<d.p;let h='';
+ if(!ok&&n!==3)h='<p class="wait">Ещё думают</p>';
+ else if(n===3)h=`<h3>Кто думал</h3><p class="wait">Каждый ответил сам, до того как увидел остальных</p><ol class="say">${v.list.slice(0,ok?3:1).map(([w,k,t,z,at],i)=>li(i?'Продолжил':'Начал',w,at,x.opts[k],`<p>${t}</p><p class="wait">Не знает: ${z[0].toLowerCase()+z.slice(1)}</p>`)).join('')}</ol>${!ok?'<p class="wait">Продолжают работать</p>':`
+  <h3>Что возразили</h3><dl class="kv">${v.spor.map(([w,t])=>`<dt>${w}</dt><dd>${t}</dd>`).join('')}</dl>
+  <div class="out"><span>Завершил · ${v.at} · вывод Советника</span><b>${x.opts[0]}</b><p>${v.why}</p><p>${v.took}</p>${v.no?`<p><strong>Остался при своём:</strong> ${v.no}</p>`:''}</div>`}`;
+ else if(n===5)h=`<div class="out"><span>Решил за мозг · Советник</span><b>${x.opts[0]}</b></div><p class="wait">Почему так, видно на этапе «Подготовка». Настоящее решение за вами.</p>`;
+ else if(n===6)h='<p>Никто: в обучении мозг ничего не исполняет.</p>';
+ else if(n===7){if(!o)h='<h3>Ваше решение</h3><p class="wait">Его ещё нет. Когда решите в обычном месте, оно появится здесь само.</p>';
+  else{const a=v.list.filter(q=>q[1]===o.k).map(q=>q[0]),z=v.list.filter(q=>q[1]!==o.k).map(q=>q[0]);
+   h=`<div class="out"><span>Решил Owner</span><b>${x.opts[o.k]}</b>${o.why?`<p>${o.why}</p>`:''}</div><h3>Кто был ближе к вам</h3>${kv([['Решили так же',a.join(', ')||'никто'],['Решили иначе',z.join(', ')||'никто']])}`}}
+ else{const t=SAID[e][n];h=t?`<h3>Кто думал</h3><ol class="say">${t.map(([w,at,q])=>li('Решил сам',w,at,'',`<p>${q}</p>`,1)).join('')}</ol>`:'<p>Всё сделала программа, думать не пришлось.</p>'}
+ return`<h2>Участники и решения</h2>${n===0?`<dl class="who"><div><dt>От кого поступило</dt><dd>${x.from}</dd></div></dl>`:''}${h}`}
 function card(){const x=E[e],[c,t]=status(e);
  return`<button class="lnk" type="button" data-go="journal">← Журнал вопросов и решений</button>
  <div class="head"><h1>${x.q}</h1><button class="lnk" type="button" data-reset>Пройти сначала</button></div>
@@ -80,7 +68,6 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if('i'in q){sel=+q.i===D[e].p?null:+q.i;render();$(`[data-i="${q.i}"]`).focus()}
  else if('live'in q){sel=null;render()}
  else if('reset'in q){D[e]={p:0};sel=null;render()}
- else if(q.full){shown.add(q.full);render()}
  else if(q.v){const n=cur(),r=m.s[n]||{};sel=n;m.s[n]={...r,v:r.v===q.v?'':q.v};if(q.v==='ok')m.s[n].t='';save();render();if(m.s[n].v==='no')$('#txt').focus()}
  else if(b.id==='pause'){paused=!paused;b.textContent=paused?'Продолжить':'Пауза'}
  else if(b.id==='theme'){const d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;b.textContent=t==='dark'?'Светлый вид':'Тёмный вид'}
