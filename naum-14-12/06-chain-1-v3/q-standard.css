@@ -1,0 +1,114 @@
+/* Quartet 4 · стандарт исполнения нынешнего дизайна (019, вариант 2 по замечаниям Owner 12.12).
+   Не новый дизайн: те же классы страниц (.btn, .pill, таблицы), один размер и цвет на всю систему.
+   Подключается последним (через menu.js), поэтому перекрывает копии этих правил в <style> страниц.
+   Значения — только токены brandbook.css. */
+
+/* ---------- кнопки: один размер, одна форма ---------- */
+.btn { font: var(--q-button); min-height: var(--q-button-h); height: auto; padding: 0 var(--q-button-px);
+  border-radius: var(--q-radius-control); border: 1px solid var(--q-border-strong); background: var(--q-bg-surface);
+  color: var(--q-text-primary); display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  white-space: nowrap; cursor: pointer; text-decoration: none; box-sizing: border-box; }
+.btn:hover { border-color: var(--q-text-secondary); }
+.btn.primary { background: var(--q-accent-primary); border-color: var(--q-accent-primary); color: var(--q-text-on-accent); }
+.btn.primary:hover { background: var(--q-accent-hover); border-color: var(--q-accent-hover); }
+.btn.danger, .btn.del { color: var(--q-status-error-fg); border-color: var(--q-status-error-fg); background: var(--q-bg-surface); }
+.btn[disabled], .btn.disabled { color: var(--q-text-disabled); border-color: var(--q-border-default); background: var(--q-bg-subtle); cursor: not-allowed; }
+/* малая кнопка — в таблицах и строках фильтров всегда одна */
+.btn.sm, .btn.s, td .btn, th .btn { font: 500 13px/18px var(--q-font); min-height: var(--q-button-s-h); padding: 0 var(--q-button-s-px); }
+td .btn + .btn { margin-left: var(--q-space-8); }
+
+/* ---------- метки статуса: один вид, цвет = смысл ---------- */
+.pill { font: var(--q-label); display: inline-flex; align-items: center; gap: 6px; padding: 2px var(--q-space-8);
+  border-radius: 999px; white-space: nowrap; border: 0; background: var(--q-status-not-started-bg); color: var(--q-status-not-started-fg); }
+.pill.idle { background: var(--q-status-not-started-bg); color: var(--q-status-not-started-fg); }
+.pill.run  { background: var(--q-status-in-progress-bg); color: var(--q-status-in-progress-fg); }
+.pill.warn { background: var(--q-status-waiting-bg); color: var(--q-status-waiting-fg); }
+.pill.ok   { background: var(--q-status-done-bg); color: var(--q-status-done-fg); }
+.pill.bad, .pill.err { background: var(--q-status-error-bg); color: var(--q-status-error-fg); }
+.pill.hold { background: transparent; color: var(--q-status-not-started-fg); box-shadow: inset 0 0 0 1px var(--q-border-strong); }
+
+/* ---------- таблицы: основной текст слева и широко, короткое — компактно справа ---------- */
+table { border-collapse: collapse; }
+th { font: var(--q-label); color: var(--q-text-secondary); text-align: left; white-space: nowrap; }
+td, th { padding: var(--q-space-8) 10px; }
+td, .tbl td, .jt td { vertical-align: middle; }
+/* слова не рвутся посреди: перенос только между словами */
+td, th { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+/* короткий столбец (метит design/q-table-fit.js): по содержанию, без переноса */
+.q-fit { white-space: nowrap; width: 1%; }
+/* короткие столбцы (статус, имя, дата, значки, кнопки) — по центру, и заголовок тоже; текстовые — по левому краю (Owner 12.12) */
+th.q-fit, td.q-fit { text-align: center; }
+/* правило страницы (например table.tbl th { text-align:left }) не перебивает стандарт */
+table th.q-fit, table td.q-fit, table.tbl th.q-fit, table.tbl td.q-fit { text-align: center; }
+/* таблица не помещается — заголовки переносятся по словам (q-table-fit.js ставит q-wrap-th) */
+table.q-wrap-th th { white-space: normal; }
+/* и всё ещё не помещается — короткие текстовые столбцы переносят слова (q-fit-wrap) */
+.q-fit.q-fit-wrap, .q-fit.q-fit-wrap .pill { white-space: normal; }
+.q-fit.q-fit-wrap { width: auto; }
+/* короткий столбец: подписи под меткой тоже в одну строку */
+td.q-fit:not(.q-fit-wrap) .meta { white-space: nowrap; }
+/* первый столбец — название записи — всегда слева, даже короткий */
+th.q-fit:first-child, td.q-fit:first-child { text-align: left; }
+table th.q-fit:first-child, table td.q-fit:first-child, table.tbl th.q-fit:first-child, table.tbl td.q-fit:first-child { text-align: left; }
+td.q-fit .ordacts, td.q-fit > .row { justify-content: center; }
+.q-num { text-align: right; font-variant-numeric: tabular-nums; }
+/* главный текстовый столбец получает всё оставшееся место */
+.q-main { width: auto; min-width: 200px; }
+
+/* ---------- подсветка: одно правило на всю систему ---------- */
+tbody tr:hover > td { background: var(--q-bg-page); }
+tr.sel > td, tr.selected > td, tr.active > td, tr[aria-selected="true"] > td { background: var(--q-accent-subtle); }
+tr.wait > td, tr.waiting > td { background: var(--q-status-waiting-surface); }
+:focus-visible { outline: 3px solid var(--q-accent-focus); outline-offset: 1px; }
+
+/* таблицы страниц с классом .tbl/.jt — те же отступы, что у всех */
+.tbl th, .jt th { padding: var(--q-space-12) 10px var(--q-space-8); }
+.tbl td, .jt td { padding: var(--q-space-12) 10px; }
+
+/* ---------- значки действий в таблицах (design/q-icons.js): один размер, один вид ---------- */
+.q-ico, td .btn.q-ico, .btn.sm.q-ico { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; background: var(--q-bg-surface); border: 1px solid; border-radius: var(--q-radius-control); cursor: pointer; height: var(--q-button-s-h); position: relative; overflow: hidden; width: var(--q-button-s-h); min-width: var(--q-button-s-h); min-height: var(--q-button-s-h); padding: 0;
+  border-color: var(--q-border-input); color: var(--q-text-secondary); }
+.q-ico:hover:not([disabled]) { color: var(--q-accent-primary); border-color: var(--q-accent-primary); background: var(--q-accent-subtle); }
+.q-ico.q-ico-danger:hover:not([disabled]) { color: var(--q-status-error-fg); border-color: var(--q-status-error-fg); background: var(--q-status-error-bg); }
+.q-ico[disabled] { color: var(--q-text-disabled); background: transparent; }
+td .q-ico + .q-ico { margin-left: var(--q-space-4); }
+td .q-ico ~ .q-ico { margin-left: var(--q-space-4); }
+/* S-19: рамка значков — --q-border-input (контраст к --q-bg-surface 3,49:1 светлая, 4,44:1 тёмная).
+   --q-border-strong даёт лишь 1,65:1 / 1,71:1 и для рамок элементов не годится. */
+@media (max-width: 760px), (pointer: coarse) {
+  .q-ico, td .btn.q-ico, .btn.sm.q-ico { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+  .q-info { width: 32px; height: 32px; }
+}
+.q-vh { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- смысловые группы (Owner 12.12): тонкая линия между группами, единый отступ, малый заголовок ----------
+   Группа = шаг работы человека. Внутри — компактно; между группами — линия и один отступ. Без рамок вокруг каждой. */
+.q-group { padding: var(--q-space-16) 0; border-top: 1px solid var(--q-border-default); }
+.q-group:first-of-type, h2 + .q-group, .q-group-first { border-top: 0; padding-top: var(--q-space-8); }
+.q-group:last-child { padding-bottom: 0; }
+.q-group > * + * { margin-top: var(--q-space-8); }
+.q-group-h { font: 600 12px/16px var(--q-font); letter-spacing: .04em; text-transform: uppercase;
+  color: var(--q-text-secondary); display: flex; align-items: center; gap: var(--q-space-8); margin-bottom: var(--q-space-8); }
+.q-step { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 999px;
+  background: var(--q-accent-subtle); color: var(--q-accent-primary); font: 600 12px/1 var(--q-font); letter-spacing: 0; }
+/* лёгкая подсветка группы — когда соседние группы похожи по виду (например, категории и инструменты) */
+.q-group-tint { background: var(--q-bg-page); margin: 0 calc(-1 * var(--q-space-16)); padding-left: var(--q-space-16);
+  padding-right: var(--q-space-16); }
+.q-group-tint:last-child { padding-bottom: var(--q-space-16); margin-bottom: calc(-1 * var(--q-space-12));
+  border-radius: 0 0 var(--q-radius-card) var(--q-radius-card); }
+
+/* ---------- состояния кнопок и переключателей (стандарт 1.10) ---------- */
+.btn.active, .btn[aria-pressed="true"], .btn[aria-selected="true"], .chip.active, .chip.on, .tab.active, .tab.on {
+  background: var(--q-accent-subtle); border-color: var(--q-accent-primary); color: var(--q-accent-primary); }
+.btn.busy { pointer-events: none; opacity: .7; }
+
+/* ---------- поля ввода и выбора: одна высота с кнопкой, одна рамка и радиус (стандарт 1.10) ---------- */
+select, input[type="text"], input[type="search"], input[type="url"], input[type="number"], input[type="date"], input:not([type]) {
+  font: var(--q-body); min-height: var(--q-button-h); box-sizing: border-box; padding: 0 10px;
+  border: 1px solid var(--q-border-strong); border-radius: var(--q-radius-control);
+  background-color: var(--q-bg-surface); color: var(--q-text-primary); }
+textarea { font: var(--q-body); box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--q-border-strong);
+  border-radius: var(--q-radius-control); background-color: var(--q-bg-surface); color: var(--q-text-primary); }
+select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--q-accent-focus); outline-offset: 0; border-color: var(--q-accent-primary); }
+td select, td input { min-height: var(--q-button-s-h); }
