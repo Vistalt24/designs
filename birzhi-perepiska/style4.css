@@ -28,3 +28,11 @@
 .plan li.wait{border-color:var(--q-status-waiting-dot)}.plan li.late{border-color:var(--q-status-error-dot);background:var(--q-status-error-bg)}
 .plan small{display:block;font:var(--q-caption);color:var(--q-text-secondary)}
 .badge.s-you{background:var(--q-status-waiting-surface)}
+.hmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.hst{border:1px solid var(--q-border-default);border-radius:8px;padding:8px;background:var(--q-bg-surface)}.hst>b{display:block;font:var(--q-caption);color:var(--q-text-secondary);margin-bottom:6px}
+.hst>div{display:grid;gap:4px}
+.hchip{display:block;padding:5px 8px;border-radius:6px;font:var(--q-caption);color:var(--q-text-primary);text-decoration:none;border:1px solid transparent}
+.hchip b{margin-right:6px}.hchip.s-done{background:var(--q-status-done-bg)}.hchip.s-wait{background:var(--q-status-in-progress-bg)}.hchip.s-err{background:var(--q-status-error-bg)}
+.hchip:hover{border-color:var(--q-accent-primary)}
+.hand td{vertical-align:top}tr.hl td{background:var(--q-accent-subtle)}
+@media(max-width:900px){.hmap{grid-template-columns:1fr 1fr}}
