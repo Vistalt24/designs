@@ -160,7 +160,7 @@ function notes(){const k=where(),r=m.s[k]||{};$('#nt').textContent=k;document.qu
 const side=o=>{const n=$('#sidenav');n&&n.classList.toggle('cds--side-nav--expanded',o);const b=$('#burger');b&&b.setAttribute('aria-expanded',o)};
 function setTheme(t){document.body.classList.toggle('cds--g100',t==='dark');document.body.classList.toggle('cds--white',t!=='dark');document.querySelectorAll('[data-theme-set]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.themeSet===t));try{localStorage.setItem('mkbirzhi-carbon-theme',t)}catch(_){}}
 try{setTheme(localStorage.getItem('mkbirzhi-carbon-theme')||'light')}catch(_){setTheme('light')}
-addEventListener('hashchange',()=>{side(false);route()});
+addEventListener('hashchange',()=>{if(narrow.matches)side(false);route()});
 document.addEventListener('click',ev=>{if(ev.target.closest('button,a,dialog'))return;const t=ev.target.closest('tr[data-row]');if(t)location.hash='c-'+(+t.dataset.row+1);const t4=ev.target.closest('tr[data-row4]');if(t4)location.hash='c-'+(+t4.dataset.row4+1)+'-4';const tc=ev.target.closest('tr[data-rowc]');if(tc)location.hash='c-'+tc.dataset.rowc});
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const q=b.dataset;
  if('e'in q)location.hash='c-'+(+q.e+1);
@@ -186,7 +186,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if(b.matches('.fold')){const c=$('#menu007').classList.toggle('collapsed');b.title=c?'Развернуть меню':'Свернуть меню'}
  else if(b.matches('.cds--side-nav__submenu')){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.parentElement.classList.toggle('cds--side-nav__item--open',o)}
  else if(q.themeSet){setTheme(q.themeSet)}
- else if(b.id==='burger')side(true)
+ else if(b.id==='burger')side($('#burger').getAttribute('aria-expanded')!=='true')
  else if(b.id==='copy')copy()});
 document.addEventListener('change',ev=>{if(ev.target.id==='hsel'){hflt=ev.target.value;render()}});
 document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='miss'){m.miss=t.value;save()}if(t.id==='txt'){const k=where();m.s[k]={...(m.s[k]||{}),t:t.value};save()}});
@@ -195,3 +195,5 @@ function copy(){const a=Object.entries(m.s).filter(([,r])=>r.v||(r.t||'').trim()
  const s='Пометки к макету «Биржи»\n'+a.join('\n'),fail=()=>{const f=$('#fallback');f.hidden=false;f.value=s;f.select();$('#cp').textContent='Скопируйте текст ниже.'};
  navigator.clipboard?navigator.clipboard.writeText(s).then(()=>{$('#cp').textContent='Скопировано. Вставьте в чат.'},fail):fail()}
 $('#miss').value=m.miss;route();
+// ширина (замечание Owner 15.12): на узком окне меню свёрнуто и не закрывает страницу, на широком — открыто
+const narrow=matchMedia('(max-width:66rem)');const fitNav=()=>side(!narrow.matches);narrow.addEventListener('change',fitNav);fitNav();

@@ -15,7 +15,8 @@ body{margin:0;background:var(--cds-background);color:var(--cds-text-primary);fon
 .q-theme .cds--btn{gap:.5rem;padding-inline-end:12px}
 .q-theme .cds--btn .cds--btn__icon{position:static;margin:0}
 
-.q-main{margin-inline-start:16rem;padding:4rem 2rem 3rem;max-width:1600px;box-sizing:border-box}
+/* ширина (замечание Owner 15.12, общее правило Q4): без предела ширины, отступ слева = справа, содержимое тянется */
+.q-main{margin-inline-start:16rem;padding:4rem 2rem 3rem;box-sizing:border-box;min-inline-size:0}
 .q-bar{display:flex;align-items:center;gap:1.5rem;justify-content:flex-end;margin-bottom:.5rem}
 
 /* type: productive set */
@@ -157,7 +158,7 @@ button.cds--link{background:none;border:0;padding:0;cursor:pointer;font:inherit;
 .q-htx{flex:1}
 .q-hmk{display:inline-flex;margin-inline-start:auto}
 .q-htable{margin-top:1.5rem}
-.q-htable-h{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1rem;background:var(--cds-layer-01);border:1px solid var(--cds-border-subtle-01);border-bottom:0}
+.q-htable-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1rem;background:var(--cds-layer-01);border:1px solid var(--cds-border-subtle-01);border-bottom:0}
 .q-hsel{display:flex;align-items:center;gap:.5rem}
 .q-hsel .cds--label{margin:0}
 .q-hand td:first-child{min-inline-size:3rem}
@@ -167,4 +168,7 @@ button.cds--link{background:none;border:0;padding:0;cursor:pointer;font:inherit;
 .q-hjournal{padding:1.25rem 1.5rem 1.5rem}
 @media (max-width:100rem){.q-hrules{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:75rem){.q-hgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:66rem){.q-hrules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:48rem){.q-hgrid,.q-stages .cds--tab--list{grid-template-columns:repeat(2,minmax(0,1fr))}.q-main{padding-inline:1rem}}
+@media (max-width:36rem){.q-hrules,.q-hgrid,.q-stages .cds--tab--list{grid-template-columns:1fr}}
 td.pre{display:table-cell;margin:0}
