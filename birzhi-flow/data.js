@@ -1,5 +1,5 @@
 'use strict';
-// Макет: все состояния — пример, не факт. ok ✅ · part 🟡 · no ❌ · na — (не предусмотрено)
+// Макет: данные вымышленные; состояния повторяют типичные случаи. ok ✅ · part 🟡 · no ❌ · na — (не предусмотрено)
 const EX=['Upwork','Freelancer','Freelancehunt','PeoplePerHour'];
 const ST={ok:['✅','Работает','s-done'],part:['🟡','Частично работает','s-wait'],no:['❌','Не работает','s-err'],na:['—','Не предусмотрено','s-skip'],todo:['·','Ещё не дошло','s-skip']};
 const STAGES=[
@@ -10,26 +10,392 @@ const STAGES=[
  {n:5,t:'Выполнение заказа',stub:true},
  {n:6,t:'Закрытие заказа',stub:true}];
 // Этап 1: Регистрация, Профиль, E-mail, API, Проверка связи
+// Этап 1: Регистрация, Профиль, E-mail, API, Проверка связи — правила 043/1.2
 const CONN_COLS=['Регистрация','Профиль','E-mail','API','Проверка связи'];
-const CONN={Upwork:['ok','part','ok','no','part'],Freelancer:['ok','ok','ok','na','ok'],Freelancehunt:['ok','ok','ok','ok','ok'],PeoplePerHour:['no','no','no','na','no']};
-const CONN_NOTE={Upwork:'API: ключ не выдан; профиль без портфолио',Freelancer:'API у биржи для нас не предусмотрен',Freelancehunt:'Всё работает, проверка связи — сегодня 06:00',PeoplePerHour:'Аккаунт не зарегистрирован'};
-// Этап 2: E-mail, API, Советник, Вручную, Передача в предзаказ
+const CONN={Upwork:['part','no','ok','no','part'],Freelancer:['ok','part','ok','ok','part'],Freelancehunt:['ok','part','na','ok','part'],PeoplePerHour:['no','no','na','na','no']};
+const CONN_NOTE={Upwork:'В карточке нет логина; нет ключа API; аккаунт не проверялся',Freelancer:'Профиль и навыки не заполнены; проверка аккаунта старше суток',Freelancehunt:'Профиль не заполнен; e-mail не подключён',PeoplePerHour:'Нет карточки аккаунта, хотя есть ручная заявка'};
+// Этап 2: за 7 дней (08–15.12)
 const RECV_COLS=['Через e-mail','Через API','Через Советника','Вручную','Передача в предзаказ'];
-const RECV={Upwork:['ok','no','part','ok','ok'],Freelancer:['ok','na','ok','ok','ok'],Freelancehunt:['part','ok','ok','ok','ok'],PeoplePerHour:['no','na','no','ok','part']};
-// Этап 3: заявки. nav — Навигатор, kon — 5 точек Конструктора, b — блоки 1–10
-const KON=['Получена от Навигатора','Исполнитель взял','Работа начата','Цепочка создана','Влияние на цепочку отмечено'];
-const BLK=[[1,'Автоматическая обработка'],[2,'Автоматическая обработка'],[3,'Автоматическая обработка'],[4,'Автоматическая обработка'],[5,'Автоматическая обработка'],[6,'Автоматическая обработка'],
- [7,'Заключение Architect'],[8,'Мнение Советника'],[9,'Мнение Помощника'],[10,'Заключение Советника']];
+const RECV={Upwork:['part','no','ok','ok','part'],Freelancer:['part','no','ok','ok','part'],Freelancehunt:['na','no','na','ok','ok'],PeoplePerHour:['na','na','na','ok','ok']};
+const RECV_NOTE={Upwork:'Из почты пришло служебное письмо — записано как заявка; получение через API не сделано',Freelancer:'Из почты — переписка, не заявка; от Советника — две заявки',Freelancehunt:'Только вручную; API есть, но заявки им не получаем',PeoplePerHour:'Только вручную'};
+const KON=['Получена от Навигатора','Исполнитель','Работа начата','Цепочка создана','Влияние на цепочку'];
+const BLK=[[1,'Что требует заказчик'],[2,'Как мы будем это выполнять'],[3,'Знания и решения'],[4,'Чего не хватает'],[5,'Отклики конкурентов'],[6,'Предварительный план'],
+ [7,'Заключение Architect'],[8,'Анализ Советника'],[9,'Проверка Помощника Советника'],[10,'Окончательное заключение Советника']];
 const REQ=[
- {n:'Н-006',t:'Diagnose Google Traffic and CTR Decline',ex:'Freelancer',src:'Прямой поиск',by:'Советник',at:'15.12.2026, 07:24',auto:true,
-  kon:[['ok','15.12 07:24'],['ok','Стивен'],['ok','15.12 07:28'],['ok','Search Console → сайт → выдача'],['ok','нет: новое звено не нужно']],
-  b:['ok','ok','ok','ok','ok','ok','ok','ok','todo','todo'],now:'Ждёт мнения Помощника (блок 9)'},
- {n:'Н-007',t:'GA4 purchase events missing after checkout update',ex:'Upwork',src:'E-mail',by:'Навигатор',at:'15.12.2026, 08:02',auto:true,
-  kon:[['ok','15.12 08:02'],['ok','Наум'],['todo','—'],['todo','—'],['todo','—']],
-  b:['ok','ok','ok','todo','todo','todo','todo','todo','todo','todo'],now:'Конструктор: работа не начата'},
- {n:'Н-008',t:'Server-side GTM setup for Shopify store',ex:'Freelancehunt',src:'API',by:'Навигатор',at:'14.12.2026, 21:40',auto:true,
-  kon:[['ok','14.12 21:40'],['ok','Стивен'],['ok','14.12 21:55'],['ok','Shopify → GTM → sGTM → GA4'],['part','да: добавлено звено sGTM']],
-  b:['ok','ok','ok','ok','ok','ok','ok','ok','ok','ok'],now:'Все блоки готовы — решение за вами в предзаказе'},
- {n:'Н-009',t:'Fix Google Ads conversion tracking',ex:'PeoplePerHour',src:'Вручную — Owner',by:'Owner',at:'14.12.2026, 18:15',auto:false,
-  kon:[['no','не передана: ждёт Навигатор'],['todo','—'],['todo','—'],['todo','—'],['todo','—']],
-  b:['ok','ok','no','todo','todo','todo','todo','todo','todo','todo'],now:'Сбой: блок 3, автоматическая передача не прошла'}];
+{
+"n": "Н-101",
+"t": "SEO audit: organic traffic dropped",
+"ex": "Freelancer",
+"src": "Советник · прямой поиск",
+"by": "Советник",
+"at": "16.03.2027, 09:12",
+"auto": true,
+"manual": false,
+"junk": false,
+"kon": [
+[
+"ok",
+"16.03 09:12"
+],
+[
+"ok",
+"Architect А"
+],
+[
+"na",
+"не записывается"
+],
+[
+"ok",
+"16.03 09:12 · WordPress → Google Search Console → Screaming Frog → Ahrefs → Google A"
+],
+[
+"ok",
+"нет"
+]
+],
+"b": [
+"ok",
+"ok",
+"todo",
+"ok",
+"todo",
+"ok",
+"ok",
+"todo",
+"todo",
+"todo"
+],
+"now": "Заключение Architect готово; Советник не начинал (блоки 8–10)",
+"exe": "Architect А"
+},
+{
+"n": "Н-102",
+"t": "Re: your message",
+"ex": "Freelancer",
+"src": "E-mail",
+"by": "Навигатор (почта)",
+"at": "15.03.2027, 18:40",
+"auto": true,
+"manual": false,
+"junk": true,
+"kon": [
+[
+"ok",
+"15.03 18:40"
+],
+[
+"ok",
+"Architect Б"
+],
+[
+"todo",
+"—"
+],
+[
+"part",
+"ждёт с 15.03 18:40"
+],
+[
+"todo",
+"—"
+]
+],
+"b": [
+"todo",
+"todo",
+"todo",
+"todo",
+"todo",
+"todo",
+"todo",
+"todo",
+"todo",
+"todo"
+],
+"now": "Не заявка: служебное письмо попало в заявки · цепочку ждёт с 15.03 18:40 (Architect Б)",
+"exe": "Architect Б"
+},
+{
+"n": "Н-103",
+"t": "Account notification",
+"ex": "Upwork",
+"src": "E-mail",
+"by": "Навигатор (почта)",
+"at": "14.03.2027, 11:05",
+"auto": true,
+"manual": false,
+"junk": true,
+"kon": [
+[
+"ok",
+"14.03 11:05"
+],
+[
+"ok",
+"Architect А"
+],
+[
+"todo",
+"—"
+],
+[
+"part",
+"ждёт с 14.03 11:05"
+],
+[
+"todo",
+"—"
+]
+],
+"b": [
+"todo",
+"todo",
+"todo",
+"todo",
+"todo",
+"todo",
+"todo",
+"todo",
+"todo",
+"todo"
+],
+"now": "Не заявка: служебное письмо попало в заявки · цепочку ждёт с 14.03 11:05 (Architect А)",
+"exe": "Architect А"
+},
+{
+"n": "Н-104",
+"t": "GA4 dashboard for online store",
+"ex": "Freelancer",
+"src": "Советник · прямой поиск",
+"by": "Советник",
+"at": "14.03.2027, 08:30",
+"auto": true,
+"manual": false,
+"junk": false,
+"kon": [
+[
+"ok",
+"14.03 08:30"
+],
+[
+"ok",
+"Architect Б"
+],
+[
+"na",
+"не записывается"
+],
+[
+"ok",
+"14.03 08:30 · Магазин → Согласие → Google Tag Manager → Google Analytics 4 → BigQuer"
+],
+[
+"ok",
+"нет"
+]
+],
+"b": [
+"ok",
+"ok",
+"todo",
+"ok",
+"todo",
+"ok",
+"ok",
+"ok",
+"ok",
+"ok"
+],
+"now": "Решение Owner: утверждено 14.03 08:30",
+"exe": "Architect Б"
+},
+{
+"n": "Н-105",
+"t": "Conversion tracking specialist",
+"ex": "Upwork",
+"src": "Советник · прямой поиск",
+"by": "Советник",
+"at": "13.03.2027, 17:20",
+"auto": true,
+"manual": false,
+"junk": false,
+"kon": [
+[
+"ok",
+"13.03 17:20"
+],
+[
+"ok",
+"Architect А"
+],
+[
+"na",
+"не записывается"
+],
+[
+"ok",
+"13.03 17:20 · Google Ads → Переходы → Офферные страницы → CheckoutChamp → Clym → Goo"
+],
+[
+"ok",
+"нет"
+]
+],
+"b": [
+"ok",
+"ok",
+"ok",
+"ok",
+"todo",
+"ok",
+"ok",
+"todo",
+"todo",
+"todo"
+],
+"now": "Заключение Architect готово; Советник не начинал (блоки 8–10)",
+"exe": "Architect А"
+},
+{
+"n": "Б-201",
+"t": "Consent banner + Consent Mode v2",
+"ex": "PeoplePerHour",
+"src": "Вручную — Owner",
+"by": "Owner",
+"at": "12.03.2027, 10:00",
+"auto": true,
+"manual": true,
+"junk": false,
+"kon": [
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+]
+],
+"b": [
+"ok",
+"todo",
+"todo",
+"ok",
+"todo",
+"ok",
+"todo",
+"ok",
+"ok",
+"todo"
+],
+"now": "Решение Owner: утверждено 12.03 10:00",
+"exe": "Architect Б"
+},
+{
+"n": "Б-202",
+"t": "Настройка GTM и GA4",
+"ex": "Freelancehunt",
+"src": "Вручную — Owner",
+"by": "Owner",
+"at": "11.03.2027, 15:45",
+"auto": true,
+"manual": true,
+"junk": false,
+"kon": [
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+]
+],
+"b": [
+"ok",
+"todo",
+"todo",
+"ok",
+"todo",
+"ok",
+"ok",
+"todo",
+"todo",
+"todo"
+],
+"now": "Заключение Architect готово; Советник не начинал (блоки 8–10)",
+"exe": "Architect А"
+},
+{
+"n": "Б-203",
+"t": "Исправить ошибки индексации",
+"ex": "Freelancehunt",
+"src": "Вручную — Owner",
+"by": "Owner",
+"at": "10.03.2027, 12:10",
+"auto": true,
+"manual": true,
+"junk": false,
+"kon": [
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+],
+[
+"na",
+"не нужен: заявка добавлена вручную"
+]
+],
+"b": [
+"todo",
+"todo",
+"todo",
+"ok",
+"ok",
+"ok",
+"ok",
+"todo",
+"todo",
+"todo"
+],
+"now": "Заключение Architect готово; Советник не начинал (блоки 8–10)",
+"exe": "Architect Б"
+}
+];

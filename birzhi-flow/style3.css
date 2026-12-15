@@ -22,3 +22,7 @@
 .three{grid-template-columns:minmax(220px,2fr) minmax(0,4fr) minmax(300px,3fr)}
 @media(max-width:1240px){.stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.stages{grid-template-columns:1fr 1fr}.seg button{min-height:44px}}
+
+.seg2{display:flex;gap:8px;flex-wrap:wrap}.seg2 button{border:1px solid var(--q-border-default);background:var(--q-bg-surface);border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--q-accent-subtle);border-color:var(--q-accent-primary);color:var(--q-accent-primary);font-weight:600}
+.jt tr.attn td:first-child{box-shadow:inset 3px 0 0 var(--q-status-error-fg)}
