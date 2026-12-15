@@ -1,0 +1,124 @@
+'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='mkbirzhi1';let m={s:{},miss:''};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.s)m=x}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(m))}catch(_){}};
+let page='j',stage=3,e=0,cs=3,part=0,empty=false,flt='all',lflt='all',pv=false;
+const L4=r=>LET[r.n]||{st:'none',steps:[],th:[],note:'Повода для письма нет.'};
+const OPEN=['draft','exec','late','owner'];
+const lb=k=>{const[i,l,c]=LST[empty?'none':k];return`<span class="lbadge ${c}">${i} ${l}</span>`};
+const att=r=>r.junk||r.kon.some(k=>k[0]==='no'||(k[0]==='part'&&k[1].startsWith('ждёт')))||r.b.includes('no');
+const waitsOwner=r=>r.b.every(v=>v==='ok')&&!/^Решение Owner/.test(r.now);
+const st=k=>ST[empty&&k!=='na'?'todo':k]||ST.todo;
+const cell=(k,title)=>{const[i,l,c]=st(k);return`<span class="badge ${c} mk" title="${esc((title?title+': ':'')+l)}" aria-label="${esc((title?title+': ':'')+l)}">${i}</span>`};
+const legend=()=>`<p class="legend">${['ok','part','no','na'].map(k=>`<span>${ST[k][0]} ${ST[k][1]}</span>`).join('')}</p>`;
+// сводка этапа для переключателя
+function stageSum(n){if(empty)return'—';
+ if(n===1){const ok=EX.filter(x=>CONN[x].every(v=>v==='ok'||v==='na')).length;return`${ok} из ${EX.length} готовы`}
+ if(n===2){const ok=EX.filter(x=>RECV[x][4]==='ok').length;return`${ok} из ${EX.length} передают`}
+ if(n===3){const you=REQ.filter(waitsOwner).length,bad=REQ.filter(att).length;return`${REQ.length} заявок · ${bad} требуют внимания${you?' · '+you+' ждут вас':''}`}
+ if(n===4){const L=REQ.map(L4),o=L.filter(x=>OPEN.includes(x.st)).length,late=L.filter(x=>x.st==='late').length,you=L.filter(x=>x.st==='owner').length;return`${o} писем ждут · ${late} просрочено${you?' · '+you+' ждёт вас':''}`}
+ return'заглушка'}
+const switcher=()=>`<nav class="stages" aria-label="Этапы">${STAGES.map(s=>`<button type="button" data-stage="${s.n}" aria-pressed="${s.n===stage}" class="${s.stub?'stub':''}"><b>${s.n}. ${s.t}</b><small>${stageSum(s.n)}</small></button>`).join('')}</nav>`;
+const subs=s=>`<p class="subs">${s.sub.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`;
+function exTable(cols,data,note){return`<div class="jscroll"><table class="jt bt"><thead><tr><th>Биржа</th>${cols.map(c=>`<th class="c">${c}</th>`).join('')}${note?'<th>Что не так</th>':''}</tr></thead><tbody>${EX.map(x=>`<tr><td><b>${x}</b></td>${data[x].map((v,i)=>`<td class="c">${cell(v,x+' · '+cols[i])}</td>`).join('')}${note?`<td class="pre">${empty?'—':esc(note[x])}</td>`:''}</tr>`).join('')}</tbody></table></div>`}
+const stub=s=>`<div class="stubbox"><b>${s.n}. ${s.t}</b><p>Этап-заглушка: содержание Owner обдумает и даст позже.</p></div>`;
+const blocks=r=>`<span class="blk">${BLK.slice(0,6).map((b,i)=>`<i class="${st(r.b[i])[2]}" title="Блок ${b[0]} · ${b[1]}: ${st(r.b[i])[1]}">${b[0]}</i>`).join('')}</span>`;
+const konDots=r=>`<span class="blk">${KON.map((k,i)=>`<i class="${st(r.kon[i][0])[2]}" title="${k}: ${st(r.kon[i][0])[1]}">${i+1}</i>`).join('')}</span>`;
+function reqTable(){const L=REQ.map((r,i)=>[r,i]).filter(([r])=>flt==='all'||(flt==='att'?att(r):waitsOwner(r)));
+ const chip=(k,t,c)=>`<button type="button" data-flt="${k}" aria-pressed="${flt===k}">${t} <b>${c}</b></button>`;
+ return`<div class="filters seg2">${chip('all','Все',REQ.length)}${chip('att','Требуют внимания',REQ.filter(att).length)}${chip('you','Ждут вашего решения',REQ.filter(waitsOwner).length)}</div><div class="jscroll"><table class="jt bt"><thead><tr><th>Заявка</th><th>Биржа · источник</th><th>Навигатор</th><th>Конструктор<br><small>5 точек</small></th><th>Блоки 1–6</th>${BLK.slice(6).map(b=>`<th class="c">${b[0]}<br><small>${b[1]}</small></th>`).join('')}<th>Где сейчас</th></tr></thead><tbody>
+ ${L.length?'':'<tr><td colspan="11" class="wait">Таких заявок нет.</td></tr>'}${L.map(([r,i])=>`<tr data-row="${i}" class="${att(r)&&!empty?'attn':''}"><td><button class="lnk" type="button" data-e="${i}">${r.n}</button><span class="pre">${esc(r.t)}</span></td>
+ <td>${r.ex}<span class="pre">${r.src}</span></td>
+ <td>${empty?'—':r.manual?`<span class="pre">Навигатор не участвует: добавлена вручную, ${r.at}</span>`:`${r.by}<span class="pre">${r.at}</span><span class="pre">${r.auto?'передана в Конструктор сама':'<span class="err">не передана сама</span>'}</span>`}</td>
+ <td>${konDots(r)}</td><td>${blocks(r)}</td>
+ ${r.b.slice(6).map((v,k)=>`<td class="c">${cell(v,BLK[6+k][1])}</td>`).join('')}
+ <td class="jact">${empty?'—':esc(r.now)}</td></tr>`).join('')}</tbody></table></div>
+ <p class="hint">Вся строка открывает карточку заявки. Решение здесь не принимается — только в самом предзаказе.</p>`}
+function letTable(){const all=REQ.map((r,i)=>[r,i,L4(r)]);
+ const pick={all:()=>true,late:x=>x[2].st==='late',you:x=>x[2].st==='owner',exec:x=>['draft','exec'].includes(x[2].st)};
+ const L=all.filter(pick[lflt]),chip=(k,t)=>`<button type="button" data-lflt="${k}" aria-pressed="${lflt===k}">${t} <b>${all.filter(pick[k]).length}</b></button>`;
+ return`<div class="rules">${RULES.map(([h,t])=>`<div><b>${h}</b><p>${t}</p></div>`).join('')}</div>
+ <div class="filters seg2">${chip('all','Все')}${chip('late','Срок прошёл')}${chip('you','Ждут вашей отправки')}${chip('exec','У исполнителей')}</div>
+ <div class="jscroll"><table class="jt bt"><thead><tr><th>Заявка</th><th>Повод</th><th>Кто готовит</th><th>Ждёт с</th><th>Срок</th><th>Письмо</th><th class="c">Сообщений</th></tr></thead><tbody>
+ ${L.map(([r,i,l])=>`<tr data-row4="${i}" class="${l.st==='late'&&!empty?'attn':''}"><td><button class="lnk" type="button" data-e4="${i}">${r.n}</button><span class="pre">${esc(r.t)}</span></td>
+ <td>${empty||!l.why?'—':esc(WHY[l.why])}</td><td>${empty?'—':esc(l.exe||'—')}</td><td>${empty?'—':l.since||'—'}</td><td>${empty?'—':l.due||'—'}</td>
+ <td>${lb(l.st)}${l.st==='late'&&!empty?`<span class="pre err">${esc(l.esc)}</span>`:''}</td><td class="c">${empty?'—':l.th.filter(m=>m[0]!=='draft').length}</td></tr>`).join('')}</tbody></table></div>
+ <p class="hint">Вся строка открывает переписку в карточке заявки. Отправляет письма только Owner; черновик и правки — исполнитель предзаказа.</p>`}
+function journal(){const s=STAGES[stage-1];let body;
+ if(s.stub)body=stub(s);
+ else if(stage===1)body=exTable(CONN_COLS,CONN,CONN_NOTE)+`<p class="hint">1.3 Уведомления о новых заказах по направлениям — в Quartet 4 пока не отслеживаются.</p>`+legend();
+ else if(stage===2)body=exTable(RECV_COLS,RECV,RECV_NOTE)+`<p class="hint">2.5–2.6: каждая заявка регистрируется в едином реестре и проверяется на дубли до передачи. Дубль не создаёт новой строки в «Предзаказе».</p>`+legend();
+ else if(stage===4)body=letTable();
+ else body=reqTable()+legend();
+ return`<div class="head"><h1>Управление заказами</h1></div>${switcher()}<section class="jp"><h2>${s.n}. ${s.t}</h2>${s.sub?subs(s):''}${body}</section>`}
+// ---- карточка заявки
+function cardStageState(r,n){if(n===1)return CONN[r.ex].includes('no')?'part':'ok';if(n===2)return r.junk?'no':r.auto?'ok':'no';if(n===3)return /^Решение Owner/.test(r.now)?'ok':waitsOwner(r)?'you':'now';
+ if(n===4){const k=L4(r).st;return k==='done'?'ok':k==='owner'?'you4':k==='late'?'no':k==='none'?'stub':'now'}return'stub'}
+function chain(r){return`<div id="chain">${STAGES.map(s=>{const k=cardStageState(r,s.n),cls=k==='ok'?'past':k==='stub'?'':k==='you'||k==='you4'?'you':k==='no'?'now err':'now';
+ const sm=k==='you4'?'ждёт вашей отправки':k==='no'&&s.n===4?'срок письма прошёл':k==='stub'&&s.n===4?'повода нет':k==='ok'&&s.n===4?'закрыто ответом':k==='now'&&s.n===4?'письмо готовится':k==='ok'?'пройден':k==='part'?'пройден, есть замечания':k==='no'?'сбой':k==='you'?'ждёт вас в предзаказе':k==='now'?'идёт сейчас':'заглушка';
+ return`<button type="button" class="${cls}" data-cs="${s.n}" ${s.n===cs?'aria-current="true"':''}><i>${k==='ok'?'✓':s.n}</i><b>${s.t}</b><small>${empty?'—':sm}</small></button>`}).join('')}</div>`}
+function mid4(r){const l=L4(r),s=STAGES[3];
+ if(empty)return`<h3>4. Переписка · ${r.n}</h3>${subs(s)}<p class="wait">—</p>`;
+ const task=l.st==='none'?`<p class="hint">${esc(l.note)}</p>`:`<div class="task ${l.st==='late'?'late':l.st==='owner'?'you':''}"><div class="row2"><b>Нужно письмо</b>${lb(l.st)}</div>
+ <dl class="kv"><dt>Повод</dt><dd>${esc(WHY[l.why]||'—')}</dd><dt>Кто готовит</dt><dd>${esc(l.exe)} · уведомлён в очереди заданий</dd><dt>Ждёт с</dt><dd>${l.since}</dd><dt>Срок</dt><dd>${l.due}</dd></dl>
+ <ol class="steps">${l.steps.map(([k,t,w])=>`<li class="${k}"><b>${t}</b>${esc(w)}</li>`).join('')}</ol>
+ ${l.esc&&l.st==='late'?`<p class="esc">${esc(l.esc)}</p>`:''}${l.next?`<p class="hint">${esc(l.next)}</p>`:''}
+ <div class="row2">${l.st==='owner'?'<button class="btn primary" type="button" data-send>Отправить заказчику</button><button class="btn" type="button" data-fix>Вернуть исполнителю</button>':OPEN.includes(l.st)?'<button class="btn" type="button" data-fix>Открыть черновик</button>':''}</div></div>`;
+ const th=l.th.length?`<p class="wait">Вся переписка с заказчиком — от первого отклика до закрытия</p><div class="thread">${l.th.map(([k,w,t,x])=>`<div class="msg ${k}"><small>${esc(w)} · ${t}${k==='draft'?' · не отправлено':''}</small>${esc(x)}</div>`).join('')}</div>`:'<p class="wait">Переписки ещё нет.</p>';
+ const p=`<p><button class="lnk" type="button" data-pv>${pv?'Скрыть':'Показать'}, как это видно в предзаказе</button></p>${pv?`<div class="pv"><b>Предзаказ ${r.n} · вкладки «Переписка» больше нет</b>${OPEN.includes(l.st)?`<div class="bn">По заявке ждёт письмо от ${esc(l.exe)} — срок ${l.due}. <a href="#c-${e+1}-4">Перейти в «Управление заказами»</a></div>`:''}<p class="hint">Переписка — только для чтения (тот же источник, без копии):</p><div class="thread ro">${l.th.filter(m=>m[0]!=='draft').map(([k,w,t,x])=>`<div class="msg ${k}"><small>${esc(w)} · ${t}</small>${esc(x)}</div>`).join('')||'<p class="wait">Переписки ещё нет.</p>'}</div></div>`:''}`;
+ return`<h3>4. Переписка · ${r.n}</h3>${task}${th}${p}`}
+function mid(r){const s=STAGES[cs-1];if(cs===4)return mid4(r);if(s.stub)return stub(s);
+ if(cs===1)return`<h3>1. Подключение · ${r.ex}</h3>${subs(s)}<dl class="kv">${CONN_COLS.map((c,i)=>`<dt>${c}</dt><dd>${cell(CONN[r.ex][i])} ${st(CONN[r.ex][i])[1]}</dd>`).join('')}<dt>Что не так</dt><dd>${empty?'—':esc(CONN_NOTE[r.ex])}</dd></dl>`;
+ if(cs===2)return`<h3>2. Получение · ${r.n}</h3>${subs(s)}${r.junk&&!empty?'<p class="state err">Это не заявка: служебное письмо биржи записано как заявка. Его надо убрать из потока, а фильтр почты — поправить.</p>':''}<dl class="kv"><dt>Канал</dt><dd>${r.src}</dd><dt>Кто обработал</dt><dd>${empty?'—':r.by}</dd><dt>Поступила</dt><dd>${empty?'—':r.at}</dd><dt>Единый реестр</dt><dd>${cell(empty?'todo':'ok')} записана как ${r.n}</dd><dt>Проверка на дубли</dt><dd>${cell(empty?'todo':'ok')} дубликатов нет</dd><dt>Передача в «Предзаказ»</dt><dd>${cell(r.auto?'ok':'no')} ${r.auto?'автоматически':'не прошла — ждёт Навигатор'}</dd></dl>`;
+ const parts=['3.1 Навигатор','3.2 Конструктор','3.3 Блоки предзаказа'];
+ const sw=`<nav class="seg" aria-label="Части предзаказа">${parts.map((p,i)=>`<button type="button" data-part="${i}" aria-pressed="${i===part}">${p}</button>`).join('')}</nav>`;
+ let b;
+ if(part===0&&r.manual)b=`<p class="hint">Заявка добавлена вручную (Owner, ${r.at}) — Навигатор и Конструктор её не проходят.</p>`;
+ else if(part===0)b=`<dl class="kv"><dt>Заявка</dt><dd>${r.n} · ${esc(r.t)}</dd><dt>Источник поступления</dt><dd>${r.ex} · ${r.src}</dd><dt>Кто обработал</dt><dd>${empty?'—':r.by}</dd><dt>Дата и время прохождения</dt><dd>${empty?'—':r.at}</dd><dt>Передана в Конструктор сама</dt><dd>${cell(r.auto?'ok':'no')} ${r.auto?'да':'нет'}</dd></dl>`;
+ else if(part===1)b=`<p class="hint">Пять контрольных точек. Содержание Конструктора — в самом Конструкторе.</p><ol class="say">${KON.map((k,i)=>`<li class="${r.kon[i][0]==='ok'&&!empty?'end':''}"><span>${i+1}. ${k}</span><p>${cell(r.kon[i][0])} ${empty?'—':esc(r.kon[i][1])}</p></li>`).join('')}</ol>`;
+ else b=`<p class="hint">Блоки 1–6 — автоматическая обработка, только отметка прохождения.</p><p class="seq">${BLK.map((x,i)=>`<span class="${st(r.b[i])[2]}">${x[0]} ${st(r.b[i])[0]}</span>`).join('')}</p>`;
+ return`<h3>3. Предзаказ · ${r.n}</h3>${sw}${b}`}
+function right(r){const ready=r.b.every(v=>v==='ok')&&!empty;
+ return`<h3>Мнения и заключения</h3><div class="who">${BLK.slice(6).map((b,k)=>{const v=r.b[6+k];return`<div class="rb"><span>Блок ${b[0]}</span><b>${b[1]}</b><p>${cell(v)} ${st(v)[1]==='Работает'?'Готово':st(v)[1]==='Ещё не дошло'?'Ещё не готово':st(v)[1]}</p>${v==='ok'&&!empty&&k>0?`<button class="lnk" type="button" data-read="${k}">Прочитать</button>`:''}</div>`}).join('')}</div>
+ <div class="act"><p class="${ready?'':'wait'}">${ready?'Все блоки готовы. Решение — в самом предзаказе, после чтения материалов.':'Решение Owner здесь не принимается.'}</p><button class="btn ${ready?'primary':''}" type="button" data-open>Открыть предзаказ ${r.n}</button></div>`}
+function card(){const r=REQ[e];return`<p><button class="lnk" type="button" data-go="j">← Журнал</button></p><div class="head"><h1>${r.n} · ${esc(r.t)}</h1></div>
+ <div class="state ${att(r)?'err':waitsOwner(r)?'you':''}">${empty?'—':esc(r.now)}</div>
+ <div class="three"><section class="col">${chain(r)}</section><section class="col">${mid(r)}</section><section class="col people">${right(r)}</section></div>`}
+function render(){$('#app').innerHTML=page==='j'?journal():card();
+ document.querySelectorAll('.top nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.p===page));
+ $('#empty').setAttribute('aria-pressed',empty);$('#empty').textContent=empty?'Показать пример состояний':'Показать пустую структуру';notes()}
+function route(){const h=location.hash.slice(1),c=/^c-(\d)(?:-(\d)(p)?)?$/.exec(h),j=/^j-(\d)$/.exec(h);
+ if(c&&REQ[c[1]-1]){page='c';e=c[1]-1;cs=c[2]?+c[2]:REQ[e].junk?2:3;part=0;pv=!!c[3]}else{page='j';if(j&&+j[1]>=1&&+j[1]<=6)stage=+j[1]}render();scrollTo(0,0)}
+// пометки к макету: по виду страницы
+const where=()=>page==='j'?'Журнал · этап '+stage:'Карточка · этап '+cs+(cs===3?' · '+['3.1','3.2','3.3'][part]:'');
+function notes(){const k=where(),r=m.s[k]||{};$('#nt').textContent=k;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',r.v===b.dataset.v));$('#txt').hidden=!(r.v==='no'||r.t);if(document.activeElement!==$('#txt'))$('#txt').value=r.t||''}
+const side=o=>{$('#menu007').classList.toggle('q4-open',o);$('#burger').setAttribute('aria-expanded',o)};
+addEventListener('hashchange',()=>{side(false);route()});
+document.addEventListener('click',ev=>{if(ev.target.closest('button,a,dialog'))return;const t=ev.target.closest('tr[data-row]');if(t)location.hash='c-'+(+t.dataset.row+1);const t4=ev.target.closest('tr[data-row4]');if(t4)location.hash='c-'+(+t4.dataset.row4+1)+'-4'});
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const q=b.dataset;
+ if('e'in q)location.hash='c-'+(+q.e+1);
+ else if('e4'in q)location.hash='c-'+(+q.e4+1)+'-4';
+ else if(q.lflt){lflt=q.lflt;render()}
+ else if('pv'in q){pv=!pv;render()}
+ else if('send'in q){$('#dlgT').textContent='Отправить заказчику';$('#dlgB').textContent='В рабочей панели письмо уйдёт на биржу, задание «нужно письмо» закроется, в переписке появится отправленное. В макете не отправляется.';$('#dlg').showModal()}
+ else if('fix'in q){$('#dlgT').textContent='Черновик письма';$('#dlgB').textContent='В рабочей панели — редактор черновика: текст на языке заказчика и перевод, правки исполнителя, замечание Owner. В макете — заглушка.';$('#dlg').showModal()}
+ else if(q.go)location.hash=q.go==='j'?'j-'+stage:q.go;
+ else if(q.stage){stage=+q.stage;history.replaceState(null,'','#j-'+stage);render()}
+ else if(q.cs){cs=+q.cs;render()}
+ else if(q.flt){flt=q.flt;render()}
+ else if(q.part){part=+q.part;render()}
+ else if('read'in q){const r=REQ[e],k=+q.read;$('#dlgT').textContent=`${r.n} · блок ${BLK[6+k][0]} · ${BLK[6+k][1]}`;$('#dlg').showModal()}
+ else if('open'in q){$('#dlgT').textContent='Открыть предзаказ';$('#dlgB').textContent='В рабочей панели кнопка откроет сам предзаказ: там материалы и решение Owner. В макете не открывается.';$('#dlg').showModal()}
+ else if(b.id==='dlgX'){$('#dlg').close();$('#dlgB').textContent='В рабочей панели здесь будет полный текст. В макете — заглушка.'}
+ else if(b.id==='empty'){empty=!empty;render()}
+ else if(q.v){const k=where(),r=m.s[k]||{};m.s[k]={...r,v:r.v===q.v?'':q.v};if(q.v==='ok')m.s[k].t='';save();notes();if(m.s[k].v==='no')$('#txt').focus()}
+ else if(b.matches('.fold')){const c=$('#menu007').classList.toggle('collapsed');b.title=c?'Развернуть меню':'Свернуть меню'}
+ else if(b.matches('.grp')){const g=b.parentElement,o=g.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+ else if(b.id==='burger')side(true)
+ else if(b.id==='copy')copy()});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='miss'){m.miss=t.value;save()}if(t.id==='txt'){const k=where();m.s[k]={...(m.s[k]||{}),t:t.value};save()}});
+function copy(){const a=Object.entries(m.s).filter(([,r])=>r.v||(r.t||'').trim()).map(([k,r])=>`${k}: ${r.v==='ok'?'верно':'изменить'}${(r.t||'').trim()?' — '+r.t.trim():''}`);
+ if(m.miss.trim())a.push('Не хватает: '+m.miss.trim());if(!a.length){$('#cp').textContent='Пометок пока нет.';return}
+ const s='Пометки к макету «Биржи»\n'+a.join('\n'),fail=()=>{const f=$('#fallback');f.hidden=false;f.value=s;f.select();$('#cp').textContent='Скопируйте текст ниже.'};
+ navigator.clipboard?navigator.clipboard.writeText(s).then(()=>{$('#cp').textContent='Скопировано. Вставьте в чат.'},fail):fail()}
+$('#miss').value=m.miss;route();
