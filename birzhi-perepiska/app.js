@@ -20,7 +20,7 @@ function handoffs(){const seg=`<nav class="seg" aria-label="Вид"><button type
  if(hv==='log')body=`<p class="hint">Пример: каждая передача — три отметки; задержки сами дают напоминание и эскалацию. Новые сверху.</p>${logTable(HLOG,true)}`;
  else body=`${rulesBox(HRULE)}
  <div class="hmap">${HSTAGE.map(([n,a,b])=>`<div class="hst"><b>Этап ${n} · ${STAGES[n-1].t}</b><div>${HAND.filter(h=>hn(h[0])>=hn(a)&&hn(h[0])<=hn(b)).map(h=>`<a href="#hp-${h[0]}" class="hchip ${HST[h[8][0]][2]}" title="${esc(h[1]+' → '+h[2]+': '+h[8][1])}"><b>${h[0]}</b>${esc(h[1])} → ${esc(h[2])}</a>`).join('')}</div></div>`).join('')}</div>
- <p class="hint">Цвет — что есть в Quartet 4 сейчас: ${['ok','part','no'].map(k=>`${HST[k][0]} ${HST[k][1]} ${cnt(k)}`).join(' · ')}. Оценка Стивена по коду на 15.12 — перед заказом сверю каждый переход.</p>
+ <p class="hint">Цвет — что есть в Quartet 4 сейчас: ${['ok','part','no'].map(k=>`${HST[k][0]} ${HST[k][1]} ${cnt(k)}`).join(' · ')}. Проверено Наумом по коду main 97bb8276, 15.12 (пункт 1.7).</p>
  <div class="jscroll"><table class="jt bt hand"><thead><tr><th>№</th><th>Кто заканчивает → кто начинает</th><th>Повод</th><th>Что передаётся само</th><th>Как узнаёт следующий</th><th>Если не начал</th><th>Сейчас в Quartet 4</th></tr></thead><tbody>
  ${HAND.map(h=>`<tr id="hp-${h[0]}"><td><b>${h[0]}</b></td><td><b>${esc(h[3])}</b> → <b>${esc(h[4])}</b></td><td>${esc(h[5])}</td><td>${esc(h[6])}</td>
  <td>Задание в очереди исполнителя<span class="pre">сейчас: ${esc(h[7])}</span></td><td>30 мин — повтор + дежурный · 2 ч — дежурный берёт/переназначает · ещё 2 ч — Owner</td>
