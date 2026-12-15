@@ -5,6 +5,37 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(m))}catch(_){}};
 let page='j',stage=3,e=0,cs=3,part=0,empty=false,flt='all',lflt='all',pv=false;
 const L4=r=>LET[r.n]||{st:'none',steps:[],th:[],note:'Повода для письма нет.'};
 const OPEN=['draft','exec','late','owner'];
+const O5=r=>ORD[r.n],C6=r=>CLS[r.n];
+const ob=(T,k)=>{const[i,l,c]=T[empty?'none':k];return`<span class="lbadge ${c}">${i} ${l}</span>`};
+const IK={ok:['✓','s-done'],wait:['…','s-wait'],late:['⏰','s-err'],todo:['·','s-skip'],you:['➤','s-you']};
+function rulesBox(R){return`<div class="rules">${R.map(([h,t])=>`<div><b>${h}</b><p>${t}</p></div>`).join('')}</div>`}
+function ordTable(){const L=REQ.map((r,i)=>[r,i,O5(r)]).filter(x=>x[2]);
+ return rulesBox(ORULES)+`<div class="jscroll"><table class="jt bt"><thead><tr><th>Заказ</th><th>Сумма</th><th>Начат</th><th>Срок сдачи</th><th>Ведёт</th><th>Шаги</th><th>Сейчас</th><th>Состояние</th></tr></thead><tbody>
+ ${L.map(([r,i,o])=>{const d=o.steps.filter(x=>x[0]==='ok').length;return`<tr data-rowc="${i+1}-5" class="${(o.st==='risk'||o.st==='wait')&&!empty?'attn':''}"><td><button class="lnk" type="button" data-ec="${i+1}-5">${r.n}</button><span class="pre">${esc(r.t)}</span></td>
+ <td>${empty?'—':o.sum}</td><td>${empty?'—':o.start}</td><td>${empty?'—':o.due}</td><td>${empty?'—':o.exe}</td>
+ <td><span class="bar"><i style="width:${empty?0:Math.round(100*d/o.steps.length)}%"></i></span><span class="pre">${empty?'—':d+' из '+o.steps.length}</span></td><td>${empty?'—':esc(o.now)}</td><td>${ob(OST,o.st)}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="hint">Вся строка открывает выполнение в карточке заказа. Заказ появляется здесь сам, когда заказчик согласился (этап 4).</p>`}
+function clsTable(){const L=REQ.map((r,i)=>[r,i,C6(r)]).filter(x=>x[2]);
+ const H=['Принят','Оплата','Отзывы','Доступы','Итоги'];
+ return rulesBox(CRULES)+`<div class="jscroll"><table class="jt bt"><thead><tr><th>Заказ</th><th>Принят заказчиком</th>${H.slice(1).map(h=>`<th class="c">${h}</th>`).join('')}<th>Состояние</th></tr></thead><tbody>
+ ${L.map(([r,i,c])=>`<tr data-rowc="${i+1}-6" class="${c.st==='late'&&!empty?'attn':''}"><td><button class="lnk" type="button" data-ec="${i+1}-6">${r.n}</button><span class="pre">${esc(r.t)}</span></td><td>${empty?'—':c.acc}</td>
+ ${c.items.slice(1).map(x=>{const[g,cl]=IK[empty?'todo':x[0]];return`<td class="c"><span class="badge ${cl}" title="${esc(x[1]+': '+x[4])}">${g}</span></td>`}).join('')}<td>${ob(CST,c.st)}${c.arch&&!empty?`<span class="pre">${c.arch}</span>`:''}</td></tr>`).join('')}</tbody></table></div>
+ <p class="hint">Заказ появляется здесь сам, когда заказчик принял работу. В архив — только когда все пять пунктов закрыты.</p>`}
+function mid5(r){const o=O5(r),s=STAGES[4];if(!o)return`<h3>5. Выполнение · ${r.n}</h3>${subs(s)}<p class="hint">Заказа нет: заказчик ещё не согласился (этап 4). План работ появится сам после согласия.</p>`;
+ if(empty)return`<h3>5. Выполнение · ${r.n}</h3>${subs(s)}<p class="wait">—</p>`;
+ const d=o.steps.filter(x=>x[0]==='ok').length;
+ return`<h3>5. Выполнение · ${r.n}</h3><div class="task ${o.st==='risk'||o.st==='wait'?'late':''}"><div class="row2"><b>Заказ</b>${ob(OST,o.st)}</div>
+ <dl class="kv"><dt>Сумма</dt><dd>${o.sum}</dd><dt>Начат</dt><dd>${o.start}</dd><dt>Срок сдачи</dt><dd>${o.due}</dd><dt>Ведёт</dt><dd>${o.exe}</dd><dt>Сейчас</dt><dd>${esc(o.now)}</dd></dl>
+ ${o.block?`<p class="esc">${esc(o.block)}</p><div class="row2"><a class="btn" href="#c-${e+1}-4">Переписка (этап 4)</a></div>`:''}</div>
+ <p class="wait">План работ — ${d} из ${o.steps.length} шагов · из предварительного плана (блок 6)</p>
+ <ol class="plan">${o.steps.map(([k,t,w,dl,c],j)=>`<li class="${k}"><span class="badge ${IK[k][1]}">${k==='ok'?'✓':j+1}</span><div><b>${esc(t)}</b><small>${w} · срок ${dl} · ${esc(c)}</small></div></li>`).join('')}</ol>
+ ${o.st==='given'?`<p class="hint">Сдано → этап 6 «Закрытие заказа».</p>`:''}`}
+function mid6(r){const c=C6(r),s=STAGES[5];if(!c)return`<h3>6. Закрытие · ${r.n}</h3>${subs(s)}<p class="hint">Заказ ещё не сдан — закрытие начнётся само, когда заказчик примет работу.</p>`;
+ if(empty)return`<h3>6. Закрытие · ${r.n}</h3>${subs(s)}<p class="wait">—</p>`;
+ return`<h3>6. Закрытие · ${r.n}</h3><div class="task ${c.st==='late'?'late':''}"><div class="row2"><b>Закрытие заказа</b>${ob(CST,c.st)}</div>
+ <ol class="plan">${c.items.map(([k,t,w,dl,n])=>`<li class="${k}"><span class="badge ${IK[k][1]}">${IK[k][0]}</span><div><b>${esc(t)}</b><small>${w} · ${dl} · ${esc(n)}</small></div></li>`).join('')}</ol>
+ ${c.st==='late'?'<div class="row2"><button class="btn primary" type="button" data-send>Отправить наш отзыв</button></div>':''}</div>
+ <p class="wait">Итог заказа: план и факт</p><dl class="kv">${c.fact.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${c.arch?`<p class="hint">${c.arch}. Все материалы и переписка остаются в карточке.</p>`:''}`}
 const lb=k=>{const[i,l,c]=LST[empty?'none':k];return`<span class="lbadge ${c}">${i} ${l}</span>`};
 const att=r=>r.junk||r.kon.some(k=>k[0]==='no'||(k[0]==='part'&&k[1].startsWith('ждёт')))||r.b.includes('no');
 const waitsOwner=r=>r.b.every(v=>v==='ok')&&!/^Решение Owner/.test(r.now);
@@ -17,6 +48,8 @@ function stageSum(n){if(empty)return'—';
  if(n===2){const ok=EX.filter(x=>RECV[x][4]==='ok').length;return`${ok} из ${EX.length} передают`}
  if(n===3){const you=REQ.filter(waitsOwner).length,bad=REQ.filter(att).length;return`${REQ.length} заявок · ${bad} требуют внимания${you?' · '+you+' ждут вас':''}`}
  if(n===4){const L=REQ.map(L4),o=L.filter(x=>OPEN.includes(x.st)).length,late=L.filter(x=>x.st==='late').length,you=L.filter(x=>x.st==='owner').length;return`${o} писем ждут · ${late} просрочено${you?' · '+you+' ждёт вас':''}`}
+ if(n===5){const L=REQ.map(O5).filter(Boolean),w=L.filter(o=>o.st!=='given').length,rk=L.filter(o=>o.st==='risk'||o.st==='wait').length;return`${w} в работе · ${rk} требуют внимания`}
+ if(n===6){const L=REQ.map(C6).filter(Boolean),o=L.filter(c=>c.st!=='done').length,lt=L.filter(c=>c.st==='late').length,d=L.filter(c=>c.st==='done').length;return`${o} закрывается · ${lt} просрочено · ${d} в архиве`}
  return'заглушка'}
 const switcher=()=>`<nav class="stages" aria-label="Этапы">${STAGES.map(s=>`<button type="button" data-stage="${s.n}" aria-pressed="${s.n===stage}" class="${s.stub?'stub':''}"><b>${s.n}. ${s.t}</b><small>${stageSum(s.n)}</small></button>`).join('')}</nav>`;
 const subs=s=>`<p class="subs">${s.sub.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`;
@@ -49,14 +82,18 @@ function journal(){const s=STAGES[stage-1];let body;
  else if(stage===1)body=exTable(CONN_COLS,CONN,CONN_NOTE)+`<p class="hint">1.3 Уведомления о новых заказах по направлениям — в Quartet 4 пока не отслеживаются.</p>`+legend();
  else if(stage===2)body=exTable(RECV_COLS,RECV,RECV_NOTE)+`<p class="hint">2.5–2.6: каждая заявка регистрируется в едином реестре и проверяется на дубли до передачи. Дубль не создаёт новой строки в «Предзаказе».</p>`+legend();
  else if(stage===4)body=letTable();
+ else if(stage===5)body=ordTable();
+ else if(stage===6)body=clsTable();
  else body=reqTable()+legend();
  return`<div class="head"><h1>Управление заказами</h1></div>${switcher()}<section class="jp"><h2>${s.n}. ${s.t}</h2>${s.sub?subs(s):''}${body}</section>`}
 // ---- карточка заявки
 function cardStageState(r,n){if(n===1)return CONN[r.ex].includes('no')?'part':'ok';if(n===2)return r.junk?'no':r.auto?'ok':'no';if(n===3)return /^Решение Owner/.test(r.now)?'ok':waitsOwner(r)?'you':'now';
+ if(n===5){const o=O5(r);return !o?'stub':o.st==='given'?'ok':o.st==='risk'||o.st==='wait'?'no':'now'}
+ if(n===6){const c=C6(r);return !c?'stub':c.st==='done'?'ok':c.st==='late'?'no':'now'}
  if(n===4){const k=L4(r).st;return k==='done'?'ok':k==='owner'?'you4':k==='late'?'no':k==='none'?'stub':'now'}return'stub'}
 function chain(r){return`<div id="chain">${STAGES.map(s=>{const k=cardStageState(r,s.n),cls=k==='ok'?'past':k==='stub'?'':k==='you'||k==='you4'?'you':k==='no'?'now err':'now';
  const sm=k==='you4'?'ждёт вашей отправки':k==='no'&&s.n===4?'срок письма прошёл':k==='stub'&&s.n===4?'повода нет':k==='ok'&&s.n===4?'закрыто ответом':k==='now'&&s.n===4?'письмо готовится':k==='ok'?'пройден':k==='part'?'пройден, есть замечания':k==='no'?'сбой':k==='you'?'ждёт вас в предзаказе':k==='now'?'идёт сейчас':'заглушка';
- return`<button type="button" class="${cls}" data-cs="${s.n}" ${s.n===cs?'aria-current="true"':''}><i>${k==='ok'?'✓':s.n}</i><b>${s.t}</b><small>${empty?'—':sm}</small></button>`}).join('')}</div>`}
+ return`<button type="button" class="${cls}" data-cs="${s.n}" ${s.n===cs?'aria-current="true"':''}><i>${k==='ok'?'✓':s.n}</i><b>${s.t}</b><small>${empty?'—':s.n===5?(O5(r)?OST[O5(r).st][1]:'заказа нет'):s.n===6?(C6(r)?CST[C6(r).st][1]:'ещё не сдан'):sm}</small></button>`}).join('')}</div>`}
 function mid4(r){const l=L4(r),s=STAGES[3];
  if(empty)return`<h3>4. Переписка · ${r.n}</h3>${subs(s)}<p class="wait">—</p>`;
  const task=l.st==='none'?`<p class="hint">${esc(l.note)}</p>`:`<div class="task ${l.st==='late'?'late':l.st==='owner'?'you':''}"><div class="row2"><b>Нужно письмо</b>${lb(l.st)}</div>
@@ -67,7 +104,7 @@ function mid4(r){const l=L4(r),s=STAGES[3];
  const th=l.th.length?`<p class="wait">Вся переписка с заказчиком — от первого отклика до закрытия</p><div class="thread">${l.th.map(([k,w,t,x])=>`<div class="msg ${k}"><small>${esc(w)} · ${t}${k==='draft'?' · не отправлено':''}</small>${esc(x)}</div>`).join('')}</div>`:'<p class="wait">Переписки ещё нет.</p>';
  const p=`<p><button class="lnk" type="button" data-pv>${pv?'Скрыть':'Показать'}, как это видно в предзаказе</button></p>${pv?`<div class="pv"><b>Предзаказ ${r.n} · вкладки «Переписка» больше нет</b>${OPEN.includes(l.st)?`<div class="bn">По заявке ждёт письмо от ${esc(l.exe)} — срок ${l.due}. <a href="#c-${e+1}-4">Перейти в «Управление заказами»</a></div>`:''}<p class="hint">Переписка — только для чтения (тот же источник, без копии):</p><div class="thread ro">${l.th.filter(m=>m[0]!=='draft').map(([k,w,t,x])=>`<div class="msg ${k}"><small>${esc(w)} · ${t}</small>${esc(x)}</div>`).join('')||'<p class="wait">Переписки ещё нет.</p>'}</div></div>`:''}`;
  return`<h3>4. Переписка · ${r.n}</h3>${task}${th}${p}`}
-function mid(r){const s=STAGES[cs-1];if(cs===4)return mid4(r);if(s.stub)return stub(s);
+function mid(r){const s=STAGES[cs-1];if(cs===4)return mid4(r);if(cs===5)return mid5(r);if(cs===6)return mid6(r);if(s.stub)return stub(s);
  if(cs===1)return`<h3>1. Подключение · ${r.ex}</h3>${subs(s)}<dl class="kv">${CONN_COLS.map((c,i)=>`<dt>${c}</dt><dd>${cell(CONN[r.ex][i])} ${st(CONN[r.ex][i])[1]}</dd>`).join('')}<dt>Что не так</dt><dd>${empty?'—':esc(CONN_NOTE[r.ex])}</dd></dl>`;
  if(cs===2)return`<h3>2. Получение · ${r.n}</h3>${subs(s)}${r.junk&&!empty?'<p class="state err">Это не заявка: служебное письмо биржи записано как заявка. Его надо убрать из потока, а фильтр почты — поправить.</p>':''}<dl class="kv"><dt>Канал</dt><dd>${r.src}</dd><dt>Кто обработал</dt><dd>${empty?'—':r.by}</dd><dt>Поступила</dt><dd>${empty?'—':r.at}</dd><dt>Единый реестр</dt><dd>${cell(empty?'todo':'ok')} записана как ${r.n}</dd><dt>Проверка на дубли</dt><dd>${cell(empty?'todo':'ok')} дубликатов нет</dd><dt>Передача в «Предзаказ»</dt><dd>${cell(r.auto?'ok':'no')} ${r.auto?'автоматически':'не прошла — ждёт Навигатор'}</dd></dl>`;
  const parts=['3.1 Навигатор','3.2 Конструктор','3.3 Блоки предзаказа'];
@@ -87,16 +124,17 @@ function card(){const r=REQ[e];return`<p><button class="lnk" type="button" data-
 function render(){$('#app').innerHTML=page==='j'?journal():card();
  document.querySelectorAll('.top nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.p===page));
  $('#empty').setAttribute('aria-pressed',empty);$('#empty').textContent=empty?'Показать пример состояний':'Показать пустую структуру';notes()}
-function route(){const h=location.hash.slice(1),c=/^c-(\d)(?:-(\d)(p)?)?$/.exec(h),j=/^j-(\d)$/.exec(h);
+function route(){const h=location.hash.slice(1),c=/^c-(\d+)(?:-(\d)(p)?)?$/.exec(h),j=/^j-(\d)$/.exec(h);
  if(c&&REQ[c[1]-1]){page='c';e=c[1]-1;cs=c[2]?+c[2]:REQ[e].junk?2:3;part=0;pv=!!c[3]}else{page='j';if(j&&+j[1]>=1&&+j[1]<=6)stage=+j[1]}render();scrollTo(0,0)}
 // пометки к макету: по виду страницы
 const where=()=>page==='j'?'Журнал · этап '+stage:'Карточка · этап '+cs+(cs===3?' · '+['3.1','3.2','3.3'][part]:'');
 function notes(){const k=where(),r=m.s[k]||{};$('#nt').textContent=k;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',r.v===b.dataset.v));$('#txt').hidden=!(r.v==='no'||r.t);if(document.activeElement!==$('#txt'))$('#txt').value=r.t||''}
 const side=o=>{$('#menu007').classList.toggle('q4-open',o);$('#burger').setAttribute('aria-expanded',o)};
 addEventListener('hashchange',()=>{side(false);route()});
-document.addEventListener('click',ev=>{if(ev.target.closest('button,a,dialog'))return;const t=ev.target.closest('tr[data-row]');if(t)location.hash='c-'+(+t.dataset.row+1);const t4=ev.target.closest('tr[data-row4]');if(t4)location.hash='c-'+(+t4.dataset.row4+1)+'-4'});
+document.addEventListener('click',ev=>{if(ev.target.closest('button,a,dialog'))return;const t=ev.target.closest('tr[data-row]');if(t)location.hash='c-'+(+t.dataset.row+1);const t4=ev.target.closest('tr[data-row4]');if(t4)location.hash='c-'+(+t4.dataset.row4+1)+'-4';const tc=ev.target.closest('tr[data-rowc]');if(tc)location.hash='c-'+tc.dataset.rowc});
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const q=b.dataset;
  if('e'in q)location.hash='c-'+(+q.e+1);
+ else if(q.ec)location.hash='c-'+q.ec;
  else if('e4'in q)location.hash='c-'+(+q.e4+1)+'-4';
  else if(q.lflt){lflt=q.lflt;render()}
  else if('pv'in q){pv=!pv;render()}
