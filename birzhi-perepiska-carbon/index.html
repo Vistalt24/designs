@@ -5,17 +5,17 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Управление заказами · Carbon</title>
 <link rel="stylesheet" href="https://unpkg.com/@carbon/styles@1.121.0/css/styles.min.css">
-<link rel="stylesheet" href="carbon-q.css?v=1">
+<link rel="stylesheet" href="carbon-q.css?v=3">
 </head>
 <body class="cds--white">
-<header class="cds--header" aria-label="Quartet 4">
+<header class="cds--header cds--g100" aria-label="Quartet 4">
 <button class="cds--header__action cds--header__menu-trigger cds--header__menu-toggle q-burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" fill="currentColor"><path d="M16 22H30V24H16z"/><path d="M14 19.4 12.6 18 6 24.6 3.4 22 2 23.4 6 27.4z"/><path d="M16 8H30V10H16z"/><path d="M14 5.4 12.6 4 6 10.6 3.4 8 2 9.4 6 13.4z"/></svg></button>
-<a class="cds--header__name" href="#j-3"><span class="cds--header__name--prefix">Quartet&nbsp;4</span>&nbsp;панель Owner</a>
+<a class="cds--header__name" href="#j-3"><span class="q-mark">Q4</span>Quartet&nbsp;4<span class="q-divider"></span><span class="q-caption">Панель Owner</span></a>
 <nav class="cds--header__nav" aria-label="Вид">
 <ul class="cds--header__menu-bar">
 <li><a class="cds--header__menu-item" href="#j-3" data-p="j"><span class="cds--text-truncate--end">Журнал</span></a></li>
 <li><a class="cds--header__menu-item" href="../birzhi-perepiska/#c-1" data-p="c" title="Пока в прежнем виде"><span class="cds--text-truncate--end">Карточка заявки</span></a></li>
-<li><a class="cds--header__menu-item" href="../birzhi-perepiska/#h" data-p="h" title="Пока в прежнем виде"><span class="cds--text-truncate--end">Передачи</span></a></li>
+<li><a class="cds--header__menu-item" href="#h" data-p="h"><span class="cds--text-truncate--end">Передачи</span></a></li>
 </ul></nav>
 <div class="cds--header__global"><span class="q-mock">Макет в стиле Carbon · данные вымышленные</span></div>
 </header>
@@ -28,7 +28,7 @@
 </nav>
 <div class="q-main">
 <div class="q-bar"><button class="cds--btn cds--btn--ghost cds--btn--sm" id="empty" type="button">Показать пустую структуру</button>
-<a class="cds--link" href="../birzhi-perepiska/#j-3">Прежний вид этой страницы</a></div>
+<a class="cds--link" id="oldview" href="../birzhi-perepiska/#j-3">Прежний вид этой страницы</a></div>
 <main id="app"></main>
 <section class="notes cds--tile" id="notes"><p class="q-notes-t">Пометки к макету</p>
 <div class="row"><b id="nt"></b><button class="cds--btn cds--btn--secondary cds--btn--sm" type="button" data-v="ok">Верно</button><button class="cds--btn cds--btn--tertiary cds--btn--sm" type="button" data-v="no">Изменить</button></div>
@@ -38,5 +38,5 @@
 <textarea id="fallback" class="cds--text-area" hidden readonly aria-label="Текст пометок"></textarea></section>
 </div>
 <dialog id="dlg" class="q-dlg"><h3 id="dlgT"></h3><p id="dlgB">В рабочей панели здесь будет полный текст. В макете — заглушка.</p><button class="cds--btn cds--btn--primary cds--btn--sm" id="dlgX" type="button">Закрыть</button></dialog>
-<script src="data.js?v=5"></script><script src="app.js?v=c1"></script>
+<script src="data.js?v=5"></script><script src="app.js?v=c3"></script>
 </body></html>

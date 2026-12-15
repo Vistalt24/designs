@@ -15,20 +15,25 @@ const HSTAGE=[[2,'П1','П2'],[3,'П3','П8'],[4,'П9','П11'],[5,'П12','П16']
 const hn=x=>+x.slice(1);
 const EVC={'передано':'s-wait','получено':'s-wait','начато':'s-done','напоминание':'s-you','эскалация':'s-err'};
 let hv='map';
+const CHEV="<svg class=\"cds--select__arrow\" focusable=\"false\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" width=\"16\" height=\"16\" fill=\"currentColor\"><path d=\"M16 22 6 12 7.4 10.6 16 19.2 24.6 10.6 26 12z\"/></svg>";
+let hflt='all',hsel=null;
+const HSTI={ok:STI['s-done'],part:STI['s-wait'],no:STI['s-err']},HLBL={ok:'Есть',part:'Частично',no:'Нет'};
+const EVT={'передано':'blue','получено':'cyan','начато':'green','напоминание':'purple','эскалация':'red'};
 function logTable(L,showReq){return`<div class="jscroll cds--data-table-content"><table class="cds--data-table cds--data-table--md jt"><thead><tr><th>Время</th>${showReq?'<th>Заявка</th>':''}<th>Переход</th><th>Событие</th><th>Кто</th><th>Что</th></tr></thead><tbody>
- ${L.map(x=>`<tr><td>${x[0]}</td>${showReq?`<td>${x[1]}</td>`:''}<td>${x[2]} · ${esc(HAND.find(h=>h[0]===x[2])[1])} → ${esc(HAND.find(h=>h[0]===x[2])[2])}</td><td><span class="lbadge ${EVC[x[3]]}">${x[3]}</span></td><td>${esc(x[4])}</td><td class="pre">${esc(x[5])}</td></tr>`).join('')||'<tr><td colspan="6" class="wait">Передач по этой заявке в примере нет.</td></tr>'}</tbody></table></div>`}
-function handoffs(){const seg=`<nav class="seg" aria-label="Вид"><button type="button" data-hv="map" aria-pressed="${hv==='map'}">Карта переходов</button><button type="button" data-hv="log" aria-pressed="${hv==='log'}">Общий журнал передач</button></nav>`;
- const cnt=k=>HAND.filter(h=>h[8][0]===k).length;
- let body;
- if(hv==='log')body=`<p class="hint">Пример: каждая передача — три отметки; задержки сами дают напоминание и эскалацию. Новые сверху.</p>${logTable(HLOG,true)}`;
- else body=`${rulesBox(HRULE)}
- <div class="hmap">${HSTAGE.map(([n,a,b])=>`<div class="hst"><b>Этап ${n} · ${STAGES[n-1].t}</b><div>${HAND.filter(h=>hn(h[0])>=hn(a)&&hn(h[0])<=hn(b)).map(h=>`<a href="#hp-${h[0]}" class="hchip ${HST[h[8][0]][2]}" title="${esc(h[1]+' → '+h[2]+': '+h[8][1])}"><b>${h[0]}</b>${esc(h[1])} → ${esc(h[2])}</a>`).join('')}</div></div>`).join('')}</div>
- <p class="hint">Цвет — что есть в Quartet 4 сейчас: ${['ok','part','no'].map(k=>`${HST[k][0]} ${HST[k][1]} ${cnt(k)}`).join(' · ')}. Проверено Наумом по коду main 97bb8276, 15.12 (пункт 1.7).</p>
- <div class="jscroll"><table class="jt bt hand"><thead><tr><th>№</th><th>Кто заканчивает → кто начинает</th><th>Повод</th><th>Что передаётся само</th><th>Как узнаёт следующий</th><th>Если не начал</th><th>Сейчас в Quartet 4</th></tr></thead><tbody>
- ${HAND.map(h=>`<tr id="hp-${h[0]}"><td><b>${h[0]}</b></td><td><b>${esc(h[3])}</b> → <b>${esc(h[4])}</b></td><td>${esc(h[5])}</td><td>${esc(h[6])}</td>
- <td>Задание в очереди исполнителя<span class="pre">сейчас: ${esc(h[7])}</span></td><td>30 мин — повтор + дежурный · 2 ч — дежурный берёт/переназначает · ещё 2 ч — Owner</td>
- <td><span class="lbadge ${HST[h[8][0]][2]}">${HST[h[8][0]][0]} ${HST[h[8][0]][1]}</span><span class="pre">${esc(h[8][1])}</span></td></tr>`).join('')}</tbody></table></div>`;
- return`<div class="head"><h1>Передачи между звеньями</h1></div><p class="hint">Вся цепочка от биржи до архива: 18 переходов. Ни один не зависит от памяти исполнителя: передачу, уведомление и контроль делает программа, журнал общий.</p>${seg}<section class="jp">${body}</section>`}
+ ${L.map(x=>{const h=HAND.find(h=>h[0]===x[2]);return`<tr><td>${x[0]}</td>${showReq?`<td>${x[1]}</td>`:''}<td><b>${x[2]}</b> · ${esc(h[1])} → ${esc(h[2])}</td><td><span class="cds--tag cds--tag--sm cds--tag--${EVT[x[3]]||'gray'}"><span class="cds--tag__label">${x[3]}</span></span></td><td>${esc(x[4])}</td><td class="pre">${esc(x[5])}</td></tr>`}).join('')||'<tr><td colspan="6" class="wait">Передач по этой заявке в примере нет.</td></tr>'}</tbody></table></div>`}
+function handoffs(){
+ const cnt=k=>HAND.filter(h=>h[8][0]===k).length,show=h=>hflt==='all'||h[8][0]===hflt;
+ const tabs=`<div class="cds--tabs q-htabs"><div class="cds--tab--list" role="tablist" aria-label="Разделы">${[['map','Карта переходов'],['log','Общий журнал передач']].map(([k,t])=>`<button type="button" role="tab" data-hv="${k}" aria-selected="${hv===k}" tabindex="${hv===k?0:-1}" class="cds--tabs__nav-item cds--tabs__nav-link${hv===k?' cds--tabs__nav-item--selected':''}"><div class="cds--tabs__nav-item-label-wrapper"><span class="cds--tabs__nav-item-label">${t}</span></div></button>`).join('')}</div></div>`;
+ const head=`<h1>Управление заказами</h1><p class="q-sub">Вся цепочка от биржи до архива: ${HAND.length} переходов. Ни один не зависит от памяти исполнителя: передачу, уведомление и контроль делает программа, журнал общий.</p>${tabs}`;
+ if(hv==='log')return head+`<section class="q-hjournal cds--tile"><h2>Общий журнал передач</h2><p class="hint">Пример: каждая передача — три отметки (передано → получено → начато); задержки сами дают напоминание и эскалацию. Новые сверху.</p>${logTable(HLOG,true)}</section>`;
+ const legend=`<div class="q-hlegend" role="group" aria-label="Фильтр по состоянию">${[['all','Все',HAND.length],['ok','Есть',cnt('ok')],['part','Частично',cnt('part')],['no','Нет',cnt('no')]].map(([k,t,c])=>`<button type="button" class="q-hleg" data-hflt="${k}" aria-pressed="${hflt===k}">${k==='all'?'':HSTI[k]}${t} <strong>${c}</strong></button>`).join('')}</div>`;
+ const grid=`<div class="q-hgrid">${HSTAGE.map(([n,a,b])=>`<article class="q-hstage"><div class="q-hstage-h"><span>Этап ${n}</span><h3>${STAGES[n-1].t}</h3></div>${HAND.filter(h=>hn(h[0])>=hn(a)&&hn(h[0])<=hn(b)).map(h=>`<button type="button" class="q-hrow${show(h)?'':' dim'}" data-hsel="${h[0]}" aria-current="${hsel===h[0]}" title="${esc(HLBL[h[8][0]]+': '+h[8][1])}"><span class="q-hid">${h[0]}</span><span class="q-htx">${esc(h[1])} → ${esc(h[2])}</span><span class="q-hmk" role="img" aria-label="${HLBL[h[8][0]]}">${HSTI[h[8][0]]}</span></button>`).join('')}</article>`).join('')}</div>`;
+ const rows=HAND.map(h=>`<tr id="hp-${h[0]}" class="${hsel===h[0]?'q-hl':''}"${show(h)?'':' hidden'}><td><b>${h[0]}</b></td><td><b>${esc(h[3])}</b> → <b>${esc(h[4])}</b></td><td>${esc(h[5])}</td><td>${esc(h[6])}</td><td>Задание в очереди исполнителя<span class="pre">сейчас: ${esc(h[7])}</span></td><td>30 мин — повтор + дежурный · 2 ч — дежурный берёт/переназначает · ещё 2 ч — Owner</td><td><span class="q-hstate q-hstate--${h[8][0]}">${HSTI[h[8][0]]}${HLBL[h[8][0]]}</span><span class="pre">${esc(h[8][1])}</span></td></tr>`).join('');
+ const sel=`<div class="cds--select cds--select--inline q-hsel"><label for="hsel" class="cds--label">Показать</label><div class="cds--select-input__wrapper"><select id="hsel" class="cds--select-input">${[['all','Все переходы'],['ok','Есть'],['part','Частично'],['no','Нет']].map(([k,t])=>`<option value="${k}"${hflt===k?' selected':''}>${t}</option>`).join('')}</select>${CHEV}</div></div>`;
+ return head+`<div class="rules q-hrules">${HRULE.map(([t,d])=>`<div class="cds--tile"><b>${t}</b><p>${d}</p></div>`).join('')}</div>
+ <div class="q-hsec"><h2>Карта переходов</h2>${legend}</div>${grid}
+ <p class="hint">Состояние на исходном снимке: проверено Наумом по коду main 97bb8276, 15.12 (пункт 1.7). После выкладки 1.12 и 1.14 (15.12, 20:57 UTC) часть переходов уже работает — данные макета ещё не обновлены.</p>
+ <section class="q-htable"><div class="q-htable-h"><h2>Переходы</h2>${sel}</div><div class="jscroll cds--data-table-content"><table class="cds--data-table cds--data-table--md jt q-hand"><thead><tr><th>№</th><th>Кто заканчивает → кто начинает</th><th>Повод</th><th>Что передаётся само</th><th>Как узнаёт следующий</th><th>Если не начал</th><th>Сейчас в Quartet 4</th></tr></thead><tbody>${rows}</tbody></table></div></section>`}
 function rulesBox(R){return`<div class="rules">${R.map(([h,t])=>`<div class="cds--tile"><b>${h}</b><p>${t}</p></div>`).join('')}</div>`}
 function ordTable(){const L=REQ.map((r,i)=>[r,i,O5(r)]).filter(x=>x[2]);
  return rulesBox(ORULES)+`<div class="jscroll cds--data-table-content"><table class="cds--data-table cds--data-table--md jt"><thead><tr><th>Заказ</th><th>Сумма</th><th>Начат</th><th>Срок сдачи</th><th>Ведёт</th><th>Шаги</th><th>Сейчас</th><th>Состояние</th></tr></thead><tbody>
@@ -143,9 +148,9 @@ function card(){const r=REQ[e];return`<p><button class="lnk cds--link" type="but
  <div class="state ${att(r)?'err':waitsOwner(r)?'you':''}">${empty?'—':esc(r.now)}</div>
  <div class="three"><section class="col">${chain(r)}</section><section class="col">${mid(r)}</section><section class="col people">${right(r)}</section></div>
  <section class="jp"><h2>Передачи по заявке ${r.n}</h2>${logTable(HLOG.filter(x=>x[1]===r.n),false)}<p class="hint"><a href="#h">Все переходы цепочки</a></p></section>`}
-function render(){if(page!=='j'){location.replace('../birzhi-perepiska/'+location.hash);return}$('#app').innerHTML=page==='j'?journal():page==='h'?handoffs():card();
+function render(){if(page==='c'){location.replace('../birzhi-perepiska/'+location.hash);return}$('#app').innerHTML=page==='j'?journal():page==='h'?handoffs():card();
  document.querySelectorAll('.cds--header__menu-item').forEach(a=>{const on=a.dataset.p===page;a.classList.toggle('cds--header__menu-item--current',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- $('#empty').setAttribute('aria-pressed',empty);document.querySelectorAll('.q-ctx').forEach(x=>x.textContent='Журнал · этап '+stage);$('#empty').textContent=empty?'Показать пример состояний':'Показать пустую структуру';notes()}
+ $('#empty').setAttribute('aria-pressed',empty);const ov=$('#oldview');if(ov)ov.href='../birzhi-perepiska/'+(page==='h'?(hv==='log'?'#h-log':'#h'):'#j-'+stage);$('#empty').textContent=empty?'Показать пример состояний':'Показать пустую структуру';notes()}
 function route(){const h=location.hash.slice(1),c=/^c-(\d+)(?:-(\d)(p)?)?$/.exec(h),j=/^j-(\d)$/.exec(h);
  if(h==='h'||h==='h-log'||h.startsWith('hp-')){page='h';hv=h==='h-log'?'log':'map';render();if(h.startsWith('hp-')){const t=document.getElementById(h);t&&t.scrollIntoView();t&&t.classList.add('hl')}return}
  if(c&&REQ[c[1]-1]){page='c';e=c[1]-1;cs=c[2]?+c[2]:REQ[e].junk?2:3;part=0;pv=!!c[3]}else{page='j';if(j&&+j[1]>=1&&+j[1]<=6)stage=+j[1]}render();scrollTo(0,0)}
@@ -163,6 +168,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if(q.ec)location.hash='c-'+q.ec;
  else if('e4'in q)location.hash='c-'+(+q.e4+1)+'-4';
  else if(q.lflt){lflt=q.lflt;render()}
+ else if(q.hflt){hflt=q.hflt;render()}
+ else if(q.hsel){const h=HAND.find(x=>x[0]===q.hsel);if(hflt!=='all'&&h[8][0]!==hflt)hflt='all';hsel=q.hsel;render();const t=document.getElementById('hp-'+hsel);t&&t.scrollIntoView({block:'center'})}
  else if('pv'in q){pv=!pv;render()}
  else if('send'in q){$('#dlgT').textContent='Отправить заказчику';$('#dlgB').textContent='В рабочей панели письмо уйдёт на биржу, задание «нужно письмо» закроется, в переписке появится отправленное. В макете не отправляется.';$('#dlg').showModal()}
  else if('fix'in q){$('#dlgT').textContent='Черновик письма';$('#dlgB').textContent='В рабочей панели — редактор черновика: текст на языке заказчика и перевод, правки исполнителя, замечание Owner. В макете — заглушка.';$('#dlg').showModal()}
@@ -181,6 +188,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if(q.themeSet){setTheme(q.themeSet)}
  else if(b.id==='burger')side(true)
  else if(b.id==='copy')copy()});
+document.addEventListener('change',ev=>{if(ev.target.id==='hsel'){hflt=ev.target.value;render()}});
 document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='miss'){m.miss=t.value;save()}if(t.id==='txt'){const k=where();m.s[k]={...(m.s[k]||{}),t:t.value};save()}});
 function copy(){const a=Object.entries(m.s).filter(([,r])=>r.v||(r.t||'').trim()).map(([k,r])=>`${k}: ${r.v==='ok'?'верно':'изменить'}${(r.t||'').trim()?' — '+r.t.trim():''}`);
  if(m.miss.trim())a.push('Не хватает: '+m.miss.trim());if(!a.length){$('#cp').textContent='Пометок пока нет.';return}
