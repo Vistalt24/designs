@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Предзаказ · журнал заявок — макет</title>
+<meta name="claude:search" content="Визуальный макет страницы «Управление заказами → Предзаказ»: единый журнал заявок из трёх частей. Слева постоянные номер, название, начало и биржа, справа итоговый статус, окончание, продолжительность и действия, в середине столбцы этапа, который выбирается кнопками Навигатор, Конструктор, Экспресс. Данные-образцы, с меню вариантов слева и полями для заметок, светлая и тёмная тема.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Брендбук Quartet 4 (panel/static/brandbook.css), светлая и тёмная тема */
+:root{color-scheme:light;
+--bg:#F4F6F9;--surf:#FFFFFF;--sub:#EEF1F5;--line:#DDE2E9;--strong:#C3CAD5;--input:#808A9A;
+--ink:#111827;--mut:#5B6473;--dis:#9AA3B2;--on:#FFFFFF;
+--acc:#2F5BEA;--acch:#2449C8;--focus:#9DB4F7;--accs:#E8EEFD;
+--ns-f:#4B5563;--ns-b:#EEF0F3;--ns-d:#9CA3AF;
+--ip-f:#5B21B6;--ip-b:#EFE9FE;--ip-d:#7C3AED;
+--wt-f:#92400E;--wt-b:#FEF3C7;--wt-d:#D97706;--wt-s:#FFFBEB;
+--dn-f:#065F46;--dn-b:#D9F7E8;--dn-d:#10B981;
+--er-f:#991B1B;--er-b:#FEE2E2;--er-d:#DC2626;
+--font:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--sh:rgba(17,24,39,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#111214;--surf:#1A1B1E;--sub:#222327;--line:#2E3035;--strong:#3F4248;--input:#7A828E;
+--ink:#ECEDEE;--mut:#A1A4AB;--dis:#5E626A;--on:#0B0C0E;
+--acc:#C8F53C;--acch:#DAFF5C;--focus:rgba(200,245,60,.45);--accs:#262E10;
+--ns-f:#C5C8CE;--ns-b:#26282D;--ns-d:#8E939C;--ip-f:#D2BCFF;--ip-b:#2B1F4A;--ip-d:#A97BFF;
+--wt-f:#FFD66B;--wt-b:#3A2E0B;--wt-d:#FFC02E;--wt-s:#221D0C;--dn-f:#7CF0CC;--dn-b:#0E3329;--dn-d:#3EE0B0;
+--er-f:#FF9AAE;--er-b:#3D1520;--er-d:#FF5470;--sh:rgba(0,0,0,.45)}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#111214;--surf:#1A1B1E;--sub:#222327;--line:#2E3035;--strong:#3F4248;--input:#7A828E;
+--ink:#ECEDEE;--mut:#A1A4AB;--dis:#5E626A;--on:#0B0C0E;
+--acc:#C8F53C;--acch:#DAFF5C;--focus:rgba(200,245,60,.45);--accs:#262E10;
+--ns-f:#C5C8CE;--ns-b:#26282D;--ns-d:#8E939C;--ip-f:#D2BCFF;--ip-b:#2B1F4A;--ip-d:#A97BFF;
+--wt-f:#FFD66B;--wt-b:#3A2E0B;--wt-d:#FFC02E;--wt-s:#221D0C;--dn-f:#7CF0CC;--dn-b:#0E3329;--dn-d:#3EE0B0;
+--er-f:#FF9AAE;--er-b:#3D1520;--er-d:#FF5470;--sh:rgba(0,0,0,.45)}
+
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/22px var(--font);overflow-x:clip}
+button{font:inherit;color:inherit}
+.shell{display:flex;min-height:100%}
+/* боковое меню — как menu.js */
+aside{width:248px;flex:none;background:var(--sub);border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside .sec{font:600 15px/22px var(--font);padding:0 12px 4px}
+aside .hint{font:400 12px/16px var(--font);color:var(--mut);padding:0 12px 16px}
+.vnav button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-radius:6px;font:500 14px/20px var(--font);cursor:pointer;margin-bottom:2px;min-height:44px}
+.vnav button small{display:block;font:400 12px/16px var(--font);color:var(--mut)}
+.vnav button:hover{background:var(--surf)}
+.vnav button.on{background:var(--accs);color:var(--acc)}
+aside .foot{font:400 12px/16px var(--font);color:var(--mut);padding:16px 12px 0;border-top:1px solid var(--line);margin-top:16px}
+header{margin:-20px -24px 0;background:var(--surf);border-bottom:1px solid var(--line);padding:16px 24px}
+.sub{color:var(--mut);font:400 12px/16px var(--font);margin-top:4px}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:400 14px/22px var(--font);background:var(--surf);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--focus);border-color:var(--acc)}
+main{flex:1;padding:20px 24px 40px;display:grid;gap:16px;align-content:start}
+.mock{background:var(--wt-s);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:400 12px/16px var(--font)}
+.mock b{color:var(--wt-f)}
+.head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+h1{font:600 28px/36px var(--font);letter-spacing:-.4px;margin:0}
+h2{font:600 18px/26px var(--font);margin:0}
+.meta{color:var(--mut);font:400 12px/16px var(--font)}
+.stages{display:flex;gap:6px;flex-wrap:wrap}
+.stages span{padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surf);font:500 13px/18px var(--font);color:var(--mut)}
+.stages span.on{background:var(--accs);border-color:var(--acc);color:var(--acc)}
+
+.jp{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;padding:3px;background:var(--sub);border-radius:10px;gap:2px}
+.seg button{border:0;background:none;padding:0 18px;min-height:38px;border-radius:8px;font:500 14px/20px var(--font);color:var(--mut);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.seg button i{font-style:normal;font:600 11px/16px var(--mono);color:var(--dis)}
+.seg button[aria-pressed=true]{background:var(--surf);color:var(--ink);box-shadow:0 1px 3px var(--sh),0 0 0 1px var(--line)}
+.seg button[aria-pressed=true] i{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:400 12px/18px var(--font);background:var(--surf)}
+.chips span.on{background:var(--accs);border-color:var(--acc);color:var(--acc);font-weight:600}
+.chips b{margin-left:4px}
+.all{display:inline-flex;gap:8px;align-items:center;font:400 13px/18px var(--font);color:var(--mut);cursor:pointer;min-height:38px}
+.all input{width:18px;height:18px;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+
+/* журнал */
+.vt{display:grid;gap:6px}
+.vt h3{margin:6px 0 0;font:600 15px/22px var(--font)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+th,td{padding:0 8px;height:50px;border-bottom:1px solid var(--line);background:var(--surf);text-align:left;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tbody tr:last-child td{border-bottom:0}
+thead th{background:var(--sub);height:auto;padding:6px 8px;font:600 12px/16px var(--font);color:var(--mut);vertical-align:bottom;white-space:normal}
+thead tr.grp th{padding:7px 8px 5px;font:600 12px/16px var(--font);color:var(--ink);border-bottom:1px solid var(--line)}
+thead tr.grp th.mid{background:var(--accs);color:var(--acc);text-align:left;padding-left:10px}
+thead tr.grp th.mid span{color:var(--mut);font-weight:400}
+th.c,td.c{text-align:center}
+/* постоянные части закреплены */
+.L{position:sticky;z-index:2}.R{position:sticky;z-index:2}
+thead .L,thead .R{z-index:3}
+.l1{left:0}.l2{left:58px}.l3{left:258px}.l4{left:316px}
+.r1{right:0}.r2{right:108px}.r3{right:194px}.r4{right:278px}
+.l4{border-right:2px solid var(--strong)}
+.r4{border-left:2px solid var(--strong)}
+.acts{display:flex;gap:4px}
+.ib{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--mut);cursor:pointer;padding:0}
+.ib:hover{border-color:var(--acc);color:var(--acc)}
+.ib.del:hover{border-color:var(--er-d);color:var(--er-f)}
+.ib:disabled{opacity:.35;cursor:default;border-color:var(--line);color:var(--mut)}
+.ib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+tbody tr:hover td{background:var(--sub)}
+tr.attn td.l1{box-shadow:inset 3px 0 0 var(--er-d)}
+.num{font:600 12px/16px var(--mono)}
+.title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;line-height:17px;font-size:13px}
+.dt{display:grid;line-height:15px;font-size:12px}.dt small{color:var(--mut);font-size:12px}
+.mid-cell{animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mid-cell{animation:none}}
+/* отметки */
+.d{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:600 11px/1 var(--font)}
+.d.o{background:var(--dn-b);color:var(--dn-f)}
+.d.r{background:var(--ip-b);color:var(--ip-f)}
+.d.w{background:var(--wt-b);color:var(--wt-f);box-shadow:0 0 0 1px var(--wt-d)}
+.d.x{background:var(--er-b);color:var(--er-f)}
+.d.n{background:var(--ns-b);color:var(--ns-d)}
+.d.na{color:var(--dis)}
+.tm{font:400 12px/16px var(--mono);color:var(--mut)}
+.ok{color:var(--dn-f)}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font:500 12px/18px var(--font);white-space:nowrap}
+.p-run{background:var(--ip-b);color:var(--ip-f)}.p-wait{background:var(--wt-b);color:var(--wt-f)}
+.p-done{background:var(--dn-b);color:var(--dn-f)}.p-off{background:var(--ns-b);color:var(--ns-f)}.p-err{background:var(--er-b);color:var(--er-f)}
+.dir{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--sub);font:600 12px/1 var(--font);margin-right:6px;vertical-align:middle}
+.dur{font:500 12px/16px var(--font)}.dur.go{color:var(--ip-f)}.dur.go::before{content:"● ";font-size:9px;vertical-align:1px}
+.why{color:var(--mut);font-size:12px}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font:400 12px/22px var(--font);align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mut);font:400 12px/18px var(--font)}
+.keys b{color:var(--ink);font-weight:600;margin-right:3px}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+.idea div{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surf)}
+.idea div.m{border-color:var(--acc);background:var(--accs)}
+.idea b{display:block;font:600 13px/18px var(--font)}.idea p{margin:0;color:var(--mut);font:400 12px/16px var(--font)}
+
+@media(max-width:900px){.shell{flex-direction:column}aside{width:auto;height:auto;position:static}.vnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}aside .foot{display:none}main{padding:16px}header{margin:-16px -16px 0;padding:12px 16px}}
+@media(max-width:600px){.idea{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1;padding:0 8px;justify-content:center}h1{font-size:24px;line-height:30px}}
+</style></head><body>
+<div class="shell">
+<aside>
+ <div class="sec">Управление заказами</div>
+ <div class="hint">Предзаказ · макет · все записи вымышленные</div>
+ <nav class="vnav" id="vnav">
+  <button type="button" data-v="nav" class="on">Навигатор<small>3.1 · отбор заявки</small></button>
+  <button type="button" data-v="kon">Конструктор<small>3.2 · пять точек</small></button>
+  <button type="button" data-v="exp">Экспресс<small>3.3 · блоки 1–10</small></button>
+  <button type="button" data-v="all">Все три вида<small>друг под другом, для сравнения</small></button>
+ </nav>
+ <div class="foot">Левая и правая части, список заявок и порядок строк при переключении не меняются. Меняются только столбцы в середине.</div>
+</aside>
+<main>
+ <header><h1>Управление заказами · Предзаказ</h1>
+ <div class="sub">Единый журнал заявок из трёх частей: заявка · этап · итог · все записи вымышленные</div></header>
+ <div class="stages" aria-label="Этапы">
+  <span>1. Подключение к бирже</span><span>2. Получение заявок</span><span class="on">3. Предзаказ</span>
+  <span>4. Переписка с заказчиком</span><span>5. Выполнение</span><span>6. Закрытие</span>
+ </div>
+
+ <section class="jp">
+  <div class="bar">
+   <h2>Журнал заявок</h2>
+   <div class="seg" role="group" aria-label="Этап в середине журнала" id="seg">
+    <button type="button" data-v="nav" aria-pressed="true"><i>3.1</i>Навигатор</button>
+    <button type="button" data-v="kon" aria-pressed="false"><i>3.2</i>Конструктор</button>
+    <button type="button" data-v="exp" aria-pressed="false"><i>3.3</i>Экспресс</button>
+   </div>
+  </div>
+  <div class="idea">
+   <div><b>Заявка</b><p>номер, название, начало, биржа — не меняется</p></div>
+   <div class="m"><b id="idea-mid">Навигатор</b><p>столбцы выбранного этапа — меняются кнопками</p></div>
+   <div><b>Итог</b><p>статус, окончание, продолжительность, действия — не меняется</p></div>
+  </div>
+  <div class="bar">
+   <div class="chips"><span class="on">Все <b>9</b></span><span>Требуют внимания <b>1</b></span><span>Ждут вашего решения <b>1</b></span><span>Архив <b>0</b></span></div>
+   <label class="all"><input type="checkbox" id="all"> показать три вида сразу</label>
+  </div>
+  <div id="out"></div>
+  <div class="legend" id="legend">
+   <span><i class="d o">✓</i>сделано</span><span><i class="d r">•</i>работает ИИ</span><span><i class="d w">!</i>ждёт человека</span>
+   <span><i class="d x">✕</i>не сделано</span><span><i class="d n">·</i>не начато</span><span><i class="d na">—</i>не предусмотрено</span><span>· Действия: архив, в работу, удалить (у заявок с идущей работой — только архив)</span>
+  </div>
+  <div class="keys" id="keys"></div>
+ </section>
+ <section class="jp">
+  <h2>Заметка к журналу</h2>
+  <textarea id="note1" placeholder="что изменить в журнале"></textarea>
+  <h2>Чего не хватает</h2>
+  <textarea id="note2" placeholder="Что должно быть, но нет; что лишнее; вопросы к схеме"></textarea>
+  <div class="meta">Заметки сохраняются только в этом браузере.</div>
+ </section>
+</main>
+</div>
+<script>
+{
+const DIR={'Г':'GA4 / GTM','М':'Merchant Center','С':'Технический SEO','И':'Исправление ИИ','А':'Google Ads'};
+const KON=['Получена от Навигатора','Исполнитель','Работа начата','Цепочка создана','Влияние на цепочку'];
+const BL=['Что требует заказчик','Как будем выполнять','Знания и решения','Чего не хватает','Отклики конкурентов','Предварительный план','Заключение Architect','Анализ Советника','Проверка помощника','Заключение Советника'];
+const MARK={o:'✓',r:'•',w:'!',x:'✕',n:'·',na:'—'};
+const ST={run:['p-run','В работе'],wait:['p-wait','Ждёт Owner'],done:['p-done','Отклик отправлен'],no:['p-off','Отказ'],cut:['p-off','Отсеяна'],err:['p-err','Требует внимания']};
+/* образцы */
+const R=[
+ {n:'Н-024',t:'GA4: события покупки не доходят до Google Ads',s:['16.12','09:42'],x:'Upwork',
+  nav:{d:'Г',sel:'o',why:'GA4 + Ads — наша услуга',who:'Навигатор',to:'09:44'},
+  kon:[['o','09:44'],['o','Алекс'],['o','09:51'],['r',''],['n','']],ex:'ooorrnnnnn',c:'',st:'run',e:null,dur:'3 ч 18 м'},
+ {n:'Н-023',t:'Merchant Center: 140 товаров отклонены',s:['16.12','08:15'],x:'Freelancer',
+  nav:{d:'М',sel:'o',why:'фид и отклонения — наша услуга',who:'Навигатор',to:'08:16'},
+  kon:[['o','08:16'],['o','Стивен'],['o','08:30'],['o','08:41'],['o','08:44']],ex:'ooooooooor',c:'',st:'run',e:null,dur:'4 ч 45 м'},
+ {n:'Н-022',t:'Consent Mode v2 в GTM для интернет-магазина',s:['15.12','21:07'],x:'Malt',
+  nav:{d:'Г',sel:'o',why:'GTM, согласие — наша услуга',who:'Навигатор',to:'21:08'},
+  kon:[['o','21:08'],['o','Наум'],['o','21:20'],['o','21:34'],['o','21:36']],ex:'oooooooooo',c:'Берём',st:'wait',e:null,dur:'15 ч 53 м'},
+ {n:'Н-021',t:'Технический SEO-аудит магазина на Shopify',s:['15.12','16:30'],x:'Upwork',
+  nav:{d:'С',sel:'o',why:'технический SEO — наша услуга',who:'Навигатор',to:'16:31'},
+  kon:[['o','16:31'],['o','Алекс'],['o','16:40'],['o','16:52'],['o','16:55']],ex:'oooooooooo',c:'Берём',st:'done',e:['15.12','19:52'],dur:'3 ч 22 м'},
+ {n:'Н-020',t:'Перенос конверсий из UA в Google Ads',s:['15.12','13:12'],x:'Kleinanzeigen',
+  nav:{d:'А',sel:'o',why:'конверсии Ads — наша услуга',who:'Owner',to:'13:40'},
+  kon:[['o','13:40'],['o','Стивен'],['x','срок 2 ч прошёл'],['n',''],['n','']],ex:'nnnnnnnnnn',c:'',st:'err',e:null,dur:'23 ч 48 м',attn:1},
+ {n:'Н-019',t:'Переписать описания товаров, сделанные ИИ',s:['15.12','11:02'],x:'Freelancer',
+  nav:{d:'И',sel:'x',why:'тексты — не наша услуга',who:'Навигатор',to:''},
+  kon:[['na',''],['na',''],['na',''],['na',''],['na','']],ex:'----------',c:'',st:'cut',e:['15.12','11:03'],dur:'1 м'},
+ {n:'Н-018',t:'Server-side GTM на собственном сервере',s:['14.12','18:40'],x:'Upwork',
+  nav:{d:'Г',sel:'o',why:'GTM — наша услуга',who:'Навигатор',to:'18:41'},
+  kon:[['o','18:41'],['o','Наум'],['o','18:55'],['o','19:10'],['o','19:12']],ex:'oooooooooo',c:'Не берём',st:'no',e:['15.12','09:10'],dur:'14 ч 30 м'},
+ {n:'Н-017',t:'GA4 и отчёт в Looker Studio для агентства',s:['14.12','10:05'],x:'Malt',
+  nav:{d:'Г',sel:'o',why:'GA4, отчёты — наша услуга',who:'Навигатор',to:'10:06'},
+  kon:[['o','10:06'],['o','Алекс'],['o','10:15'],['o','10:31'],['o','10:33']],ex:'oooooooooo',c:'Берём',st:'done',e:['14.12','13:47'],dur:'3 ч 42 м'},
+ {n:'Н-016',t:'Фид Merchant Center для трёх стран',s:['13.12','15:22'],x:'Upwork',
+  nav:{d:'М',sel:'o',why:'фид — наша услуга',who:'Навигатор',to:'15:23'},
+  kon:[['o','15:23'],['o','Стивен'],['o','15:31'],['o','15:44'],['o','15:45']],ex:'oooooooooo',c:'Берём',st:'done',e:['13.12','17:01'],dur:'1 ч 39 м'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dot=(m,tip)=>{const k=m==='-'?'na':m;return '<i class="d '+k+'" title="'+esc(tip)+'">'+MARK[k]+'</i>'};
+const V={
+ nav:{name:'Навигатор',sub:'3.1 · отбор заявки',
+  cols:[['Направление',156],['Отбор',92,'c'],['Почему',190],['Решил',92],['Передана в Конструктор',104]],
+  cells:r=>{const v=r.nav;return [
+   '<span class="dir">'+v.d+'</span>'+esc(DIR[v.d]),
+   v.sel==='o'?'<span class="pill p-done">подходит</span>':'<span class="pill p-off">отсеяна</span>',
+   '<span class="why">'+esc(v.why)+'</span>',
+   esc(v.who),
+   v.to?'<span class="tm">'+v.to+'</span> <span class="why">· сама</span>':dot('na','не передаётся')]}},
+ kon:{name:'Конструктор',sub:'3.2 · пять точек',
+  cols:KON.map((k,i)=>[k,i===1?96:(i===2?132:104),i===1?'':'c']),
+  cells:r=>r.kon.map((p,i)=>{const[m,v]=p;
+   if(i===1)return m==='o'?'<b>'+esc(v)+'</b>':dot(m,KON[i]);
+   if(m==='o'&&v)return '<span class="ok">✓</span> <span class="tm">'+esc(v)+'</span>';
+   if(m==='x')return dot(m,KON[i])+' <span class="why">'+esc(v)+'</span>';
+   return dot(m,KON[i]+(m==='r'?' — работает ИИ':''));})},
+ exp:{name:'Экспресс',sub:'3.3 · блоки 1–10',
+  cols:BL.map((b,i)=>[String(i+1),40,'c',b]).concat([['Заключение',104]]),
+  cells:r=>r.ex.split('').map((m,i)=>dot(m,(i+1)+'. '+BL[i])).concat([
+   r.c?'<span class="pill '+(r.c==='Берём'?'p-done':'p-off')+'">'+esc(r.c)+'</span>':dot(r.ex[0]==='-'?'na':'n','заключения ещё нет')])}
+};
+const IC={arc:'<path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/>',work:'<path d="M8 5l11 7-11 7z"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'};
+const ib=(k,t,off)=>'<button type="button" class="ib'+(k==='del'?' del':'')+'" title="'+t+(off?' — недоступно: есть работа':'')+'" aria-label="'+t+'"'+(off?' disabled':'')+'><svg viewBox="0 0 24 24">'+IC[k]+'</svg></button>';
+function acts(r){const busy=r.st==='run'||r.st==='wait'||r.st==='err';
+ return '<span class="acts">'+ib('arc','Отправить в архив',false)+ib('work','Отправить в работу',busy)+ib('del','Удалить',busy)+'</span>';}
+function table(k){
+ const v=V[k],L=[['№',58],['Заявка',200],['Начало',58],['Биржа',108]],Rt=[['Итоговый статус',132],['Окончание',84],['Длительность',86],['Действия',108]];
+ const w=L.concat(v.cols,Rt).reduce((a,c)=>a+c[1],0);
+ const col=L.concat(v.cols,Rt).map(c=>'<col style="width:'+c[1]+'px">').join('');
+ const lh=L.map((c,i)=>'<th class="L l'+(i+1)+'">'+c[0]+'</th>').join('');
+ const mh=v.cols.map(c=>'<th class="'+(c[2]||'')+'"'+(c[3]?' title="'+esc(c[3])+'"':'')+'>'+esc(c[0])+'</th>').join('');
+ const rh='<th class="R r4">Итоговый статус</th><th class="R r3">Окончание</th><th class="R r2">Длит.</th><th class="R r1">Действия</th>';
+ const body=R.map(r=>{
+  const s=ST[r.st],mc=v.cells(r).map((h,i)=>'<td class="mid-cell '+(v.cols[i][2]||'')+'">'+h+'</td>').join('');
+  return '<tr'+(r.attn?' class="attn"':'')+'><td class="L l1 num">'+r.n+'</td><td class="L l2"><span class="title" title="'+esc(r.t)+'">'+esc(r.t)+'</span></td>'+
+   '<td class="L l3"><span class="dt">'+r.s[0]+'<small>'+r.s[1]+'</small></span></td><td class="L l4">'+esc(r.x)+'</td>'+mc+
+   '<td class="R r4"><span class="pill '+s[0]+'">'+s[1]+'</span></td>'+
+   '<td class="R r3">'+(r.e?'<span class="dt">'+r.e[0]+'<small>'+r.e[1]+'</small></span>':'<span class="why">—</span>')+'</td>'+
+   '<td class="R r2"><span class="dur'+(r.e?'':' go')+'" title="'+(r.e?'обработка заняла':'идёт обработка')+'">'+r.dur+'</span></td><td class="R r1">'+acts(r)+'</td></tr>';}).join('');
+ return '<div class="scroll"><table style="min-width:'+w+'px"><colgroup>'+col+'</colgroup><thead>'+
+  '<tr class="grp"><th class="L l1" colspan="1"></th><th class="L l2">Заявка</th><th class="L l3"></th><th class="L l4"></th>'+
+  '<th class="mid" colspan="'+v.cols.length+'">'+v.name+' <span>· '+v.sub+'</span></th><th class="R r4">Итог</th><th class="R r3"></th><th class="R r2"></th><th class="R r1"></th></tr>'+
+  '<tr>'+lh+mh+rh+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+const out=document.getElementById('out'),seg=document.getElementById('seg'),all=document.getElementById('all'),keys=document.getElementById('keys'),idea=document.getElementById('idea-mid'),vnav=document.getElementById('vnav');
+let cur='nav';
+function keyLine(k){
+ if(k==='exp')return BL.map((b,i)=>'<span><b>'+(i+1)+'</b>'+esc(b)+'</span>').join('');
+ if(k==='nav')return Object.keys(DIR).map(d=>'<span><b>'+d+'</b>'+esc(DIR[d])+'</span>').join('');
+ return '';
+}
+function draw(){
+ const ks=all.checked?['nav','kon','exp']:[cur];
+ out.innerHTML=ks.map(k=>'<div class="vt">'+(all.checked?'<h3>'+V[k].name+'</h3>':'')+table(k)+'</div>').join('');
+ keys.innerHTML=all.checked?keyLine('nav')+keyLine('exp'):keyLine(cur);
+ idea.textContent=all.checked?'Навигатор · Конструктор · Экспресс':V[cur].name;
+ seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!all.checked&&b.dataset.v===cur)));
+ vnav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',all.checked?b.dataset.v==='all':b.dataset.v===cur));
+}
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.v;all.checked=false;draw()});
+all.addEventListener('change',draw);
+vnav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='all')all.checked=true;else{cur=b.dataset.v;all.checked=false}draw()});
+const KEY='preorder-journal-mockup-notes';let notes={};try{notes=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+['note1','note2'].forEach(id=>{const t=document.getElementById(id);t.value=notes[id]||'';t.addEventListener('input',()=>{notes[id]=t.value;try{localStorage.setItem(KEY,JSON.stringify(notes))}catch(e){}})});
+draw();
+}
+</script>
+</body></html>
