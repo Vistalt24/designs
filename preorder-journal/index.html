@@ -193,7 +193,6 @@ tr.attn td.l1{box-shadow:inset 3px 0 0 var(--er-d)}
 </div>
 <script>
 {
-const DIR={'Г':'GA4 / GTM','М':'Merchant Center','С':'Технический SEO','И':'Исправление ИИ','А':'Google Ads'};
 const KON=['Получена от Навигатора','Исполнитель','Работа начата','Цепочка создана','Влияние на цепочку'];
 const BL=['Что требует заказчик','Как будем выполнять','Знания и решения','Чего не хватает','Отклики конкурентов','Предварительный план','Заключение Architect','Анализ Советника','Проверка помощника','Заключение Советника'];
 const MARK={o:'✓',r:'•',w:'!',x:'✕',n:'·',na:'—'};
@@ -201,44 +200,42 @@ const ST={run:['p-run','В работе'],wait:['p-wait','Ждёт Owner'],done:
 /* образцы */
 const R=[
  {n:'Н-024',t:'GA4: события покупки не доходят до Google Ads',s:['16.12','09:42'],x:'Upwork',
-  nav:{d:'Г',sel:'o',why:'GA4 + Ads — наша услуга',who:'Навигатор',to:'09:44'},
+  nav:{src:'Советник',card:1,to:['16.12','09:44']},
   kon:[['o','09:44'],['o','Алекс'],['o','09:51'],['r',''],['n','']],ex:'ooorrnnnnn',c:'',st:'run',e:null,dur:'3 ч 18 м'},
  {n:'Н-023',t:'Merchant Center: 140 товаров отклонены',s:['16.12','08:15'],x:'Freelancer',
-  nav:{d:'М',sel:'o',why:'фид и отклонения — наша услуга',who:'Навигатор',to:'08:16'},
+  nav:{src:'E-mail',card:1,to:['16.12','08:16']},
   kon:[['o','08:16'],['o','Стивен'],['o','08:30'],['o','08:41'],['o','08:44']],ex:'ooooooooor',c:'',st:'run',e:null,dur:'4 ч 45 м'},
  {n:'Н-022',t:'Consent Mode v2 в GTM для интернет-магазина',s:['15.12','21:07'],x:'Malt',
-  nav:{d:'Г',sel:'o',why:'GTM, согласие — наша услуга',who:'Навигатор',to:'21:08'},
+  nav:{src:'Советник',card:1,to:['15.12','21:08']},
   kon:[['o','21:08'],['o','Наум'],['o','21:20'],['o','21:34'],['o','21:36']],ex:'oooooooooo',c:'Берём',st:'wait',e:null,dur:'15 ч 53 м'},
  {n:'Н-021',t:'Технический SEO-аудит магазина на Shopify',s:['15.12','16:30'],x:'Upwork',
-  nav:{d:'С',sel:'o',why:'технический SEO — наша услуга',who:'Навигатор',to:'16:31'},
+  nav:{src:'E-mail',card:1,to:['15.12','16:31']},
   kon:[['o','16:31'],['o','Алекс'],['o','16:40'],['o','16:52'],['o','16:55']],ex:'oooooooooo',c:'Берём',st:'done',e:['15.12','19:52'],dur:'3 ч 22 м'},
  {n:'Н-020',t:'Перенос конверсий из UA в Google Ads',s:['15.12','13:12'],x:'Kleinanzeigen',
-  nav:{d:'А',sel:'o',why:'конверсии Ads — наша услуга',who:'Owner',to:'13:40'},
+  nav:{src:'Советник',card:1,to:['15.12','13:40']},
   kon:[['o','13:40'],['o','Стивен'],['x','срок 2 ч прошёл'],['n',''],['n','']],ex:'nnnnnnnnnn',c:'',st:'err',e:null,dur:'23 ч 48 м',attn:1},
  {n:'Н-019',t:'Переписать описания товаров, сделанные ИИ',s:['15.12','11:02'],x:'Freelancer',
-  nav:{d:'И',sel:'x',why:'тексты — не наша услуга',who:'Навигатор',to:''},
+  nav:{src:'E-mail',card:1,to:null},
   kon:[['na',''],['na',''],['na',''],['na',''],['na','']],ex:'----------',c:'',st:'cut',e:['15.12','11:03'],dur:'1 м'},
  {n:'Н-018',t:'Server-side GTM на собственном сервере',s:['14.12','18:40'],x:'Upwork',
-  nav:{d:'Г',sel:'o',why:'GTM — наша услуга',who:'Навигатор',to:'18:41'},
+  nav:{src:'E-mail',card:1,to:['14.12','18:41']},
   kon:[['o','18:41'],['o','Наум'],['o','18:55'],['o','19:10'],['o','19:12']],ex:'oooooooooo',c:'Не берём',st:'no',e:['15.12','09:10'],dur:'14 ч 30 м'},
  {n:'Н-017',t:'GA4 и отчёт в Looker Studio для агентства',s:['14.12','10:05'],x:'Malt',
-  nav:{d:'Г',sel:'o',why:'GA4, отчёты — наша услуга',who:'Навигатор',to:'10:06'},
+  nav:{src:'Советник',card:1,to:['14.12','10:06']},
   kon:[['o','10:06'],['o','Алекс'],['o','10:15'],['o','10:31'],['o','10:33']],ex:'oooooooooo',c:'Берём',st:'done',e:['14.12','13:47'],dur:'3 ч 42 м'},
  {n:'Н-016',t:'Фид Merchant Center для трёх стран',s:['13.12','15:22'],x:'Upwork',
-  nav:{d:'М',sel:'o',why:'фид — наша услуга',who:'Навигатор',to:'15:23'},
+  nav:{src:'E-mail',card:1,to:['13.12','15:23']},
   kon:[['o','15:23'],['o','Стивен'],['o','15:31'],['o','15:44'],['o','15:45']],ex:'oooooooooo',c:'Берём',st:'done',e:['13.12','17:01'],dur:'1 ч 39 м'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dot=(m,tip)=>{const k=m==='-'?'na':m;return '<i class="d '+k+'" title="'+esc(tip)+'">'+MARK[k]+'</i>'};
 const V={
- nav:{name:'Навигатор',sub:'3.1 · отбор заявки',
-  cols:[['Направление',156],['Отбор',92,'c'],['Почему',190],['Решил',92],['Передана в Конструктор',104]],
+ nav:{name:'Навигатор',sub:'3.1 · приём заявки',
+  cols:[['Источник заявки',130],['Карточка создана',96,'c'],['Передана в Конструктор',150]],
   cells:r=>{const v=r.nav;return [
-   '<span class="dir">'+v.d+'</span>'+esc(DIR[v.d]),
-   v.sel==='o'?'<span class="pill p-done">подходит</span>':'<span class="pill p-off">отсеяна</span>',
-   '<span class="why">'+esc(v.why)+'</span>',
-   esc(v.who),
-   v.to?'<span class="tm">'+v.to+'</span> <span class="why">· сама</span>':dot('na','не передаётся')]}},
+   esc(v.src),
+   v.card?dot('o','карточка создана'):dot('n','карточки нет'),
+   v.to?'<span class="dt">'+v.to[0]+'<small>'+v.to[1]+'</small></span>':dot('na','не передана')]}},
  kon:{name:'Конструктор',sub:'3.2 · пять точек',
   cols:KON.map((k,i)=>[k,i===1?96:(i===2?132:104),i===1?'':'c']),
   cells:r=>r.kon.map((p,i)=>{const[m,v]=p;
@@ -278,13 +275,12 @@ const out=document.getElementById('out'),seg=document.getElementById('seg'),all=
 let cur='nav';
 function keyLine(k){
  if(k==='exp')return BL.map((b,i)=>'<span><b>'+(i+1)+'</b>'+esc(b)+'</span>').join('');
- if(k==='nav')return Object.keys(DIR).map(d=>'<span><b>'+d+'</b>'+esc(DIR[d])+'</span>').join('');
  return '';
 }
 function draw(){
  const ks=all.checked?['nav','kon','exp']:[cur];
  out.innerHTML=ks.map(k=>'<div class="vt">'+(all.checked?'<h3>'+V[k].name+'</h3>':'')+table(k)+'</div>').join('');
- keys.innerHTML=all.checked?keyLine('nav')+keyLine('exp'):keyLine(cur);
+ keys.innerHTML=all.checked?keyLine('exp'):keyLine(cur);
  idea.textContent=all.checked?'Навигатор · Конструктор · Экспресс':V[cur].name;
  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!all.checked&&b.dataset.v===cur)));
  vnav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',all.checked?b.dataset.v==='all':b.dataset.v===cur));
