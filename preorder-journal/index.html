@@ -126,6 +126,7 @@ tr.attn td.l1{box-shadow:inset 3px 0 0 var(--er-d)}
 .why{color:var(--mut);font-size:12px}
 .bk{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--dn-d);border-radius:6px;background:var(--dn-b);color:var(--dn-f);cursor:pointer;padding:0;vertical-align:middle}
 .bk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bk.no{border-color:var(--er-d);background:var(--er-b);color:var(--er-f)}
 .bk:hover{border-color:var(--acc);color:var(--acc)}
 td .bt{display:inline-grid;vertical-align:middle;margin-left:6px;text-align:left}
 thead tr.grp th.gs{border-left:1px solid var(--line);text-align:center;padding-left:4px}
@@ -248,7 +249,7 @@ const R=[
   kon:[['o','15:23'],['o','Стивен'],['o','15:31'],['o','15:44'],['o','15:45']],ex:'oooooooooo',c:'Берём',st:'done',e:['13.12','17:01'],dur:'1 ч 39 м'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const book=(n,i,t)=>'<button type="button" class="bk" data-n="'+n+'" data-b="'+i+'" title="Открыть: '+DOC[i]+'" aria-label="Открыть: '+DOC[i]+'"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></button><span class="dt bt">'+t[0]+'<small>'+t[1]+'</small></span>';
+const book=(n,i,t,no)=>'<button type="button" class="bk'+(no?' no':'')+'" data-n="'+n+'" data-b="'+i+'" title="'+(no?'Не берём · ':(i===10?'Берём · ':''))+'Открыть: '+DOC[i]+'" aria-label="Открыть: '+DOC[i]+'"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></button><span class="dt bt">'+t[0]+'<small>'+t[1]+'</small></span>';
 const dot=(m,tip)=>{const k=m==='-'?'na':m;return '<i class="d '+k+'" title="'+esc(tip)+'">'+MARK[k]+'</i>'};
 const V={
  nav:{name:'Навигатор',sub:'3.1 · приём заявки',
@@ -270,7 +271,7 @@ const V={
   cells:r=>{const t=XT[r.n]||{};
    const arch=AB.map(i=>dot(r.ex[i-1],i+'. '+BL[i-1]));
    const fin=t.a?'<span class="dt">'+t.a[0]+'<small>'+t.a[1]+'</small></span>':(r.ex[0]==='-'?dot('na','не предусмотрено'):'<span class="why">—</span>');
-   const doc=(k,i)=>{const m=r.ex[i-1];if(t[k])return book(r.n,i,t[k]);return dot(m,i+'. '+BL[i-1]+(m==='r'?' — работает ИИ':''));};
+   const doc=(k,i)=>{const m=r.ex[i-1];if(t[k])return book(r.n,i,t[k],i===10&&r.c==='Не берём');return dot(m,i+'. '+BL[i-1]+(m==='r'?' — работает ИИ':''));};
    const own=r.ex[0]==='-'?dot('na','не предусмотрено'):'<label class="own" title="Решение Owner — заглушка: просто отметка"><input type="checkbox"'+(t.o?' checked':'')+(r.ex[9]==='o'?'':' disabled')+'>'+(t.o?'<span class="tm">'+t.o[1]+'</span>':'')+'</label>';
    return arch.concat([fin,doc('b8',8),doc('b9',9),doc('b10',10),own]);}}
 };
@@ -300,7 +301,7 @@ function table(k){
 const out=document.getElementById('out'),seg=document.getElementById('seg'),all=document.getElementById('all'),keys=document.getElementById('keys'),idea=document.getElementById('idea-mid'),vnav=document.getElementById('vnav');
 let cur='nav';
 function keyLine(k){
- if(k==='exp')return AB.concat([8,9,10,11]).map(i=>'<span><b>'+i+'</b>'+esc(BL[i-1])+'</span>').join('')+'<span>· книжечка — открыть документ; решение Owner пока отметка-заглушка</span>';
+ if(k==='exp')return AB.concat([8,9,10,11]).map(i=>'<span><b>'+i+'</b>'+esc(BL[i-1])+'</span>').join('')+'<span>· книжечка — открыть документ (у блока 10 красная — «Не берём»); решение Owner пока отметка-заглушка</span>';
  return '';
 }
 function draw(){
@@ -318,7 +319,7 @@ const dlg=document.getElementById('doc');
 out.addEventListener('click',e=>{const b=e.target.closest('.bk');if(!b)return;const t=(XT[b.dataset.n]||{})['b'+b.dataset.b]||['',''];
  document.getElementById('doch').textContent=b.dataset.n+' · блок '+b.dataset.b+' · '+DOC[b.dataset.b];
  document.getElementById('docm').textContent='завершён '+t[0]+' '+t[1]+' · образец текста';
- document.getElementById('doct').textContent=TXT[b.dataset.b];dlg.showModal();});
+ document.getElementById('doct').textContent=(b.classList.contains('no')?'Не берём. Заказчику нужен server-side GTM на своём сервере с поддержкой; сопровождение сервера не наша услуга.':TXT[b.dataset.b]);dlg.showModal();});
 document.getElementById('docx').addEventListener('click',()=>dlg.close());
 
 vnav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='all')all.checked=true;else{cur=b.dataset.v;all.checked=false}draw()});
