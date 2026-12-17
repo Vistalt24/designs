@@ -128,6 +128,12 @@ tr.attn td.l1{box-shadow:inset 3px 0 0 var(--er-d)}
 .bk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bk.warn{border-color:var(--wt-d);background:var(--wt-b);color:var(--wt-f)}
 .bk.no{border-color:var(--er-d);background:var(--er-b);color:var(--er-f)}
+.bk.off{border-color:var(--line);background:var(--sub);color:var(--input);cursor:default}
+.lc{display:flex;flex-direction:column;gap:2px;line-height:1}.lc .who{font:500 11px/13px var(--font);color:var(--input);overflow:hidden;text-overflow:ellipsis}
+.lc .row{display:flex;align-items:center;gap:6px}.lc .row .dt{font-size:12px}.lc .row .dt small{display:inline;margin-left:3px}
+.corr{display:flex;flex-direction:column;gap:3px;line-height:1}.corr .who{font:500 11px/13px var(--font);color:var(--input);overflow:hidden;text-overflow:ellipsis}
+.corr .row{display:flex;align-items:center;gap:6px;font-size:12px}
+.p-wait{background:var(--wt-b);color:var(--wt-f)}
 .bk:hover{border-color:var(--acc);color:var(--acc)}
 td .bt{display:inline-grid;vertical-align:middle;margin-left:6px;text-align:left}
 thead tr.grp th.gs{border-left:1px solid var(--line);text-align:center;padding-left:4px}
@@ -205,7 +211,7 @@ aside .grp{font:600 12px/16px var(--font);color:var(--mut);padding:12px 12px 4px
   <button type="button" data-j="req" data-v="kon">Конструктор<small>3.2 · Архитектор и цепочка</small></button>
   <button type="button" data-j="req" data-v="exp">Экспресс<small>3.3 · блоки 1–4, 6–11</small></button>
   <div class="grp">Журнал заказов</div>
-  <button type="button" data-j="ord" data-v="msg">Переписка<small>содержание определим позже</small></button>
+  <button type="button" data-j="ord" data-v="msg">Переписка<small>варианты письма · окончательный · переписка</small></button>
   <button type="button" data-j="ord" data-v="make">Изготовление<small>содержание определим позже</small></button>
   <button type="button" data-j="ord" data-v="hand">Сдача<small>содержание определим позже</small></button>
  </nav>
@@ -303,6 +309,12 @@ const O=[
  {n:'М-012',from:'Н-012',t:'Отклонённые товары: цена и наличие',s:['12.12','14:05'],x:'Freelancer',dur:'4 д 20 ч'},
  {n:'С-009',from:'Н-009',t:'Индексация и канонические адреса блога',s:['10.12','11:40'],x:'Malt',e:['15.12','18:00'],dur:'5 д 6 ч'}
 ];
+/* «Переписка»: варианты 1–3 (кто подготовил, время), окончательный, последнее сообщение (кто, когда, чья очередь) */
+const LT={
+ 'Г-014':{v:[['Наум','13.12','09:52'],['Наум','13.12','09:52'],['Наум','13.12','09:52']],f:['Owner','13.12','10:15'],c:{who:'Заказчик',at:['16.12','18:40'],side:'cust',cnt:5}},
+ 'М-012':{v:[['Стивен','12.12','14:31'],['Стивен','12.12','14:31'],['Стивен','12.12','14:31']],f:['Owner','12.12','15:02'],c:{who:'Owner',at:['16.12','11:20'],side:'us',cnt:4}},
+ 'С-009':{v:[['Алекс','10.12','12:05'],['Алекс','10.12','12:05'],null],f:null,c:null}
+};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const book=(n,i,t,no)=>'<button type="button" class="bk'+(no?' '+no:'')+'" data-n="'+n+'" data-b="'+i+'" title="'+(no==='no'?'Против · ':(no==='warn'?'Есть сомнения · ':'За · '))+'Открыть: '+DOC[i]+'" aria-label="Открыть: '+DOC[i]+'"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></button><span class="dt bt">'+t[0]+'<small>'+t[1]+'</small></span>';
 const dot=(m,tip)=>{const k=m==='-'?'na':m;return '<i class="d '+k+'" title="'+esc(tip)+'">'+MARK[k]+'</i>'};
@@ -328,6 +340,13 @@ const V={
    const own=r.ex[0]==='-'?dot('na','не предусмотрено'):'<label class="own" title="Решение Owner — заглушка: просто отметка"><input type="checkbox"'+(t.o?' checked':'')+(r.ex[9]==='o'?'':' disabled')+'>'+(t.o?'<span class="tm">'+t.o[1]+'</span>':'')+'</label>';
    return arch.concat([fin,doc('b8',8),doc('b9',9),doc('b10',10),own]);}}
 };
+const LDOC=['Вариант 1','Вариант 2','Вариант 3','Окончательный вариант'];
+const ltxt={0:'Здравствуйте! Готовы проверить события GA4 перед миграцией: сверим карту событий, найдём пропуски и дубли, проверим покупку на тестовом заказе. Срок — 3 дня.',1:'Добрый день! Посмотрели ваш проект: начнём с доступа к GA4 и GTM, затем аудит событий и отчёт с исправлениями. Срок — 3 дня.',2:'Здравствуйте! Сделаем аудит событий GA4 до миграции и передадим список правок для разработчика. Срок — 4 дня.',3:'Здравствуйте! Готовы проверить события GA4 перед миграцией: сверим карту событий, найдём пропуски и дубли, проверим покупку на тестовом заказе. Срок — 3 дня, начнём сразу после доступа.'};
+const DOCSVG='<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg>';
+const lcell=(n,i,x)=>x?'<span class="lc"><span class="who" title="'+(i<3?'подготовил':'утвердил')+'">'+esc(x[0])+'</span><span class="row"><button type="button" class="bk" data-ln="'+n+'" data-li="'+i+'" title="Открыть: '+LDOC[i]+'" aria-label="Открыть: '+LDOC[i]+'">'+DOCSVG+'</button><span class="dt">'+x[1]+'<small>'+x[2]+'</small></span></span></span>':
+ '<span class="lc"><span class="who">—</span><span class="row"><button type="button" class="bk off" disabled title="'+LDOC[i]+': письма нет" aria-label="'+LDOC[i]+': письма нет">'+DOCSVG+'</button><span class="why">нет</span></span></span>';
+const ccell=c=>c?'<span class="corr"><span class="who" title="последнее сообщение · всего сообщений: '+c.cnt+'"><b>'+esc(c.who)+'</b> · '+c.at[0]+' '+c.at[1]+' · '+c.cnt+' сообщ.</span><span class="row">'+(c.side==='cust'?'<span class="pill p-wait" title="последнее сообщение от заказчика">ждёт наш ответ</span>':'<span class="pill p-off" title="последнее сообщение наше">ждём заказчика</span>')+'</span></span>':'<span class="why">переписки ещё нет</span>';
+const MSGC=[['1',74,'','Вариант 1: кто подготовил · значок · дата и время'],['2',74,'','Вариант 2'],['3',74,'','Вариант 3'],['вариант',108,'','утверждённый текст, который отправляется заказчику'],['последнее сообщение',196,'','кто написал последним, когда, чья очередь']];
 const TABS={msg:'Переписка',make:'Изготовление',hand:'Сдача'};
 const IC={arc:'<path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/>',work:'<path d="M8 5l11 7-11 7z"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',to:'<path d="M5 12h14M13 6l6 6-6 6"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>'};
 const ib=(k,t,off,extra)=>'<button type="button" class="ib'+(k==='del'?' del':'')+(extra||'')+'" title="'+t+'" aria-label="'+t+'"'+(off?' disabled':'')+'><svg viewBox="0 0 24 24">'+IC[k]+'</svg></button>';
@@ -362,20 +381,20 @@ function reqTable(k){
  return wrap(L.concat(v.cols,Rt),head,body);}
 let fresh='';
 function ordTable(tab){
- const Lo=[['№',58],['Заказ',200],['Начало',58],['Биржа',108]],M=[['',560]],Rt=[['Состояние',140],['Окончание',84],['Длительность',86],['Действия',108]];
+ const msg=tab==='msg',Lo=[['№',58],['Заказ',200],['Начало',58],['Биржа',108]],M=msg?MSGC:[['',560]],Rt=[['Состояние',140],['Окончание',84],['Длительность',86],['Действия',108]];
  const lh=Lo.map((c,i)=>'<th class="L l'+(i+1)+'">'+c[0]+'</th>').join('');
  const rh='<th class="R r4">Состояние</th><th class="R r3">Окончание</th><th class="R r2">Длит.</th><th class="R r1">Действия</th>';
  const body=O.map(o=>'<tr'+(o.n===fresh?' class="new"':'')+'><td class="L l1 num" title="из заявки '+o.from+' · '+esc(DIRN[o.n[0]])+'">'+o.n+'</td>'+
    '<td class="L l2"><span class="title" title="'+esc(o.t)+'">'+esc(o.t)+'</span></td>'+
    '<td class="L l3"><span class="dt" title="время перехода в журнал заказов">'+o.s[0]+'<small>'+o.s[1]+'</small></span></td><td class="L l4">'+esc(o.x)+'</td>'+
-   '<td class="mid-cell"><span class="empty-mid">—</span></td>'+
+   (msg?(L=>[0,1,2].map(i=>'<td class="mid-cell">'+lcell(o.n,i,L.v&&L.v[i])+'</td>').join('')+'<td class="mid-cell">'+lcell(o.n,3,L.f)+'</td><td class="mid-cell">'+ccell(L.c)+'</td>')(LT[o.n]||{}):'<td class="mid-cell"><span class="empty-mid">—</span></td>')+
    '<td class="R r4"><span class="pill p-off" title="названия и содержание состояний определим позже">—</span></td>'+
    '<td class="R r3">'+(o.e?'<span class="dt">'+o.e[0]+'<small>'+o.e[1]+'</small></span>':'<span class="why">—</span>')+'</td>'+
    '<td class="R r2"><span class="dur'+(o.e?'':' go')+'">'+o.dur+'</span></td>'+
    '<td class="R r1"><span class="acts">'+ib('arc','Отправить в архив',false)+ib('del','Удалить',true)+'</span></td></tr>').join('');
  const head='<tr class="grp"><th class="L l1"></th><th class="L l2">Заказ</th><th class="L l3"></th><th class="L l4"></th>'+
-  '<th class="mid">'+TABS[tab]+' <span>· содержание вкладки определим позже</span></th>'+
-  '<th class="R r4">Итог</th><th class="R r3"></th><th class="R r2"></th><th class="R r1"></th></tr><tr>'+lh+'<th></th>'+rh+'</tr>';
+  (msg?'<th class="mid" colspan="3">Варианты письма</th><th class="mid gs">Окончательный</th><th class="mid gs">Переписка</th>':'<th class="mid">'+TABS[tab]+' <span>· содержание вкладки определим позже</span></th>')+
+  '<th class="R r4">Итог</th><th class="R r3"></th><th class="R r2"></th><th class="R r1"></th></tr><tr>'+lh+(msg?MSGC.map(c=>'<th'+(c[3]?' title="'+esc(c[3])+'"':'')+'>'+c[0]+'</th>').join(''):'<th></th>')+rh+'</tr>';
  return wrap(Lo.concat(M,Rt),head,body);}
 
 const $=id=>document.getElementById(id);
@@ -401,9 +420,9 @@ function draw(){
  $('idea-rp').textContent=ord?'состояние заказа, окончание, продолжительность, действия — не меняется':'рекомендация по блокам 8–10, окончание, продолжительность, действия — не меняется';
  $('chips').innerHTML=ord?'<span class="on">Все <b>'+O.length+'</b></span><span>Архив <b>0</b></span>':
   '<span class="on">Все <b>'+R.length+'</b></span><span>Требуют внимания <b>1</b></span><span>Ждут вашего решения <b>1</b></span><span>Архив <b>0</b></span>';
- $('tabnote').innerHTML=ord?'<div class="tabnote">Вкладка <b>«'+TABS[tab]+'»</b>: содержание средней части определим позже, начиная с «Переписки».</div>':'';
+ $('tabnote').innerHTML=ord?(tab==='msg'?'<div class="tabnote">Вкладка <b>«Переписка»</b>: три варианта письма, окончательный вариант и переписка — та же переписка, что в карточке заявки (второй вход). Зелёный значок — письмо есть (нажмите, чтобы открыть), серый — письма нет.</div>':'<div class="tabnote">Вкладка <b>«'+TABS[tab]+'»</b>: содержание средней части определим позже.</div>'):'';
  out.innerHTML='<div class="vt">'+(ord?ordTable(tab):reqTable(cur))+'</div>';
- $('legend').innerHTML=ord?'<span>Действия — по образцу журнала заявок. Названия и содержание состояний — позже.</span>':
+ $('legend').innerHTML=ord?(tab==='msg'?'<span><span class="pill p-wait">ждёт наш ответ</span> последнее сообщение от заказчика</span><span><span class="pill p-off">ждём заказчика</span> последнее сообщение наше</span>':'')+'<span>Действия — по образцу журнала заявок. Названия и содержание состояний — позже.</span>':
   '<span><i class="d o">✓</i>сделано</span><span><i class="d r">•</i>работает ИИ</span><span><i class="d w">!</i>ждёт человека</span><span><i class="d x">✕</i>не сделано</span><span><i class="d n">·</i>не начато</span><span><i class="d na">—</i>не предусмотрено</span><span>· ▶ — передать заявку в журнал заказов (доступно после положительного решения Owner)</span>';
  keys.innerHTML=keyLine();
  vnav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.j===J&&b.dataset.v===(J==='ord'?tab:cur)));
@@ -421,7 +440,9 @@ const TXT={8:'Заказчику нужна передача событий по
 const dlg=$('doc');
 out.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){transfer(g.dataset.go);return;}
- const b=e.target.closest('.bk');if(!b)return;const t=(XT[b.dataset.n]||{})['b'+b.dataset.b]||['',''];
+ const lb=e.target.closest('[data-ln]');if(lb){const L=LT[lb.dataset.ln]||{},i=+lb.dataset.li,x=i<3?(L.v||[])[i]:L.f;
+  $('doch').textContent=lb.dataset.ln+' · '+LDOC[i];$('docm').textContent=(i<3?'подготовил ':'утвердил ')+(x?x[0]+' · '+x[1]+' '+x[2]:'')+' · образец текста';$('doct').textContent=ltxt[i];dlg.showModal();return;}
+ const b=e.target.closest('.bk');if(!b||b.disabled)return;const t=(XT[b.dataset.n]||{})['b'+b.dataset.b]||['',''];
  $('doch').textContent=b.dataset.n+' · блок '+b.dataset.b+' · '+DOC[b.dataset.b];
  $('docm').textContent='завершён '+t[0]+' '+t[1]+' · образец текста';
  $('doct').textContent=b.classList.contains('warn')?'Важное замечание: заказчик не указал, есть ли доступ к контейнеру GTM.':b.classList.contains('no')?'Не берём: сопровождение сервера не наша услуга.':TXT[b.dataset.b];dlg.showModal();});
