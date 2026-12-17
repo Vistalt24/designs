@@ -203,29 +203,14 @@ tr.new td{animation:hl 2.4s ease}
 .tabnote b{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font:500 13px/18px var(--font);box-shadow:0 4px 16px var(--sh);z-index:20}
 aside .grp{font:600 12px/16px var(--font);color:var(--mut);padding:12px 12px 4px;text-transform:none}
-.themes{display:flex;gap:6px;padding:12px 12px 0}
+.themes{display:flex;gap:6px}.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px}.hrow .themes button{flex:none;padding:0 14px}
 .themes button{flex:1;border:1px solid var(--line);background:var(--surf);border-radius:6px;min-height:36px;cursor:pointer;font:500 13px/18px var(--font)}
 .themes button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--accs)}
 </style></head><body>
 <div class="shell">
-<aside>
- <div class="sec">Управление заказами</div>
- <div class="hint">Журнал заявок и журнал заказов · макет · все записи вымышленные</div>
- <nav class="vnav" id="vnav">
-  <div class="grp">Журнал заявок</div>
-  <button type="button" data-j="req" data-v="nav" class="on">Навигатор<small>3.1 · приём заявки</small></button>
-  <button type="button" data-j="req" data-v="kon">Конструктор<small>3.2 · Архитектор и цепочка</small></button>
-  <button type="button" data-j="req" data-v="exp">Экспресс<small>3.3 · блоки 1–4, 6–11</small></button>
-  <div class="grp">Журнал заказов</div>
-  <button type="button" data-j="ord" data-v="msg">Переписка<small>варианты письма · окончательный · переписка</small></button>
-  <button type="button" data-j="ord" data-v="make">Изготовление<small>разбор задания · план работ</small></button>
-  <button type="button" data-j="ord" data-v="hand">Сдача<small>содержание определим позже</small></button>
- </nav>
- <div class="themes" role="group" aria-label="Тема"><button type="button" data-theme-set="light" aria-pressed="true">Светлая</button><button type="button" data-theme-set="dark" aria-pressed="false">Тёмная</button></div>
- <div class="foot">Левая и правая части при переключении вкладок не меняются. Журнал заказов — в инверсной теме: в светлой он тёмный, в тёмной — светлый.</div>
-</aside>
+
 <main>
- <header><h1>Управление заказами</h1>
+ <header><div class="hrow"><h1>Управление заказами</h1><div class="themes" role="group" aria-label="Тема"><button type="button" data-theme-set="light" aria-pressed="true">Светлая</button><button type="button" data-theme-set="dark" aria-pressed="false">Тёмная</button></div></div>
  <div class="sub">Два журнала одного вида: заявки (Навигатор · Конструктор · Экспресс) и заказы (Переписка · Изготовление · Сдача) · все записи вымышленные</div></header>
 
  <section class="jp" id="jp">
@@ -418,7 +403,7 @@ function ordTable(tab){
  return wrap(Lo.concat(M,Rt),head,body);}
 
 const $=id=>document.getElementById(id);
-const jp=$('jp'),out=$('out'),seg=$('seg'),keys=$('keys'),vnav=$('vnav'),sw=$('jswitch');
+const jp=$('jp'),out=$('out'),seg=$('seg'),keys=$('keys'),sw=$('jswitch');
 let J='req',cur='nav',tab='msg';
 function keyLine(){
  if(J==='ord')return '<span><b>Номер</b>цифры — от заявки, буква — направление работы: '+Object.keys(DIRN).map(k=>k+' — '+DIRN[k]).join(', ')+'</span><span><b>Начало</b>время перехода в журнал заказов; сведения о заявке остаются в журнале заявок</span>';
@@ -445,7 +430,6 @@ function draw(){
  $('legend').innerHTML=ord?(tab==='msg'?'<span><span class="pill p-wait">ждёт наш ответ</span> последнее сообщение от заказчика</span><span><span class="pill p-off">ждём заказчика</span> последнее сообщение наше</span>':'')+'<span>Действия — по образцу журнала заявок. Названия и содержание состояний — позже.</span>':
   '<span><i class="d o">✓</i>сделано</span><span><i class="d r">•</i>работает ИИ</span><span><i class="d w">!</i>ждёт человека</span><span><i class="d x">✕</i>не сделано</span><span><i class="d n">·</i>не начато</span><span><i class="d na">—</i>не предусмотрено</span><span>· ▶ — передать заявку в журнал заказов (доступно после положительного решения Owner)</span>';
  keys.innerHTML=keyLine();
- vnav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.j===J&&b.dataset.v===(J==='ord'?tab:cur)));
 }
 function toast(t){const x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{x.hidden=true},2600);}
 function transfer(n){const r=R.find(x=>x.n===n);if(!r||!canGo(r))return;
@@ -455,7 +439,6 @@ function transfer(n){const r=R.find(x=>x.n===n);if(!r||!canGo(r))return;
  toast(n+' передана в журнал заказов как '+num+' · вкладка «Переписка»');}
 sw.addEventListener('click',()=>{J=J==='ord'?'req':'ord';fresh='';draw();});
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(J==='ord')tab=b.dataset.v;else cur=b.dataset.v;draw();});
-vnav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;J=b.dataset.j;if(J==='ord')tab=b.dataset.v;else cur=b.dataset.v;fresh='';draw();});
 const TXT={8:'Заказчику нужна передача событий покупки из магазина в Google Ads через GTM. Объём совпадает с нашей услугой. Рекомендую брать.',9:'Проверил анализ Советника: требования заказчика учтены, план реалистичен.',10:'Берём. Отклик — по тексту Architect, ставка в пределах бюджета заказчика, срок 3 дня.'};
 const dlg=$('doc');
 out.addEventListener('click',e=>{
