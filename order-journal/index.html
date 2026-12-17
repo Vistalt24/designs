@@ -348,15 +348,16 @@ const V={
 };
 /* «Изготовление»: группа «Разбор задания» (по вкладке «Разбор задания» карточки) и «План работ» (по вкладке «План работ») */
 const MK={
- 'Г-014':{q:[2,2],ag:[3,3,true],own:2,bl:[3,7]},
- 'М-012':{q:[1,2],ag:[2,3,false],own:0,bl:[0,5]},
- 'С-009':{q:[3,3],ag:[3,3,true],own:0,bl:[6,6]}
+ 'Г-014':{q:[2,2],ag:[3,3,true],ar:'Наум',own:2,bl:[3,7]},
+ 'М-012':{q:[1,2],ag:[2,3,false],ar:'Стивен',own:0,bl:[0,5]},
+ 'С-009':{q:[3,3],ag:[3,3,true],ar:'Алекс',own:0,bl:[6,6]}
 };
 const mkCell=(k,v,tab,extra)=>'<button type="button" class="mk" data-mk="'+tab+'" title="Открыть в карточке заказа: вкладка «'+tab+'»"><span class="k">'+k+'</span><span class="v">'+v+'</span>'+(extra||'')+'</button>';
-const MAKEC=[['вопросы заказчику',112,'','сколько вопросов заказчику отвечено из заданных (блок 3 вкладки «Разбор задания»)'],['согласование',124,'','блок 6 «На согласование»: разбор согласован, предложения Architect согласованы'],['вопросы Owner',104,'','вопросы, ждущие решения Owner (раздел «Нужно от вас»)'],['блоки',112,'','полностью выполненные блоки плана из всех']];
-function makeCells(o){const m=MK[o.n];if(!m)return ['<span class="why">разбора ещё нет</span>','<span class="why">—</span>','<span class="why">—</span>','<span class="why">плана нет</span>'];
+const MAKEC=[['вопросы заказчику',112,'','сколько вопросов заказчику отвечено из заданных (блок 3 вкладки «Разбор задания»)'],['согласование',124,'','блок 6 «На согласование»: разбор согласован, предложения Architect согласованы'],['архитектор',96,'','Architect, ответственный за заказ (поле «Architect» карточки)'],['вопросы Owner',104,'','вопросы, ждущие решения Owner (раздел «Нужно от вас»)'],['блоки',112,'','полностью выполненные блоки плана из всех']];
+function makeCells(o){const m=MK[o.n];if(!m)return ['<span class="why">разбора ещё нет</span>','<span class="why">—</span>','<span class="why">—</span>','<span class="why">—</span>','<span class="why">плана нет</span>'];
  return [mkCell('отвечено',m.q[0]+' из '+m.q[1],'Разбор задания'),
   mkCell(m.ag[2]?'<span class="ok">разбор согласован</span>':'на согласовании',m.ag[0]+' из '+m.ag[1]+' предл.','Разбор задания'),
+  '<b title="Architect заказа">'+esc(m.ar)+'</b>',
   m.own?'<button type="button" class="qown" data-mk="Нужно от вас" title="Открыть вопросы и решения">'+m.own+' ждут вас</button>':'<span class="why" title="вопросов к вам нет">—</span>',
   mkCell('выполнено',m.bl[0]+' из '+m.bl[1],'План работ','<span class="mbar"><b style="width:'+(m.bl[1]?m.bl[0]/m.bl[1]*100:0)+'%"></b></span>')];}
 const LDOC=['Вариант 1','Вариант 2','Вариант 3','Окончательный вариант'];
@@ -412,7 +413,7 @@ function ordTable(tab){
    '<td class="R r2"><span class="dur'+(o.e?'':' go')+'">'+o.dur+'</span></td>'+
    '<td class="R r1"><span class="acts">'+ib('arc','Отправить в архив',false)+ib('del','Удалить',true)+'</span></td></tr>').join('');
  const head='<tr class="grp"><th class="L l1"></th><th class="L l2">Заказ</th><th class="L l3"></th><th class="L l4"></th>'+
-  (msg?'<th class="mid" colspan="3">Варианты письма</th><th class="mid gs">Окончательный</th><th class="mid gs">Переписка</th>':make?'<th class="mid" colspan="2">Разбор задания <span class="prop">предложение</span></th><th class="mid gs" colspan="2">План работ</th>':'<th class="mid">'+TABS[tab]+' <span>· содержание вкладки определим позже</span></th>')+
+  (msg?'<th class="mid" colspan="3">Варианты письма</th><th class="mid gs">Окончательный</th><th class="mid gs">Переписка</th>':make?'<th class="mid" colspan="2">Разбор задания <span class="prop">предложение</span></th><th class="mid gs" colspan="3">План работ</th>':'<th class="mid">'+TABS[tab]+' <span>· содержание вкладки определим позже</span></th>')+
   '<th class="R r4">Итог</th><th class="R r3"></th><th class="R r2"></th><th class="R r1"></th></tr><tr>'+lh+(msg||make?(msg?MSGC:MAKEC).map(c=>'<th'+(c[3]?' title="'+esc(c[3])+'"':'')+'>'+c[0]+'</th>').join(''):'<th></th>')+rh+'</tr>';
  return wrap(Lo.concat(M,Rt),head,body);}
 
@@ -439,7 +440,7 @@ function draw(){
  $('idea-rp').textContent=ord?'состояние заказа, окончание, продолжительность, действия — не меняется':'рекомендация по блокам 8–10, окончание, продолжительность, действия — не меняется';
  $('chips').innerHTML=ord?'<span class="on">Все <b>'+O.length+'</b></span><span>Архив <b>0</b></span>':
   '<span class="on">Все <b>'+R.length+'</b></span><span>Требуют внимания <b>1</b></span><span>Ждут вашего решения <b>1</b></span><span>Архив <b>0</b></span>';
- $('tabnote').innerHTML=ord?(tab==='msg'?'<div class="tabnote">Вкладка <b>«Переписка»</b>: три варианта письма, окончательный вариант и переписка — та же переписка, что в карточке заявки (второй вход). Зелёный значок — письмо есть (нажмите, чтобы открыть), серый — письма нет.</div>':tab==='make'?'<div class="tabnote">Вкладка <b>«Изготовление»</b>: группа «Разбор задания» — итоги вкладки «Разбор задания» карточки заказа (вопросы заказчику, согласование) — <i>предложение Architect</i>; группа «План работ» — вопросы, ждущие вашего решения, и выполненные блоки плана. Нажатие открывает соответствующую вкладку карточки заказа.</div>':'<div class="tabnote">Вкладка <b>«'+TABS[tab]+'»</b>: содержание средней части определим позже.</div>'):'';
+ $('tabnote').innerHTML=ord?(tab==='msg'?'<div class="tabnote">Вкладка <b>«Переписка»</b>: три варианта письма, окончательный вариант и переписка — та же переписка, что в карточке заявки (второй вход). Зелёный значок — письмо есть (нажмите, чтобы открыть), серый — письма нет.</div>':tab==='make'?'<div class="tabnote">Вкладка <b>«Изготовление»</b>: группа «Разбор задания» — итоги вкладки «Разбор задания» карточки заказа (вопросы заказчику, согласование) — <i>предложение Architect</i>; группа «План работ» — Architect заказа, вопросы, ждущие вашего решения, и выполненные блоки плана. Нажатие открывает соответствующую вкладку карточки заказа.</div>':'<div class="tabnote">Вкладка <b>«'+TABS[tab]+'»</b>: содержание средней части определим позже.</div>'):'';
  out.innerHTML='<div class="vt">'+(ord?ordTable(tab):reqTable(cur))+'</div>';
  $('legend').innerHTML=ord?(tab==='msg'?'<span><span class="pill p-wait">ждёт наш ответ</span> последнее сообщение от заказчика</span><span><span class="pill p-off">ждём заказчика</span> последнее сообщение наше</span>':'')+'<span>Действия — по образцу журнала заявок. Названия и содержание состояний — позже.</span>':
   '<span><i class="d o">✓</i>сделано</span><span><i class="d r">•</i>работает ИИ</span><span><i class="d w">!</i>ждёт человека</span><span><i class="d x">✕</i>не сделано</span><span><i class="d n">·</i>не начато</span><span><i class="d na">—</i>не предусмотрено</span><span>· ▶ — передать заявку в журнал заказов (доступно после положительного решения Owner)</span>';
