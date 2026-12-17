@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Журнал заказов — макет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Брендбук Quartet 4 (panel/static/brandbook.css), светлая и тёмная тема */
+:root{color-scheme:light;
+--bg:#F4F6F9;--surf:#FFFFFF;--sub:#EEF1F5;--line:#DDE2E9;--strong:#C3CAD5;--input:#808A9A;
+--ink:#111827;--mut:#5B6473;--dis:#9AA3B2;--on:#FFFFFF;
+--acc:#2F5BEA;--acch:#2449C8;--focus:#9DB4F7;--accs:#E8EEFD;
+--ns-f:#4B5563;--ns-b:#EEF0F3;--ns-d:#9CA3AF;
+--ip-f:#5B21B6;--ip-b:#EFE9FE;--ip-d:#7C3AED;
+--wt-f:#92400E;--wt-b:#FEF3C7;--wt-d:#D97706;--wt-s:#FFFBEB;
+--dn-f:#065F46;--dn-b:#D9F7E8;--dn-d:#10B981;
+--er-f:#991B1B;--er-b:#FEE2E2;--er-d:#DC2626;
+--font:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--sh:rgba(17,24,39,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#111214;--surf:#1A1B1E;--sub:#222327;--line:#2E3035;--strong:#3F4248;--input:#7A828E;
+--ink:#ECEDEE;--mut:#A1A4AB;--dis:#5E626A;--on:#0B0C0E;
+--acc:#C8F53C;--acch:#DAFF5C;--focus:rgba(200,245,60,.45);--accs:#262E10;
+--ns-f:#C5C8CE;--ns-b:#26282D;--ns-d:#8E939C;--ip-f:#D2BCFF;--ip-b:#2B1F4A;--ip-d:#A97BFF;
+--wt-f:#FFD66B;--wt-b:#3A2E0B;--wt-d:#FFC02E;--wt-s:#221D0C;--dn-f:#7CF0CC;--dn-b:#0E3329;--dn-d:#3EE0B0;
+--er-f:#FF9AAE;--er-b:#3D1520;--er-d:#FF5470;--sh:rgba(0,0,0,.45)}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#111214;--surf:#1A1B1E;--sub:#222327;--line:#2E3035;--strong:#3F4248;--input:#7A828E;
+--ink:#ECEDEE;--mut:#A1A4AB;--dis:#5E626A;--on:#0B0C0E;
+--acc:#C8F53C;--acch:#DAFF5C;--focus:rgba(200,245,60,.45);--accs:#262E10;
+--ns-f:#C5C8CE;--ns-b:#26282D;--ns-d:#8E939C;--ip-f:#D2BCFF;--ip-b:#2B1F4A;--ip-d:#A97BFF;
+--wt-f:#FFD66B;--wt-b:#3A2E0B;--wt-d:#FFC02E;--wt-s:#221D0C;--dn-f:#7CF0CC;--dn-b:#0E3329;--dn-d:#3EE0B0;
+--er-f:#FF9AAE;--er-b:#3D1520;--er-d:#FF5470;--sh:rgba(0,0,0,.45)}
+
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/22px var(--font);overflow-x:clip}
+button{font:inherit;color:inherit}
+.shell{display:flex;min-height:100%}
+/* боковое меню — как menu.js */
+aside{width:248px;flex:none;background:var(--sub);border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside .sec{font:600 15px/22px var(--font);padding:0 12px 4px}
+aside .hint{font:400 12px/16px var(--font);color:var(--mut);padding:0 12px 16px}
+.vnav button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-radius:6px;font:500 14px/20px var(--font);cursor:pointer;margin-bottom:2px;min-height:44px}
+.vnav button small{display:block;font:400 12px/16px var(--font);color:var(--mut)}
+.vnav button:hover{background:var(--surf)}
+.vnav button.on{background:var(--accs);color:var(--acc)}
+aside .foot{font:400 12px/16px var(--font);color:var(--mut);padding:16px 12px 0;border-top:1px solid var(--line);margin-top:16px}
+header{margin:-20px -24px 0;background:var(--surf);border-bottom:1px solid var(--line);padding:16px 24px}
+.sub{color:var(--mut);font:400 12px/16px var(--font);margin-top:4px}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:400 14px/22px var(--font);background:var(--surf);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--focus);border-color:var(--acc)}
+main{flex:1;padding:20px 24px 40px;display:grid;gap:16px;align-content:start}
+.mock{background:var(--wt-s);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:400 12px/16px var(--font)}
+.mock b{color:var(--wt-f)}
+.head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+h1{font:600 28px/36px var(--font);letter-spacing:-.4px;margin:0}
+h2{font:600 18px/26px var(--font);margin:0}
+.meta{color:var(--mut);font:400 12px/16px var(--font)}
+.stages{display:flex;gap:6px;flex-wrap:wrap}
+.stages span{padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surf);font:500 13px/18px var(--font);color:var(--mut)}
+.stages span.on{background:var(--accs);border-color:var(--acc);color:var(--acc)}
+
+.jp{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;padding:3px;background:var(--sub);border-radius:10px;gap:2px}
+.seg button{border:0;background:none;padding:0 18px;min-height:38px;border-radius:8px;font:500 14px/20px var(--font);color:var(--mut);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.seg button i{font-style:normal;font:600 11px/16px var(--mono);color:var(--dis)}
+.seg button[aria-pressed=true]{background:var(--surf);color:var(--ink);box-shadow:0 1px 3px var(--sh),0 0 0 1px var(--line)}
+.seg button[aria-pressed=true] i{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:400 12px/18px var(--font);background:var(--surf)}
+.chips span.on{background:var(--accs);border-color:var(--acc);color:var(--acc);font-weight:600}
+.chips b{margin-left:4px}
+.all{display:inline-flex;gap:8px;align-items:center;font:400 13px/18px var(--font);color:var(--mut);cursor:pointer;min-height:38px}
+.all input{width:18px;height:18px;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+
+/* журнал */
+.vt{display:grid;gap:6px}
+.vt h3{margin:6px 0 0;font:600 15px/22px var(--font)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+th,td{padding:0 8px;height:50px;border-bottom:1px solid var(--line);background:var(--surf);text-align:left;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tbody tr:last-child td{border-bottom:0}
+thead th{background:var(--sub);height:auto;padding:6px 8px;font:600 12px/16px var(--font);color:var(--mut);vertical-align:bottom;white-space:normal}
+thead tr.grp th{padding:7px 8px 5px;font:600 12px/16px var(--font);color:var(--ink);border-bottom:1px solid var(--line)}
+thead tr.grp th.mid{background:var(--accs);color:var(--acc);text-align:left;padding-left:10px}
+thead tr.grp th.mid span{color:var(--mut);font-weight:400}
+th.c,td.c{text-align:center}
+/* постоянные части закреплены */
+.L{position:sticky;z-index:2}.R{position:sticky;z-index:2}
+thead .L,thead .R{z-index:3}
+.l1{left:0}.l2{left:58px}.l3{left:258px}.l4{left:316px}
+.r1{right:0}.r2{right:108px}.r3{right:194px}.r4{right:278px}
+.l4{border-right:2px solid var(--strong)}
+.r4{border-left:2px solid var(--strong)}
+.acts{display:flex;gap:4px}
+.ib{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--mut);cursor:pointer;padding:0}
+.ib:hover{border-color:var(--acc);color:var(--acc)}
+.ib.del:hover{border-color:var(--er-d);color:var(--er-f)}
+.ib:disabled{opacity:.35;cursor:default;border-color:var(--line);color:var(--mut)}
+.ib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+tbody tr:hover td{background:var(--sub)}
+tr.attn td.l1{box-shadow:inset 3px 0 0 var(--er-d)}
+.num{font:600 12px/16px var(--mono)}
+.title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;line-height:17px;font-size:13px}
+.dt{display:grid;line-height:15px;font-size:12px}.dt small{color:var(--mut);font-size:12px}
+.mid-cell{animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mid-cell{animation:none}}
+/* отметки */
+.d{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:600 11px/1 var(--font)}
+.d.o{background:var(--dn-b);color:var(--dn-f)}
+.d.r{background:var(--ip-b);color:var(--ip-f)}
+.d.w{background:var(--wt-b);color:var(--wt-f);box-shadow:0 0 0 1px var(--wt-d)}
+.d.x{background:var(--er-b);color:var(--er-f)}
+.d.n{background:var(--ns-b);color:var(--ns-d)}
+.d.na{color:var(--dis)}
+.tm{font:400 12px/16px var(--mono);color:var(--mut)}
+.ok{color:var(--dn-f)}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font:500 12px/18px var(--font);white-space:nowrap}
+.p-run{background:var(--ip-b);color:var(--ip-f)}.p-wait{background:var(--wt-b);color:var(--wt-f)}
+.p-done{background:var(--dn-b);color:var(--dn-f)}.p-off{background:var(--ns-b);color:var(--ns-f)}.p-err{background:var(--er-b);color:var(--er-f)}
+.dir{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--sub);font:600 12px/1 var(--font);margin-right:6px;vertical-align:middle}
+.dur{font:500 12px/16px var(--font)}.dur.go{color:var(--ip-f)}.dur.go::before{content:"● ";font-size:9px;vertical-align:1px}
+.why{color:var(--mut);font-size:12px}
+.bk{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--dn-d);border-radius:6px;background:var(--dn-b);color:var(--dn-f);cursor:pointer;padding:0;vertical-align:middle}
+.bk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bk.warn{border-color:var(--wt-d);background:var(--wt-b);color:var(--wt-f)}
+.bk.no{border-color:var(--er-d);background:var(--er-b);color:var(--er-f)}
+.bk:hover{border-color:var(--acc);color:var(--acc)}
+td .bt{display:inline-grid;vertical-align:middle;margin-left:6px;text-align:left}
+thead tr.grp th.gs{border-left:1px solid var(--line);text-align:center;padding-left:4px}
+.own{display:inline-flex;gap:6px;align-items:center;cursor:pointer}.own input{width:18px;height:18px;accent-color:var(--dn-d)}
+dialog.doc{border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:18px 20px}
+dialog.doc::backdrop{background:rgba(17,24,39,.35)}
+dialog.doc h4{margin:0 0 4px;font:600 16px/24px var(--font)}dialog.doc p{margin:8px 0 0}
+dialog.doc .x{float:right}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font:400 12px/22px var(--font);align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mut);font:400 12px/18px var(--font)}
+.keys b{color:var(--ink);font-weight:600;margin-right:3px}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+.idea div{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surf)}
+.idea div.m{border-color:var(--acc);background:var(--accs)}
+.idea b{display:block;font:600 13px/18px var(--font)}.idea p{margin:0;color:var(--mut);font:400 12px/16px var(--font)}
+
+@media(max-width:900px){.shell{flex-direction:column}aside{width:auto;height:auto;position:static}.vnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}aside .foot{display:none}main{padding:16px}header{margin:-16px -16px 0;padding:12px 16px}}
+@media(max-width:600px){.idea{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1;padding:0 8px;justify-content:center}h1{font-size:24px;line-height:30px}}
+/* ===== Журнал заказов: инверсия темы (в светлой — тёмный, в тёмной — светлый) ===== */
+.ord{color-scheme:dark;
+--bg:#111214;--surf:#1A1B1E;--sub:#222327;--line:#2E3035;--strong:#4A4E55;--input:#7A828E;
+--ink:#ECEDEE;--mut:#A1A4AB;--dis:#5E626A;--on:#0B0C0E;
+--acc:#C8F53C;--acch:#DAFF5C;--focus:rgba(200,245,60,.45);--accs:#262E10;
+--ns-f:#C5C8CE;--ns-b:#26282D;--ns-d:#8E939C;--ip-f:#D2BCFF;--ip-b:#2B1F4A;--ip-d:#A97BFF;
+--wt-f:#FFD66B;--wt-b:#3A2E0B;--wt-d:#FFC02E;--wt-s:#221D0C;--dn-f:#7CF0CC;--dn-b:#0E3329;--dn-d:#3EE0B0;
+--er-f:#FF9AAE;--er-b:#3D1520;--er-d:#FF5470;--sh:rgba(0,0,0,.45);
+background:var(--surf);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ord{color-scheme:light;
+--bg:#F4F6F9;--surf:#FFFFFF;--sub:#EEF1F5;--line:#DDE2E9;--strong:#C3CAD5;--input:#808A9A;
+--ink:#111827;--mut:#5B6473;--dis:#9AA3B2;--on:#FFFFFF;
+--acc:#2F5BEA;--acch:#2449C8;--focus:#9DB4F7;--accs:#E8EEFD;
+--ns-f:#4B5563;--ns-b:#EEF0F3;--ns-d:#9CA3AF;--ip-f:#5B21B6;--ip-b:#EFE9FE;--ip-d:#7C3AED;
+--wt-f:#92400E;--wt-b:#FEF3C7;--wt-d:#D97706;--wt-s:#FFFBEB;--dn-f:#065F46;--dn-b:#D9F7E8;--dn-d:#10B981;
+--er-f:#991B1B;--er-b:#FEE2E2;--er-d:#DC2626;--sh:rgba(17,24,39,.10)}}
+:root[data-theme=dark] .ord{color-scheme:light;
+--bg:#F4F6F9;--surf:#FFFFFF;--sub:#EEF1F5;--line:#DDE2E9;--strong:#C3CAD5;--input:#808A9A;
+--ink:#111827;--mut:#5B6473;--dis:#9AA3B2;--on:#FFFFFF;
+--acc:#2F5BEA;--acch:#2449C8;--focus:#9DB4F7;--accs:#E8EEFD;
+--ns-f:#4B5563;--ns-b:#EEF0F3;--ns-d:#9CA3AF;--ip-f:#5B21B6;--ip-b:#EFE9FE;--ip-d:#7C3AED;
+--wt-f:#92400E;--wt-b:#FEF3C7;--wt-d:#D97706;--wt-s:#FFFBEB;--dn-f:#065F46;--dn-b:#D9F7E8;--dn-d:#10B981;
+--er-f:#991B1B;--er-b:#FEE2E2;--er-d:#DC2626;--sh:rgba(17,24,39,.10)}
+.ord h2,.ord .meta{color:inherit}
+.ord .meta{color:var(--mut)}
+
+/* переход между журналами */
+.jbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.jswitch{display:inline-flex;gap:8px;align-items:center;min-height:38px;padding:0 14px;border:1px solid var(--acc);border-radius:8px;background:var(--surf);color:var(--acc);font:600 13px/18px var(--font);cursor:pointer}
+.jswitch:hover{background:var(--accs)}
+.jswitch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib.go{border-color:var(--acc);color:var(--acc)}
+.ib.go:hover{background:var(--accs)}
+.moved{font:400 12px/16px var(--font);color:var(--mut)}
+.moved b{font:600 12px/16px var(--mono);color:var(--acc)}
+tr.new td{animation:hl 2.4s ease}
+@keyframes hl{0%,40%{background:var(--accs)}100%{background:var(--surf)}}
+@media (prefers-reduced-motion:reduce){tr.new td{animation:none;background:var(--accs)}}
+.empty-mid{color:var(--mut);font:400 12px/16px var(--font);white-space:normal}
+.tabnote{border:1px dashed var(--strong);border-radius:8px;padding:8px 12px;color:var(--mut);font:400 12px/16px var(--font)}
+.tabnote b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font:500 13px/18px var(--font);box-shadow:0 4px 16px var(--sh);z-index:20}
+aside .grp{font:600 12px/16px var(--font);color:var(--mut);padding:12px 12px 4px;text-transform:none}
+.themes{display:flex;gap:6px;padding:12px 12px 0}
+.themes button{flex:1;border:1px solid var(--line);background:var(--surf);border-radius:6px;min-height:36px;cursor:pointer;font:500 13px/18px var(--font)}
+.themes button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--accs)}
+</style></head><body>
+<div class="shell">
+<aside>
+ <div class="sec">Управление заказами</div>
+ <div class="hint">Журнал заявок и журнал заказов · макет · все записи вымышленные</div>
+ <nav class="vnav" id="vnav">
+  <div class="grp">Журнал заявок</div>
+  <button type="button" data-j="req" data-v="nav" class="on">Навигатор<small>3.1 · приём заявки</small></button>
+  <button type="button" data-j="req" data-v="kon">Конструктор<small>3.2 · Архитектор и цепочка</small></button>
+  <button type="button" data-j="req" data-v="exp">Экспресс<small>3.3 · блоки 1–4, 6–11</small></button>
+  <div class="grp">Журнал заказов</div>
+  <button type="button" data-j="ord" data-v="msg">Переписка<small>содержание определим позже</small></button>
+  <button type="button" data-j="ord" data-v="make">Изготовление<small>содержание определим позже</small></button>
+  <button type="button" data-j="ord" data-v="hand">Сдача<small>содержание определим позже</small></button>
+ </nav>
+ <div class="themes" role="group" aria-label="Тема"><button type="button" data-theme-set="light" aria-pressed="true">Светлая</button><button type="button" data-theme-set="dark" aria-pressed="false">Тёмная</button></div>
+ <div class="foot">Левая и правая части при переключении вкладок не меняются. Журнал заказов — в инверсной теме: в светлой он тёмный, в тёмной — светлый.</div>
+</aside>
+<main>
+ <header><h1>Управление заказами</h1>
+ <div class="sub">Два журнала одного вида: заявки (Навигатор · Конструктор · Экспресс) и заказы (Переписка · Изготовление · Сдача) · все записи вымышленные</div></header>
+
+ <section class="jp" id="jp">
+  <div class="bar">
+   <div class="jbar"><h2 id="jtitle">Журнал заявок</h2><button type="button" class="jswitch" id="jswitch"></button></div>
+   <div class="seg" role="group" aria-label="Вкладка в середине журнала" id="seg"></div>
+  </div>
+  <div class="idea">
+   <div><b id="idea-l">Заявка</b><p id="idea-lp">номер, название, начало, биржа — не меняется</p></div>
+   <div class="m"><b id="idea-mid">Навигатор</b><p>столбцы выбранной вкладки — меняются кнопками</p></div>
+   <div><b id="idea-r">Итог</b><p id="idea-rp">рекомендация по блокам 8–10, окончание, продолжительность, действия — не меняется</p></div>
+  </div>
+  <div class="bar">
+   <div class="chips" id="chips"></div>
+  </div>
+  <div id="tabnote"></div>
+  <div id="out"></div>
+  <div class="legend" id="legend"></div>
+  <div class="keys" id="keys"></div>
+ </section>
+ <section class="jp">
+  <h2>Заметка к макету</h2>
+  <textarea id="note1" placeholder="что изменить во внешнем виде журнала заказов"></textarea>
+  <h2>Чего не хватает</h2>
+  <textarea id="note2" placeholder="Что должно быть, но нет; что лишнее; вопросы"></textarea>
+  <div class="meta">Заметки сохраняются только в этом браузере.</div>
+ </section>
+<dialog class="doc" id="doc"><button type="button" class="ib x" id="docx" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h4 id="doch"></h4><div class="meta" id="docm"></div><p id="doct"></p></dialog>
+</main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+{
+const AB=[1,2,3,4,6,7];
+const XT={
+ 'Н-023':{a:['16.12','10:05'],b8:['16.12','10:40'],b9:['16.12','11:20']},
+ 'Н-022':{a:['15.12','22:30'],b8:['15.12','23:10'],b9:['15.12','23:40'],b10:['16.12','00:15']},
+ 'Н-021':{a:['15.12','17:40'],b8:['15.12','18:10'],b9:['15.12','18:35'],b10:['15.12','19:05'],o:['15.12','19:50']},
+ 'Н-018':{a:['14.12','20:30'],b8:['14.12','21:15'],b9:['14.12','21:50'],b10:['14.12','22:20'],o:['15.12','09:10']},
+ 'Н-017':{a:['14.12','11:30'],b8:['14.12','12:05'],b9:['14.12','12:40'],b10:['14.12','13:10'],o:['14.12','13:45']},
+ 'Н-016':{a:['13.12','16:10'],b8:['13.12','16:25'],b9:['13.12','16:40'],b10:['13.12','16:52'],o:['13.12','17:00']}
+};
+const DOC={8:'Анализ Советника',9:'Проверка Помощника Советника',10:'Окончательное заключение Советника'};
+const BL=['Что требует заказчик','Как будем выполнять','Знания и решения','Чего не хватает','Отклики конкурентов','Предварительный план','Заключение Architect','Анализ Советника','Проверка помощника','Заключение Советника','Решение Owner'];
+const MARK={o:'✓',r:'•',w:'!',x:'✕',n:'·',na:'—'};
+const RV={'Н-022':['+','!','+'],'Н-021':['+','+','+'],'Н-018':['-','-','-'],'Н-017':['+','+','+'],'Н-016':['+','+','+']};
+const RVW={'+':'за','-':'против','!':'есть сомнения'};
+/* направления работы — существующие буквы Quartet 4 (Г, М, С, И, А) */
+const DIRN={'Г':'GA4 / GTM','М':'Merchant Center','С':'технический SEO','И':'исправление результатов ИИ','А':'Google Ads'};
+function recOf(r){if(r.ex[0]==='-')return['p-off','Не оценивалась','заявка отсеяна до Экспресса'];
+ const v=RV[r.n];if(!v)return['p-off','В обработке','не все блоки 8–10 завершены'];
+ const tip='Анализ Советника: '+RVW[v[0]]+' · Проверка Помощника: '+RVW[v[1]]+' · Заключение Советника: '+RVW[v[2]];
+ if(v.every(x=>x==='+'))return['p-done','Берём',tip];if(v.every(x=>x==='-'))return['p-err','Не берём',tip];return['p-wait','Требует внимания',tip];}
+/* образцы заявок */
+const R=[
+ {n:'Н-024',d:'Г',t:'GA4: события покупки не доходят до Google Ads',s:['16.12','09:42'],x:'Upwork',
+  nav:{src:'Советник',card:1,to:['16.12','09:44']},
+  kon:[['o','09:44'],['o','Алекс'],['o','09:51'],['r',''],['n','']],ex:'ooorrnnnnn',st:'run',e:null,dur:'3 ч 18 м'},
+ {n:'Н-023',d:'М',t:'Merchant Center: 140 товаров отклонены',s:['16.12','08:15'],x:'Freelancer',
+  nav:{src:'E-mail',card:1,to:['16.12','08:16']},
+  kon:[['o','08:16'],['o','Стивен'],['o','08:30'],['o','08:41'],['o','08:44']],ex:'ooooooooor',st:'run',e:null,dur:'4 ч 45 м'},
+ {n:'Н-022',d:'Г',t:'Consent Mode v2 в GTM для интернет-магазина',s:['15.12','21:07'],x:'Malt',
+  nav:{src:'Советник',card:1,to:['15.12','21:08']},
+  kon:[['o','21:08'],['o','Наум'],['o','21:20'],['o','21:34'],['o','21:36']],ex:'oooooooooo',st:'wait',e:null,dur:'15 ч 53 м'},
+ {n:'Н-021',d:'С',t:'Технический SEO-аудит магазина на Shopify',s:['15.12','16:30'],x:'Upwork',
+  nav:{src:'E-mail',card:1,to:['15.12','16:31']},
+  kon:[['o','16:31'],['o','Алекс'],['o','16:40'],['o','16:52'],['o','16:55']],ex:'oooooooooo',st:'done',e:['15.12','19:52'],dur:'3 ч 22 м'},
+ {n:'Н-020',d:'А',t:'Перенос конверсий из UA в Google Ads',s:['15.12','13:12'],x:'Kleinanzeigen',
+  nav:{src:'Советник',card:1,to:['15.12','13:40']},
+  kon:[['o','13:40'],['o','Стивен'],['x','срок 2 ч прошёл'],['n',''],['n','']],ex:'nnnnnnnnnn',st:'err',e:null,dur:'23 ч 48 м',attn:1},
+ {n:'Н-019',d:'И',t:'Переписать описания товаров, сделанные ИИ',s:['15.12','11:02'],x:'Freelancer',
+  nav:{src:'E-mail',card:1,to:null},
+  kon:[['na',''],['na',''],['na',''],['na',''],['na','']],ex:'----------',st:'cut',e:['15.12','11:03'],dur:'1 м'},
+ {n:'Н-018',d:'Г',t:'Server-side GTM на собственном сервере',s:['14.12','18:40'],x:'Upwork',
+  nav:{src:'E-mail',card:1,to:['14.12','18:41']},
+  kon:[['o','18:41'],['o','Наум'],['o','18:55'],['o','19:10'],['o','19:12']],ex:'oooooooooo',st:'no',e:['15.12','09:10'],dur:'14 ч 30 м'},
+ {n:'Н-017',d:'Г',t:'GA4 и отчёт в Looker Studio для агентства',s:['14.12','10:05'],x:'Malt',
+  nav:{src:'Советник',card:1,to:['14.12','10:06']},
+  kon:[['o','10:06'],['o','Алекс'],['o','10:15'],['o','10:31'],['o','10:33']],ex:'oooooooooo',st:'done',e:['14.12','13:47'],dur:'3 ч 42 м'},
+ {n:'Н-016',d:'М',t:'Фид Merchant Center для трёх стран',s:['13.12','15:22'],x:'Upwork',
+  nav:{src:'E-mail',card:1,to:['13.12','15:23']},
+  kon:[['o','15:23'],['o','Стивен'],['o','15:31'],['o','15:44'],['o','15:45']],ex:'oooooooooo',st:'done',e:['13.12','17:01'],dur:'1 ч 39 м'}
+];
+/* образцы заказов, переданных раньше: цифры номера от заявки, буква — направление */
+const O=[
+ {n:'Г-014',from:'Н-014',t:'Аудит событий GA4 перед миграцией',s:['13.12','09:30'],x:'Upwork',dur:'4 д 1 ч'},
+ {n:'М-012',from:'Н-012',t:'Отклонённые товары: цена и наличие',s:['12.12','14:05'],x:'Freelancer',dur:'4 д 20 ч'},
+ {n:'С-009',from:'Н-009',t:'Индексация и канонические адреса блога',s:['10.12','11:40'],x:'Malt',e:['15.12','18:00'],dur:'5 д 6 ч'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const book=(n,i,t,no)=>'<button type="button" class="bk'+(no?' '+no:'')+'" data-n="'+n+'" data-b="'+i+'" title="'+(no==='no'?'Против · ':(no==='warn'?'Есть сомнения · ':'За · '))+'Открыть: '+DOC[i]+'" aria-label="Открыть: '+DOC[i]+'"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg></button><span class="dt bt">'+t[0]+'<small>'+t[1]+'</small></span>';
+const dot=(m,tip)=>{const k=m==='-'?'na':m;return '<i class="d '+k+'" title="'+esc(tip)+'">'+MARK[k]+'</i>'};
+const V={
+ nav:{name:'Навигатор',sub:'3.1 · приём заявки',
+  cols:[['Источник заявки',130],['Карточка создана',96,'c'],['Передана в Конструктор',150]],
+  cells:r=>{const v=r.nav;return [esc(v.src),v.card?dot('o','карточка создана'):dot('n','карточки нет'),
+   v.to?'<span class="dt">'+v.to[0]+'<small>'+v.to[1]+'</small></span>':dot('na','не передана')]}},
+ kon:{name:'Конструктор',sub:'3.2 · Архитектор и цепочка',
+  cols:[['Архитектор',110],['Дата и время получения',130],['Цепочка создана',96,'c']],
+  cells:r=>{const k=r.kon,day=r.nav.to?r.nav.to[0]:'';return [
+   k[1][0]==='o'?'<b>'+esc(k[1][1])+'</b>':dot(k[1][0],'Архитектор'),
+   k[2][0]==='o'?'<span class="dt">'+day+'<small>'+esc(k[2][1])+'</small></span>':
+    (k[2][0]==='x'?dot('x','не получена')+' <span class="why">'+esc(k[2][1])+'</span>':dot(k[2][0],'не получена')),
+   dot(k[3][0],k[3][0]==='o'?'цепочка создана '+k[3][1]:(k[3][0]==='r'?'цепочка создаётся — работает ИИ':'цепочки нет'))]}},
+ exp:{name:'Экспресс',sub:'3.3 · блоки 1–4, 6–11',
+  groups:[['Архитектор · блоки 1–7',7],['8',1],['9',1],['10',1],['11',1]],
+  cols:AB.map(i=>[String(i),36,'c',i+'. '+BL[i-1]]).concat([['Завершено',90],['Анализ Советника',100,'c'],['Проверка Помощника',100,'c'],['Заключение Советника',100,'c'],['Решение Owner',84,'c']]),
+  cells:r=>{const t=XT[r.n]||{};
+   const arch=AB.map(i=>dot(r.ex[i-1],i+'. '+BL[i-1]));
+   const fin=t.a?'<span class="dt">'+t.a[0]+'<small>'+t.a[1]+'</small></span>':(r.ex[0]==='-'?dot('na','не предусмотрено'):'<span class="why">—</span>');
+   const doc=(k,i)=>{const m=r.ex[i-1];if(t[k]){const vv=(RV[r.n]||[])[i-8];return book(r.n,i,t[k],vv==='-'?'no':(vv==='!'?'warn':''));}return dot(m,i+'. '+BL[i-1]+(m==='r'?' — работает ИИ':''));};
+   const own=r.ex[0]==='-'?dot('na','не предусмотрено'):'<label class="own" title="Решение Owner — заглушка: просто отметка"><input type="checkbox"'+(t.o?' checked':'')+(r.ex[9]==='o'?'':' disabled')+'>'+(t.o?'<span class="tm">'+t.o[1]+'</span>':'')+'</label>';
+   return arch.concat([fin,doc('b8',8),doc('b9',9),doc('b10',10),own]);}}
+};
+const TABS={msg:'Переписка',make:'Изготовление',hand:'Сдача'};
+const IC={arc:'<path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/>',work:'<path d="M8 5l11 7-11 7z"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',to:'<path d="M5 12h14M13 6l6 6-6 6"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>'};
+const ib=(k,t,off,extra)=>'<button type="button" class="ib'+(k==='del'?' del':'')+(extra||'')+'" title="'+t+'" aria-label="'+t+'"'+(off?' disabled':'')+'><svg viewBox="0 0 24 24">'+IC[k]+'</svg></button>';
+const moved={};
+const canGo=r=>recOf(r)[1]==='Берём'&&!!(XT[r.n]||{}).o&&!moved[r.n];
+function acts(r){const busy=r.st==='run'||r.st==='wait'||r.st==='err';
+ const go=canGo(r);
+ const goTitle=moved[r.n]?'Уже в журнале заказов: '+moved[r.n]:(go?'Передать в журнал заказов (→ Переписка)':'Передать в журнал заказов — недоступно: нет положительного решения Owner');
+ return '<span class="acts">'+ib('arc','Отправить в архив',false)+
+  '<button type="button" class="ib'+(go?' go':'')+'" data-go="'+r.n+'" title="'+goTitle+'" aria-label="'+goTitle+'"'+(go?'':' disabled')+'><svg viewBox="0 0 24 24">'+IC.work+'</svg></button>'+
+  ib('del','Удалить'+(busy?' — недоступно: есть работа':''),busy)+'</span>';}
+const L=[['№',58],['Заявка',200],['Начало',58],['Биржа',108]];
+function wrap(cols,head,body){
+ const w=cols.reduce((a,c)=>a+c[1],0),col=cols.map(c=>'<col style="width:'+c[1]+'px">').join('');
+ return '<div class="scroll"><table style="min-width:'+w+'px"><colgroup>'+col+'</colgroup><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>';}
+function reqTable(k){
+ const v=V[k],Rt=[['Итоговая рекомендация',140],['Окончание',84],['Длительность',86],['Действия',108]];
+ const lh=L.map((c,i)=>'<th class="L l'+(i+1)+'">'+c[0]+'</th>').join('');
+ const mh=v.cols.map(c=>'<th class="'+(c[2]||'')+'"'+(c[3]?' title="'+esc(c[3])+'"':'')+'>'+esc(c[0])+'</th>').join('');
+ const rh='<th class="R r4">Итоговая рекомендация</th><th class="R r3">Окончание</th><th class="R r2">Длит.</th><th class="R r1">Действия</th>';
+ const body=R.map(r=>{
+  const mc=v.cells(r).map((h,i)=>'<td class="mid-cell '+(v.cols[i][2]||'')+'">'+h+'</td>').join('');
+  const rec=moved[r.n]?'<span class="moved">в журнале заказов <b>'+moved[r.n]+'</b></span>':(q=>'<span class="pill '+q[0]+'" title="'+esc(q[2])+'">'+q[1]+'</span>')(recOf(r));
+  return '<tr'+(r.attn?' class="attn"':'')+'><td class="L l1 num">'+r.n+'</td><td class="L l2"><span class="title" title="'+esc(r.t)+'">'+esc(r.t)+'</span></td>'+
+   '<td class="L l3"><span class="dt">'+r.s[0]+'<small>'+r.s[1]+'</small></span></td><td class="L l4">'+esc(r.x)+'</td>'+mc+
+   '<td class="R r4">'+rec+'</td>'+
+   '<td class="R r3">'+(r.e?'<span class="dt">'+r.e[0]+'<small>'+r.e[1]+'</small></span>':'<span class="why">—</span>')+'</td>'+
+   '<td class="R r2"><span class="dur'+(r.e?'':' go')+'">'+r.dur+'</span></td><td class="R r1">'+acts(r)+'</td></tr>';}).join('');
+ const head='<tr class="grp"><th class="L l1"></th><th class="L l2">Заявка</th><th class="L l3"></th><th class="L l4"></th>'+
+  (v.groups?v.groups.map((g,i)=>'<th class="mid'+(i?' gs':'')+'" colspan="'+g[1]+'">'+(i?'Блок '+g[0]:v.name+' <span>· '+g[0]+'</span>')+'</th>').join(''):'<th class="mid" colspan="'+v.cols.length+'">'+v.name+' <span>· '+v.sub+'</span></th>')+
+  '<th class="R r4">Итог</th><th class="R r3"></th><th class="R r2"></th><th class="R r1"></th></tr><tr>'+lh+mh+rh+'</tr>';
+ return wrap(L.concat(v.cols,Rt),head,body);}
+let fresh='';
+function ordTable(tab){
+ const Lo=[['№',58],['Заказ',200],['Начало',58],['Биржа',108]],M=[['',560]],Rt=[['Состояние',140],['Окончание',84],['Длительность',86],['Действия',108]];
+ const lh=Lo.map((c,i)=>'<th class="L l'+(i+1)+'">'+c[0]+'</th>').join('');
+ const rh='<th class="R r4">Состояние</th><th class="R r3">Окончание</th><th class="R r2">Длит.</th><th class="R r1">Действия</th>';
+ const body=O.map(o=>'<tr'+(o.n===fresh?' class="new"':'')+'><td class="L l1 num" title="из заявки '+o.from+' · '+esc(DIRN[o.n[0]])+'">'+o.n+'</td>'+
+   '<td class="L l2"><span class="title" title="'+esc(o.t)+'">'+esc(o.t)+'</span></td>'+
+   '<td class="L l3"><span class="dt" title="время перехода в журнал заказов">'+o.s[0]+'<small>'+o.s[1]+'</small></span></td><td class="L l4">'+esc(o.x)+'</td>'+
+   '<td class="mid-cell"><span class="empty-mid">—</span></td>'+
+   '<td class="R r4"><span class="pill p-off" title="названия и содержание состояний определим позже">—</span></td>'+
+   '<td class="R r3">'+(o.e?'<span class="dt">'+o.e[0]+'<small>'+o.e[1]+'</small></span>':'<span class="why">—</span>')+'</td>'+
+   '<td class="R r2"><span class="dur'+(o.e?'':' go')+'">'+o.dur+'</span></td>'+
+   '<td class="R r1"><span class="acts">'+ib('arc','Отправить в архив',false)+ib('del','Удалить',true)+'</span></td></tr>').join('');
+ const head='<tr class="grp"><th class="L l1"></th><th class="L l2">Заказ</th><th class="L l3"></th><th class="L l4"></th>'+
+  '<th class="mid">'+TABS[tab]+' <span>· содержание вкладки определим позже</span></th>'+
+  '<th class="R r4">Итог</th><th class="R r3"></th><th class="R r2"></th><th class="R r1"></th></tr><tr>'+lh+'<th></th>'+rh+'</tr>';
+ return wrap(Lo.concat(M,Rt),head,body);}
+
+const $=id=>document.getElementById(id);
+const jp=$('jp'),out=$('out'),seg=$('seg'),keys=$('keys'),vnav=$('vnav'),sw=$('jswitch');
+let J='req',cur='nav',tab='msg';
+function keyLine(){
+ if(J==='ord')return '<span><b>Номер</b>цифры — от заявки, буква — направление работы: '+Object.keys(DIRN).map(k=>k+' — '+DIRN[k]).join(', ')+'</span><span><b>Начало</b>время перехода в журнал заказов; сведения о заявке остаются в журнале заявок</span>';
+ if(cur==='exp')return AB.concat([8,9,10,11]).map(i=>'<span><b>'+i+'</b>'+esc(BL[i-1])+'</span>').join('')+'<span>· книжечка — открыть документ; итоговая рекомендация — по трём выводам блоков 8–10</span>';
+ return '';}
+function draw(){
+ const ord=J==='ord';
+ jp.classList.toggle('ord',ord);
+ $('jtitle').textContent=ord?'Журнал заказов':'Журнал заявок';
+ sw.innerHTML=ord?'<svg viewBox="0 0 24 24">'+IC.back+'</svg>Журнал заявок':'Журнал заказов<svg viewBox="0 0 24 24">'+IC.to+'</svg>';
+ sw.title=ord?'Вернуться к журналу заявок':'Открыть журнал заказов (только просмотр)';
+ seg.setAttribute('aria-label',ord?'Вкладка журнала заказов':'Этап в середине журнала');
+ seg.innerHTML=ord?Object.keys(TABS).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===tab)+'">'+TABS[k]+'</button>').join(''):
+  [['nav','3.1'],['kon','3.2'],['exp','3.3']].map(x=>'<button type="button" data-v="'+x[0]+'" aria-pressed="'+(x[0]===cur)+'"><i>'+x[1]+'</i>'+V[x[0]].name+'</button>').join('');
+ $('idea-l').textContent=ord?'Заказ':'Заявка';
+ $('idea-lp').textContent=ord?'номер (буква направления), название, начало — время перехода, биржа — не меняется':'номер, название, начало, биржа — не меняется';
+ $('idea-mid').textContent=ord?TABS[tab]:V[cur].name;
+ $('idea-r').textContent=ord?'Состояние':'Итог';
+ $('idea-rp').textContent=ord?'состояние заказа, окончание, продолжительность, действия — не меняется':'рекомендация по блокам 8–10, окончание, продолжительность, действия — не меняется';
+ $('chips').innerHTML=ord?'<span class="on">Все <b>'+O.length+'</b></span><span>Архив <b>0</b></span>':
+  '<span class="on">Все <b>'+R.length+'</b></span><span>Требуют внимания <b>1</b></span><span>Ждут вашего решения <b>1</b></span><span>Архив <b>0</b></span>';
+ $('tabnote').innerHTML=ord?'<div class="tabnote">Вкладка <b>«'+TABS[tab]+'»</b>: содержание средней части определим позже, начиная с «Переписки».</div>':'';
+ out.innerHTML='<div class="vt">'+(ord?ordTable(tab):reqTable(cur))+'</div>';
+ $('legend').innerHTML=ord?'<span>Действия — по образцу журнала заявок. Названия и содержание состояний — позже.</span>':
+  '<span><i class="d o">✓</i>сделано</span><span><i class="d r">•</i>работает ИИ</span><span><i class="d w">!</i>ждёт человека</span><span><i class="d x">✕</i>не сделано</span><span><i class="d n">·</i>не начато</span><span><i class="d na">—</i>не предусмотрено</span><span>· ▶ — передать заявку в журнал заказов (доступно после положительного решения Owner)</span>';
+ keys.innerHTML=keyLine();
+ vnav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.j===J&&b.dataset.v===(J==='ord'?tab:cur)));
+}
+function toast(t){const x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{x.hidden=true},2600);}
+function transfer(n){const r=R.find(x=>x.n===n);if(!r||!canGo(r))return;
+ const num=r.d+'-'+n.split('-')[1],d=new Date(),p=v=>String(v).padStart(2,'0');
+ O.unshift({n:num,from:n,t:r.t,s:[p(d.getDate())+'.'+p(d.getMonth()+1),p(d.getHours())+':'+p(d.getMinutes())],x:r.x,dur:'0 м'});
+ moved[n]=num;fresh=num;J='ord';tab='msg';draw();window.scrollTo({top:jp.offsetTop-8,behavior:'smooth'});
+ toast(n+' передана в журнал заказов как '+num+' · вкладка «Переписка»');}
+sw.addEventListener('click',()=>{J=J==='ord'?'req':'ord';fresh='';draw();});
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(J==='ord')tab=b.dataset.v;else cur=b.dataset.v;draw();});
+vnav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;J=b.dataset.j;if(J==='ord')tab=b.dataset.v;else cur=b.dataset.v;fresh='';draw();});
+const TXT={8:'Заказчику нужна передача событий покупки из магазина в Google Ads через GTM. Объём совпадает с нашей услугой. Рекомендую брать.',9:'Проверил анализ Советника: требования заказчика учтены, план реалистичен.',10:'Берём. Отклик — по тексту Architect, ставка в пределах бюджета заказчика, срок 3 дня.'};
+const dlg=$('doc');
+out.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){transfer(g.dataset.go);return;}
+ const b=e.target.closest('.bk');if(!b)return;const t=(XT[b.dataset.n]||{})['b'+b.dataset.b]||['',''];
+ $('doch').textContent=b.dataset.n+' · блок '+b.dataset.b+' · '+DOC[b.dataset.b];
+ $('docm').textContent='завершён '+t[0]+' '+t[1]+' · образец текста';
+ $('doct').textContent=b.classList.contains('warn')?'Важное замечание: заказчик не указал, есть ли доступ к контейнеру GTM.':b.classList.contains('no')?'Не берём: сопровождение сервера не наша услуга.':TXT[b.dataset.b];dlg.showModal();});
+$('docx').addEventListener('click',()=>dlg.close());
+const TKEY='order-journal-mockup-theme';
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===t)));try{localStorage.setItem(TKEY,t)}catch(e){}}
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeSet)));
+let th='light';try{th=localStorage.getItem(TKEY)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
+setTheme(th);
+const KEY='order-journal-mockup-notes';let notes={};try{notes=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+['note1','note2'].forEach(id=>{const t=$(id);t.value=notes[id]||'';t.addEventListener('input',()=>{notes[id]=t.value;try{localStorage.setItem(KEY,JSON.stringify(notes))}catch(e){}})});
+const h=location.hash.slice(1);if(h==='orders'){J='ord';}
+draw();
+}
+</script>
+</body></html>
