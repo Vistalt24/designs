@@ -120,6 +120,12 @@ tr.attn td.l1{box-shadow:inset 3px 0 0 var(--er-d)}
 .ok{color:var(--dn-f)}
 .pill{display:inline-block;border-radius:999px;padding:2px 9px;font:500 12px/18px var(--font);white-space:nowrap}
 .p-run{background:var(--ip-b);color:var(--ip-f)}.p-wait{background:var(--wt-b);color:var(--wt-f)}
+.mk{display:flex;flex-direction:column;gap:3px;line-height:1;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mk .k{font:500 11px/13px var(--font);color:var(--input)}.mk .v{font:600 13px/16px var(--font)}
+.mk:hover .v{text-decoration:underline}
+.mbar{display:block;width:84px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.mbar b{display:block;height:100%;background:var(--dn-d)}
+.qown{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;font:600 12px/16px var(--font);background:var(--wt-d);color:#1a1300}
+.prop{font:500 10px/12px var(--font);color:var(--input);margin-left:4px;font-style:italic}
 .p-done{background:var(--dn-b);color:var(--dn-f)}.p-off{background:var(--ns-b);color:var(--ns-f)}.p-err{background:var(--er-b);color:var(--er-f)}
 .dir{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--sub);font:600 12px/1 var(--font);margin-right:6px;vertical-align:middle}
 .dur{font:500 12px/16px var(--font)}.dur.go{color:var(--ip-f)}.dur.go::before{content:"● ";font-size:9px;vertical-align:1px}
@@ -212,7 +218,7 @@ aside .grp{font:600 12px/16px var(--font);color:var(--mut);padding:12px 12px 4px
   <button type="button" data-j="req" data-v="exp">Экспресс<small>3.3 · блоки 1–4, 6–11</small></button>
   <div class="grp">Журнал заказов</div>
   <button type="button" data-j="ord" data-v="msg">Переписка<small>варианты письма · окончательный · переписка</small></button>
-  <button type="button" data-j="ord" data-v="make">Изготовление<small>содержание определим позже</small></button>
+  <button type="button" data-j="ord" data-v="make">Изготовление<small>разбор задания · план работ</small></button>
   <button type="button" data-j="ord" data-v="hand">Сдача<small>содержание определим позже</small></button>
  </nav>
  <div class="themes" role="group" aria-label="Тема"><button type="button" data-theme-set="light" aria-pressed="true">Светлая</button><button type="button" data-theme-set="dark" aria-pressed="false">Тёмная</button></div>
@@ -340,6 +346,19 @@ const V={
    const own=r.ex[0]==='-'?dot('na','не предусмотрено'):'<label class="own" title="Решение Owner — заглушка: просто отметка"><input type="checkbox"'+(t.o?' checked':'')+(r.ex[9]==='o'?'':' disabled')+'>'+(t.o?'<span class="tm">'+t.o[1]+'</span>':'')+'</label>';
    return arch.concat([fin,doc('b8',8),doc('b9',9),doc('b10',10),own]);}}
 };
+/* «Изготовление»: группа «Разбор задания» (по вкладке «Разбор задания» карточки) и «План работ» (по вкладке «План работ») */
+const MK={
+ 'Г-014':{q:[2,2],ag:[3,3,true],own:2,bl:[3,7]},
+ 'М-012':{q:[1,2],ag:[2,3,false],own:0,bl:[0,5]},
+ 'С-009':{q:[3,3],ag:[3,3,true],own:0,bl:[6,6]}
+};
+const mkCell=(k,v,tab,extra)=>'<button type="button" class="mk" data-mk="'+tab+'" title="Открыть в карточке заказа: вкладка «'+tab+'»"><span class="k">'+k+'</span><span class="v">'+v+'</span>'+(extra||'')+'</button>';
+const MAKEC=[['вопросы заказчику',112,'','сколько вопросов заказчику отвечено из заданных (блок 3 вкладки «Разбор задания»)'],['согласование',124,'','блок 6 «На согласование»: разбор согласован, предложения Architect согласованы'],['вопросы Owner',104,'','вопросы, ждущие решения Owner (раздел «Нужно от вас»)'],['блоки',112,'','полностью выполненные блоки плана из всех']];
+function makeCells(o){const m=MK[o.n];if(!m)return ['<span class="why">разбора ещё нет</span>','<span class="why">—</span>','<span class="why">—</span>','<span class="why">плана нет</span>'];
+ return [mkCell('отвечено',m.q[0]+' из '+m.q[1],'Разбор задания'),
+  mkCell(m.ag[2]?'<span class="ok">разбор согласован</span>':'на согласовании',m.ag[0]+' из '+m.ag[1]+' предл.','Разбор задания'),
+  m.own?'<button type="button" class="qown" data-mk="Нужно от вас" title="Открыть вопросы и решения">'+m.own+' ждут вас</button>':'<span class="why" title="вопросов к вам нет">—</span>',
+  mkCell('выполнено',m.bl[0]+' из '+m.bl[1],'План работ','<span class="mbar"><b style="width:'+(m.bl[1]?m.bl[0]/m.bl[1]*100:0)+'%"></b></span>')];}
 const LDOC=['Вариант 1','Вариант 2','Вариант 3','Окончательный вариант'];
 const ltxt={0:'Здравствуйте! Готовы проверить события GA4 перед миграцией: сверим карту событий, найдём пропуски и дубли, проверим покупку на тестовом заказе. Срок — 3 дня.',1:'Добрый день! Посмотрели ваш проект: начнём с доступа к GA4 и GTM, затем аудит событий и отчёт с исправлениями. Срок — 3 дня.',2:'Здравствуйте! Сделаем аудит событий GA4 до миграции и передадим список правок для разработчика. Срок — 4 дня.',3:'Здравствуйте! Готовы проверить события GA4 перед миграцией: сверим карту событий, найдём пропуски и дубли, проверим покупку на тестовом заказе. Срок — 3 дня, начнём сразу после доступа.'};
 const DOCSVG='<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg>';
@@ -381,20 +400,20 @@ function reqTable(k){
  return wrap(L.concat(v.cols,Rt),head,body);}
 let fresh='';
 function ordTable(tab){
- const msg=tab==='msg',Lo=[['№',58],['Заказ',200],['Начало',58],['Биржа',108]],M=msg?MSGC:[['',560]],Rt=[['Состояние',140],['Окончание',84],['Длительность',86],['Действия',108]];
+ const msg=tab==='msg',make=tab==='make',Lo=[['№',58],['Заказ',200],['Начало',58],['Биржа',108]],M=msg?MSGC:(make?MAKEC:[['',560]]),Rt=[['Состояние',140],['Окончание',84],['Длительность',86],['Действия',108]];
  const lh=Lo.map((c,i)=>'<th class="L l'+(i+1)+'">'+c[0]+'</th>').join('');
  const rh='<th class="R r4">Состояние</th><th class="R r3">Окончание</th><th class="R r2">Длит.</th><th class="R r1">Действия</th>';
  const body=O.map(o=>'<tr'+(o.n===fresh?' class="new"':'')+'><td class="L l1 num" title="из заявки '+o.from+' · '+esc(DIRN[o.n[0]])+'">'+o.n+'</td>'+
    '<td class="L l2"><span class="title" title="'+esc(o.t)+'">'+esc(o.t)+'</span></td>'+
    '<td class="L l3"><span class="dt" title="время перехода в журнал заказов">'+o.s[0]+'<small>'+o.s[1]+'</small></span></td><td class="L l4">'+esc(o.x)+'</td>'+
-   (msg?(L=>[0,1,2].map(i=>'<td class="mid-cell">'+lcell(o.n,i,L.v&&L.v[i])+'</td>').join('')+'<td class="mid-cell">'+lcell(o.n,3,L.f)+'</td><td class="mid-cell">'+ccell(L.c)+'</td>')(LT[o.n]||{}):'<td class="mid-cell"><span class="empty-mid">—</span></td>')+
+   (msg?(L=>[0,1,2].map(i=>'<td class="mid-cell">'+lcell(o.n,i,L.v&&L.v[i])+'</td>').join('')+'<td class="mid-cell">'+lcell(o.n,3,L.f)+'</td><td class="mid-cell">'+ccell(L.c)+'</td>')(LT[o.n]||{}):(make?makeCells(o).map(h=>'<td class="mid-cell">'+h+'</td>').join(''):'<td class="mid-cell"><span class="empty-mid">—</span></td>'))+
    '<td class="R r4"><span class="pill p-off" title="названия и содержание состояний определим позже">—</span></td>'+
    '<td class="R r3">'+(o.e?'<span class="dt">'+o.e[0]+'<small>'+o.e[1]+'</small></span>':'<span class="why">—</span>')+'</td>'+
    '<td class="R r2"><span class="dur'+(o.e?'':' go')+'">'+o.dur+'</span></td>'+
    '<td class="R r1"><span class="acts">'+ib('arc','Отправить в архив',false)+ib('del','Удалить',true)+'</span></td></tr>').join('');
  const head='<tr class="grp"><th class="L l1"></th><th class="L l2">Заказ</th><th class="L l3"></th><th class="L l4"></th>'+
-  (msg?'<th class="mid" colspan="3">Варианты письма</th><th class="mid gs">Окончательный</th><th class="mid gs">Переписка</th>':'<th class="mid">'+TABS[tab]+' <span>· содержание вкладки определим позже</span></th>')+
-  '<th class="R r4">Итог</th><th class="R r3"></th><th class="R r2"></th><th class="R r1"></th></tr><tr>'+lh+(msg?MSGC.map(c=>'<th'+(c[3]?' title="'+esc(c[3])+'"':'')+'>'+c[0]+'</th>').join(''):'<th></th>')+rh+'</tr>';
+  (msg?'<th class="mid" colspan="3">Варианты письма</th><th class="mid gs">Окончательный</th><th class="mid gs">Переписка</th>':make?'<th class="mid" colspan="2">Разбор задания <span class="prop">предложение</span></th><th class="mid gs" colspan="2">План работ</th>':'<th class="mid">'+TABS[tab]+' <span>· содержание вкладки определим позже</span></th>')+
+  '<th class="R r4">Итог</th><th class="R r3"></th><th class="R r2"></th><th class="R r1"></th></tr><tr>'+lh+(msg||make?(msg?MSGC:MAKEC).map(c=>'<th'+(c[3]?' title="'+esc(c[3])+'"':'')+'>'+c[0]+'</th>').join(''):'<th></th>')+rh+'</tr>';
  return wrap(Lo.concat(M,Rt),head,body);}
 
 const $=id=>document.getElementById(id);
@@ -420,7 +439,7 @@ function draw(){
  $('idea-rp').textContent=ord?'состояние заказа, окончание, продолжительность, действия — не меняется':'рекомендация по блокам 8–10, окончание, продолжительность, действия — не меняется';
  $('chips').innerHTML=ord?'<span class="on">Все <b>'+O.length+'</b></span><span>Архив <b>0</b></span>':
   '<span class="on">Все <b>'+R.length+'</b></span><span>Требуют внимания <b>1</b></span><span>Ждут вашего решения <b>1</b></span><span>Архив <b>0</b></span>';
- $('tabnote').innerHTML=ord?(tab==='msg'?'<div class="tabnote">Вкладка <b>«Переписка»</b>: три варианта письма, окончательный вариант и переписка — та же переписка, что в карточке заявки (второй вход). Зелёный значок — письмо есть (нажмите, чтобы открыть), серый — письма нет.</div>':'<div class="tabnote">Вкладка <b>«'+TABS[tab]+'»</b>: содержание средней части определим позже.</div>'):'';
+ $('tabnote').innerHTML=ord?(tab==='msg'?'<div class="tabnote">Вкладка <b>«Переписка»</b>: три варианта письма, окончательный вариант и переписка — та же переписка, что в карточке заявки (второй вход). Зелёный значок — письмо есть (нажмите, чтобы открыть), серый — письма нет.</div>':tab==='make'?'<div class="tabnote">Вкладка <b>«Изготовление»</b>: группа «Разбор задания» — итоги вкладки «Разбор задания» карточки заказа (вопросы заказчику, согласование) — <i>предложение Architect</i>; группа «План работ» — вопросы, ждущие вашего решения, и выполненные блоки плана. Нажатие открывает соответствующую вкладку карточки заказа.</div>':'<div class="tabnote">Вкладка <b>«'+TABS[tab]+'»</b>: содержание средней части определим позже.</div>'):'';
  out.innerHTML='<div class="vt">'+(ord?ordTable(tab):reqTable(cur))+'</div>';
  $('legend').innerHTML=ord?(tab==='msg'?'<span><span class="pill p-wait">ждёт наш ответ</span> последнее сообщение от заказчика</span><span><span class="pill p-off">ждём заказчика</span> последнее сообщение наше</span>':'')+'<span>Действия — по образцу журнала заявок. Названия и содержание состояний — позже.</span>':
   '<span><i class="d o">✓</i>сделано</span><span><i class="d r">•</i>работает ИИ</span><span><i class="d w">!</i>ждёт человека</span><span><i class="d x">✕</i>не сделано</span><span><i class="d n">·</i>не начато</span><span><i class="d na">—</i>не предусмотрено</span><span>· ▶ — передать заявку в журнал заказов (доступно после положительного решения Owner)</span>';
@@ -440,6 +459,7 @@ const TXT={8:'Заказчику нужна передача событий по
 const dlg=$('doc');
 out.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){transfer(g.dataset.go);return;}
+ const mb=e.target.closest('[data-mk]');if(mb){toast('Откроется карточка заказа '+mb.closest('tr').querySelector('.num').textContent+' · '+mb.dataset.mk);return;}
  const lb=e.target.closest('[data-ln]');if(lb){const L=LT[lb.dataset.ln]||{},i=+lb.dataset.li,x=i<3?(L.v||[])[i]:L.f;
   $('doch').textContent=lb.dataset.ln+' · '+LDOC[i];$('docm').textContent=(i<3?'подготовил ':'утвердил ')+(x?x[0]+' · '+x[1]+' '+x[2]:'')+' · образец текста';$('doct').textContent=ltxt[i];dlg.showModal();return;}
  const b=e.target.closest('.bk');if(!b||b.disabled)return;const t=(XT[b.dataset.n]||{})['b'+b.dataset.b]||['',''];
