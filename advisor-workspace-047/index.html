@@ -225,6 +225,8 @@ textarea { min-height:56px; padding:8px var(--q-input-px); }
 .mk-detail { display:grid; grid-template-columns:160px 1fr; gap:6px 12px; font-size:14px; padding:12px 14px; }
 .mk-detail .k { color:var(--muted); }
 .tbl td.wrapt { white-space:normal; }
+.tablewrap.mk-full, .tablewrap.mk-full .tbl { overflow:visible !important; max-height:none !important; }
+
 .mk-cg h2 { margin:20px 0 10px; } .mk-cg h2 span { font-size:12px; color:var(--muted); margin-left:6px; font-weight:400; }
 .mk-cgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; align-items:start; }
 .mk-cc { padding:16px 20px; display:flex; flex-direction:column; gap:8px; min-width:0; }
@@ -299,7 +301,7 @@ section.mkv { display:none; } section.mkv.on { display:block; }
 <main class="content"><div class="wrap">
 
   <div class="page-sticky">
-    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 6 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
+    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 7 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
     <div class="pagetabs">
       <div class="tabs-left">
         <button type="button" data-tab="plan" class="on">Мой план</button>
@@ -308,9 +310,6 @@ section.mkv { display:none; } section.mkv.on { display:block; }
         <button type="button" data-tab="methods">Методички<span class="nav44-tc">5</span></button>
         <button type="button" data-tab="disp">Диспетчер<span class="nav44-tc">1</span></button>
       </div>
-      <span class="tabs-actions">
-        <label class="archive-toggle"><input type="checkbox"> <span>Показать архив</span></label>
-      </span>
     </div>
   </div>
 
@@ -326,28 +325,24 @@ section.mkv { display:none; } section.mkv.on { display:block; }
           <div class="mk-orders"><a href="#">050</a><a href="#">049</a></div>
           <div class="mk-lim"><span>5 ч</span><div class="mk-bar"><i style="width:7%"></i></div><b>7 %</b></div>
           <div class="mk-lim"><span>Неделя</span><div class="mk-bar"><i style="width:4%"></i></div><b>4 %</b></div>
-          <button class="btn sm" type="button">Назначить поручение</button>
         </div>
         <div class="card mk-arch">
           <div class="top"><span class="name">Стивен</span><span class="mk-st run">выполняет</span></div>
           <div class="mk-orders"><a href="#">043</a></div>
           <div class="mk-lim"><span>5 ч</span><div class="mk-bar"><i style="width:14%"></i></div><b>14 %</b></div>
           <div class="mk-lim"><span>Неделя</span><div class="mk-bar"><i style="width:69%"></i></div><b>69 %</b></div>
-          <button class="btn sm" type="button">Назначить поручение</button>
         </div>
         <div class="card mk-arch">
           <div class="top"><span class="name">Наум</span><span class="mk-st warn">ждёт Owner</span></div>
           <div class="mk-orders"><a href="#">047</a></div>
           <div class="mk-lim"><span>5 ч</span><div class="mk-bar"><i style="width:2%"></i></div><b>2 %</b></div>
           <div class="mk-lim"><span>Неделя</span><div class="mk-bar w"><i style="width:71%"></i></div><b>71 %</b></div>
-          <button class="btn sm" type="button">Назначить поручение</button>
         </div>
         <div class="card mk-arch">
           <div class="top"><span class="name">Олег</span><span class="mk-st bad">лимит исчерпан</span></div>
           <div class="mk-orders"><span class="meta">заказов нет</span></div>
           <div class="mk-lim"><span>5 ч</span><div class="mk-bar"><i style="width:0%"></i></div><b>0 %</b></div>
           <div class="mk-lim"><span>Неделя</span><div class="mk-bar b"><i style="width:100%"></i></div><b>100 %</b></div>
-          <button class="btn sm" type="button" disabled title="Недельный лимит исчерпан до 24.12 17:00">Назначить поручение</button>
         </div>
       </div>
       <div class="meta mk-rules">Правила назначения: при недельном лимите от 90 % большие задания не назначаются.</div>
@@ -357,7 +352,7 @@ section.mkv { display:none; } section.mkv.on { display:block; }
       <div class="row between"><h2>Общая очередь заданий <span class="l44-cnt">4</span></h2>
         <button class="btn sm primary" type="button">+ Создать задание</button>
       </div>
-      <div class="card tablewrap"><table class="tbl">
+      <div class="card tablewrap mk-full"><table class="tbl">
         <thead><tr><th>№</th><th>Название задания</th><th>Приоритет</th><th>Объём</th><th>Утверждение Owner</th><th>Действие</th></tr></thead>
         <tbody>
           <tr><td><b>4</b></td><td class="wrapt">Рабочее пространство Советника: 5 вкладок</td><td class="mk-ord">1 <button title="выше">↑</button> <button title="ниже">↓</button></td><td>большое</td><td><span class="mk-st ok">утверждено</span></td><td class="wrapt"><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">Редактировать</button> · <span class="mk-assign"><button class="mk-linkbtn" type="button">Назначить ▾</button></span></td></tr>
