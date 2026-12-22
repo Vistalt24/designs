@@ -225,6 +225,17 @@ textarea { min-height:56px; padding:8px var(--q-input-px); }
 .mk-detail { display:grid; grid-template-columns:160px 1fr; gap:6px 12px; font-size:14px; padding:12px 14px; }
 .mk-detail .k { color:var(--muted); }
 .tbl td.wrapt { white-space:normal; }
+.mk-orders { display:flex; gap:6px; flex-wrap:wrap; }
+.mk-orders a { font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; border:1px solid var(--line); padding:2px 8px; }
+.mk-orders a:hover { border-color:var(--accent); }
+.mk-rules { font-size:12px; margin-top:4px; }
+.mk-assign { position:relative; display:inline-block; }
+.mk-menu { display:none; position:absolute; right:0; top:100%; z-index:6; background:var(--card); border:1px solid var(--line); box-shadow:0 2px 6px rgba(0,0,0,.15); min-width:130px; }
+.mk-assign.open .mk-menu { display:flex; flex-direction:column; }
+.mk-menu button { font:inherit; font-size:13px; text-align:left; padding:6px 12px; border:none; background:none; color:var(--ink); cursor:pointer; }
+.mk-menu button:hover { background:var(--q-accent-subtle); } .mk-menu button:disabled { color:var(--muted); cursor:default; }
+.tbl tr.mk-done td { background:var(--q-status-done-bg); }
+
 .mk-po { display:flex; flex-direction:column; gap:4px; font-size:13px; }
 .mk-po-h { color:var(--muted); font-size:12px; }
 .mk-po a { color:var(--ink); text-decoration:none; border-left:2px solid var(--accent); padding-left:8px; }
@@ -279,7 +290,7 @@ section.mkv { display:none; } section.mkv.on { display:block; }
 <main class="content"><div class="wrap">
 
   <div class="page-sticky">
-    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 4 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
+    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 5 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
     <div class="pagetabs">
       <div class="tabs-left">
         <button type="button" data-tab="plan" class="on">Мой план</button>
@@ -299,122 +310,66 @@ section.mkv { display:none; } section.mkv.on { display:block; }
   <!-- ===================== 1. МОЙ ПЛАН ===================== -->
   <section class="mkv on" data-view="plan">
     <div class="mk-sec">
-      <div class="row between"><h2>Architect</h2><span class="meta">поручения — из журнала заказов</span></div>
+      <div class="row between"><h2>Architect</h2><span class="meta">из журнала заказов и карты лимитов</span></div>
       <div class="mk-grid4">
         <div class="card mk-arch">
           <div class="top"><span class="name">Алекс</span><span class="mk-st run">выполняет</span></div>
-          <div class="mk-po">
-            <div class="mk-po-h">Текущие поручения</div>
-            <a href="#">050 · 1.1 — Единая связь Owner с Architect: выкладка</a>
-            <a href="#">049 · 1.4 — Скорость страниц: приёмка Owner</a>
-          </div>
+          <div class="mk-orders"><a href="#">050</a><a href="#">049</a></div>
           <div class="mk-lim"><span>5 ч</span><div class="mk-bar"><i style="width:7%"></i></div><b>7 %</b></div>
           <div class="mk-lim"><span>Неделя</span><div class="mk-bar"><i style="width:4%"></i></div><b>4 %</b></div>
           <button class="btn sm" type="button">Назначить поручение</button>
         </div>
         <div class="card mk-arch">
           <div class="top"><span class="name">Стивен</span><span class="mk-st run">выполняет</span></div>
-          <div class="mk-po">
-            <div class="mk-po-h">Текущие поручения</div>
-            <a href="#">043 · 1.31 — Контроль: живая проверка</a>
-          </div>
+          <div class="mk-orders"><a href="#">043</a></div>
           <div class="mk-lim"><span>5 ч</span><div class="mk-bar"><i style="width:14%"></i></div><b>14 %</b></div>
           <div class="mk-lim"><span>Неделя</span><div class="mk-bar"><i style="width:69%"></i></div><b>69 %</b></div>
           <button class="btn sm" type="button">Назначить поручение</button>
         </div>
         <div class="card mk-arch">
           <div class="top"><span class="name">Наум</span><span class="mk-st warn">ждёт Owner</span></div>
-          <div class="mk-po">
-            <div class="mk-po-h">Текущие поручения</div>
-            <a href="#">047 · 2.21 — Контроль Architect: живая проверка</a>
-            <a href="#">047 · 2.22 — Макет рабочего пространства Советника</a>
-          </div>
+          <div class="mk-orders"><a href="#">047</a></div>
           <div class="mk-lim"><span>5 ч</span><div class="mk-bar"><i style="width:2%"></i></div><b>2 %</b></div>
           <div class="mk-lim"><span>Неделя</span><div class="mk-bar w"><i style="width:71%"></i></div><b>71 %</b></div>
           <button class="btn sm" type="button">Назначить поручение</button>
         </div>
         <div class="card mk-arch">
           <div class="top"><span class="name">Олег</span><span class="mk-st bad">лимит исчерпан</span></div>
-          <div class="mk-po">
-            <div class="mk-po-h">Текущие поручения</div>
-            <span class="meta">Сейчас поручений нет</span>
-          </div>
+          <div class="mk-orders"><span class="meta">заказов нет</span></div>
           <div class="mk-lim"><span>5 ч</span><div class="mk-bar"><i style="width:0%"></i></div><b>0 %</b></div>
           <div class="mk-lim"><span>Неделя</span><div class="mk-bar b"><i style="width:100%"></i></div><b>100 %</b></div>
           <button class="btn sm" type="button" disabled title="Недельный лимит исчерпан до 24.12 17:00">Назначить поручение</button>
         </div>
       </div>
+      <div class="meta mk-rules">Правила назначения: при недельном лимите от 90 % большие задания не назначаются.</div>
     </div>
 
     <div class="mk-sec">
-      <div class="row between"><h2>Общая очередь заданий <span class="l44-cnt">5</span></h2>
+      <div class="row between"><h2>Общая очередь заданий <span class="l44-cnt">4</span></h2>
         <button class="btn sm primary" type="button">+ Создать задание</button>
       </div>
       <div class="card tablewrap"><table class="tbl">
         <thead><tr><th>№</th><th>Название задания</th><th>Приоритет</th><th>Объём</th><th>Утверждение Owner</th><th>Действие</th></tr></thead>
         <tbody>
-          <tr><td><b>1</b></td><td class="wrapt">Рабочее пространство Советника: 5 вкладок</td><td class="mk-ord">1 <button title="выше">↑</button> <button title="ниже">↓</button></td><td>большое</td><td><span class="mk-st ok">утверждено</span></td><td class="wrapt"><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">Передать</button></td></tr>
-          <tr><td><b>2</b></td><td class="wrapt">Большой мозг: возобновить плановое обучение</td><td class="mk-ord">2 <button title="выше">↑</button> <button title="ниже">↓</button></td><td>среднее</td><td><span class="mk-st ok">утверждено</span></td><td class="wrapt"><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">Передать</button></td></tr>
-          <tr><td><b>3</b></td><td class="wrapt">Пороги лимитов 70 % / 95 % — согласовать</td><td class="mk-ord">3 <button title="выше">↑</button> <button title="ниже">↓</button></td><td>малое</td><td><span class="mk-st warn">ждёт утверждения</span></td><td class="wrapt"><button class="mk-linkbtn" type="button">Открыть</button></td></tr>
-          <tr><td><b>4</b></td><td class="wrapt">Задержки мелких файлов на сервере — вывод</td><td class="mk-ord">4 <button title="выше">↑</button> <button title="ниже">↓</button></td><td>среднее</td><td><span class="mk-st warn">ждёт утверждения</span></td><td class="wrapt"><button class="mk-linkbtn" type="button">Открыть</button></td></tr>
-          <tr><td><b>5</b></td><td class="wrapt">Сброс кэшей панели: пометка устаревания</td><td class="mk-ord">5 <button title="выше">↑</button> <button title="ниже">↓</button></td><td>среднее</td><td><span class="mk-st idle">отложено</span></td><td class="wrapt"><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">Вернуть в работу</button></td></tr>
+          <tr><td><b>4</b></td><td class="wrapt">Рабочее пространство Советника: 5 вкладок</td><td class="mk-ord">1 <button title="выше">↑</button> <button title="ниже">↓</button></td><td>большое</td><td><span class="mk-st ok">утверждено</span></td><td class="wrapt"><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">Редактировать</button> · <span class="mk-assign"><button class="mk-linkbtn" type="button">Назначить ▾</button></span></td></tr>
+          <tr><td><b>5</b></td><td class="wrapt">Большой мозг: возобновить плановое обучение</td><td class="mk-ord">2 <button title="выше">↑</button> <button title="ниже">↓</button></td><td>среднее</td><td><span class="mk-st ok">утверждено</span></td><td class="wrapt"><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">Редактировать</button> · <span class="mk-assign open"><button class="mk-linkbtn" type="button">Назначить ▾</button><span class="mk-menu"><button type="button">Алекс</button><button type="button">Стивен</button><button type="button">Наум</button><button type="button" disabled title="Недельный лимит исчерпан">Олег</button><button type="button">Советник</button></span></span></td></tr>
+          <tr><td><b>6</b></td><td class="wrapt">Пороги лимитов 70 % / 95 % — согласовать</td><td class="mk-ord">3 <button title="выше">↑</button> <button title="ниже">↓</button></td><td>малое</td><td><span class="mk-st warn">ждёт утверждения</span></td><td class="wrapt"><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">Редактировать</button></td></tr>
+          <tr><td><b>7</b></td><td class="wrapt">Задержки мелких файлов на сервере — вывод</td><td class="mk-ord">4 <button title="выше">↑</button> <button title="ниже">↓</button></td><td>среднее</td><td><span class="mk-st warn">ждёт утверждения</span></td><td class="wrapt"><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">Редактировать</button></td></tr>
         </tbody></table></div>
-      <details class="fold card" open>
-        <summary><span class="arrow">›</span><h3>№ 2 · Большой мозг: возобновить плановое обучение</h3><span class="meta">открытое задание</span></summary>
-        <div class="mk-detail">
-          <span class="k">Описание</span><span>Плановое обучение и разбор опыта не проводились с 20.12; возобновить по расписанию раз в сутки.</span>
-          <span class="k">Критерий готовности</span><span>Два подряд плановых прогона прошли, итог записан в память.</span>
-          <span class="k">Приоритет · объём</span><span>2 · среднее</span>
-          <span class="k">Утверждение Owner</span><span>утверждено 22.12</span>
-          <span class="k">Передать</span><span class="row wrap" style="gap:8px"><select><option>Алекс — неделя 4 %</option><option>Стивен — неделя 69 %</option><option>Наум — неделя 71 %</option><option disabled>Олег — лимит исчерпан</option></select><button class="btn sm primary" type="button">Передать</button></span>
-        </div>
-        <div class="row wrap" style="gap:8px; padding:0 14px 12px"><button class="btn sm" type="button">Редактировать</button><button class="btn sm" type="button">Отложить</button><button class="btn sm" type="button">В архив</button></div>
-      </details>
-      <div class="meta">Передать можно только утверждённое задание. После того как Architect подтвердит получение, задание уходит из очереди и появляется в его текущих поручениях — через существующую систему заказов.</div>
+      <div class="meta">Назначить можно только утверждённое задание. После выбора исполнителя система передаёт поручение через существующий механизм связи, и задание переходит в «Текущие задания».</div>
     </div>
 
     <div class="mk-sec">
-      <div class="row between"><h2>Мои действия <span class="l44-cnt">4</span></h2>
-        <button class="btn sm primary" type="button">+ Добавить действие</button>
-      </div>
+      <div class="row between"><h2>Текущие задания <span class="l44-cnt">4</span></h2></div>
       <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>№</th><th>Действие Советника</th><th>Когда выполнить</th><th>Состояние</th><th></th></tr></thead>
+        <thead><tr><th>№</th><th>Название задания</th><th>Приоритет</th><th>Исполнитель</th><th>Состояние</th><th>Действие</th></tr></thead>
         <tbody>
-          <tr><td><b>Д-1</b></td><td class="wrapt">Принять 2.21 вместе с Owner: оба направления карточек</td><td>22.12 до 20:00</td><td><span class="mk-st run">в работе</span></td><td><button class="mk-linkbtn" type="button">Редактировать</button></td></tr>
-          <tr><td><b>Д-2</b></td><td class="wrapt">Проверить цепочку U-022</td><td>когда Стивен завершит 043/1.31</td><td><span class="mk-st idle">ждёт события</span></td><td><button class="mk-linkbtn" type="button">Редактировать</button></td></tr>
-          <tr><td><b>Д-3</b></td><td class="wrapt">Разобрать замечания DeepSeek по цепочке U-022</td><td>23.12 10:00</td><td><span class="mk-st warn">ждёт решения Owner</span></td><td><button class="mk-linkbtn" type="button">Редактировать</button></td></tr>
-          <tr><td><b>Д-4</b></td><td class="wrapt">Перенести правило «≥ 90 % — без больших заданий» в «Знания и правила»</td><td>22.12</td><td><span class="mk-st ok">выполнено</span></td><td><button class="mk-linkbtn" type="button">Редактировать</button></td></tr>
+          <tr><td><b>1</b></td><td class="wrapt">Проверка связи с Owner</td><td>1</td><td>Наум</td><td><span class="mk-st run">выполняется</span></td><td><button class="mk-linkbtn" type="button">Открыть</button></td></tr>
+          <tr><td><b>2</b></td><td class="wrapt">Контроль предзаказа</td><td>2</td><td>Стивен</td><td><span class="mk-st warn">ждёт проверки</span></td><td><button class="mk-linkbtn" type="button">Открыть</button></td></tr>
+          <tr><td><b>3</b></td><td class="wrapt">Новая методичка писем</td><td>3</td><td>Советник</td><td><span class="mk-st run">выполняется</span></td><td><button class="mk-linkbtn" type="button">Открыть</button></td></tr>
+          <tr class="mk-done"><td><b>8</b></td><td class="wrapt">Скорость открытия страниц</td><td>—</td><td>Алекс</td><td><span class="mk-st ok">завершено 22.12 16:05 · видно до 24.12 16:05</span></td><td><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">В архив</button></td></tr>
         </tbody></table></div>
-    </div>
-
-    <div class="mk-sec">
-      <div class="row between"><h2>Назначение по лимитам</h2><span class="meta">пороги настраиваемые; 70 % и 95 % согласуются отдельно</span></div>
-      <div class="card pad">
-        <div class="mk-scale"><div class="s1">0–70 % недели: большие, средние, малые</div><div class="s2">70–90 %: средние и малые</div><div class="s3">90–95 %: малые · без больших — обязательно</div><div class="s4">95–100 %: не начинать</div></div>
-        <div class="mk-thr">
-          <label>Только средние и малые с <input type="number" value="70"> % <span class="mk-prop">предложение</span></label>
-          <span>Без больших заданий с <b>90 %</b> <span class="mk-must">обязательное правило Owner</span> <span class="meta">— здесь не меняется; изменить может только Owner решением плана</span></span>
-          <label>Не начинать с <input type="number" value="95"> % <span class="mk-prop">предложение</span></label>
-          <label>Пятичасовой: не начинать с <input type="number" value="80"> % <span class="mk-prop">предложение</span></label>
-          <button class="btn sm" type="button">Отправить на утверждение</button>
-        </div>
-        <div class="meta" style="margin-top:8px">Ещё учитывается: время до сброса лимитов, ожидаемая длительность, специализация, успеет ли Architect закончить; иначе — передача незавершённого другому.</div>
-      </div>
-    </div>
-    <div class="mk-sec">
-      <div class="row between"><h2>Работа Советника через MCP</h2><span class="meta">панель показывает состояние работы, MCP — выполняет её</span></div>
-      <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>Что Советник делает сам</th><th>Инструмент MCP</th><th>Механизм в Quartet 4</th></tr></thead>
-        <tbody>
-          <tr><td>Получить все три таблицы: Architect, мой план, общая очередь</td><td><code>advisor_workspace</code></td><td class="wrapt">architects_view, память VPS (запись плана), очередь Q4</td></tr>
-          <tr><td>Создать и изменить задание очереди, поменять порядок</td><td><code>queue_put</code></td><td class="wrapt">очередь Q4; порядок — в пределах приоритета Owner</td></tr>
-          <tr><td>Поменять состояние задания</td><td><code>queue_state</code></td><td class="wrapt">подготовка → ожидает → назначено → выполняется → приёмка → завершено</td></tr>
-          <tr><td>Получить события о завершении работ</td><td><code>advisor_events</code></td><td class="wrapt">хук q4_hook.py → advisor_auto.py (автозапуск Советника)</td></tr>
-          <tr><td>Назначить утверждённое задание</td><td><code>queue_assign</code></td><td class="wrapt">только «утверждено» и при допустимых лимитах; сообщение Architect через Q4</td></tr>
-          <tr><td>Проверить получение</td><td><code>queue_receipt</code></td><td class="wrapt">отметка «показано» из сводки сеанса Architect</td></tr>
-          <tr><td>Обновить свой план</td><td><code>plan_put</code></td><td class="wrapt">память VPS (retain), с историей изменений</td></tr>
-        </tbody></table></div>
-      <div class="meta">Названия инструментов — рабочие; окончательные — при изготовлении. Все действия пишутся в журнал.</div>
+      <div class="meta">Сроки и события запуска — внутри карточки задания. Завершённое задание видно 48 часов и уходит в архив; раньше его может архивировать Советник. Незавершённое задание архивируется только с согласия Owner. При архивировании сохраняются содержание, исполнитель, результаты, проверки и решения; удалить окончательно может только Owner.</div>
     </div>
   </section>
 
@@ -591,6 +546,11 @@ document.querySelectorAll('tr.mk-open').forEach(function (r) {
     var d = document.querySelector('section.mkv.on details.fold'); if (d) { d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
   });
 });
+document.querySelectorAll('.mk-assign > button').forEach(function (b) {
+  b.addEventListener('click', function (e) { e.stopPropagation(); var s = b.parentNode; var o = s.classList.contains('open');
+    document.querySelectorAll('.mk-assign').forEach(function (x) { x.classList.remove('open'); }); if (!o) s.classList.add('open'); });
+});
+document.addEventListener('click', function () { document.querySelectorAll('.mk-assign').forEach(function (x) { x.classList.remove('open'); }); });
 </script>
 </body>
 </html>
