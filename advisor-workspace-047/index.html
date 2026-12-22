@@ -225,6 +225,19 @@ textarea { min-height:56px; padding:8px var(--q-input-px); }
 .mk-detail { display:grid; grid-template-columns:160px 1fr; gap:6px 12px; font-size:14px; padding:12px 14px; }
 .mk-detail .k { color:var(--muted); }
 .tbl td.wrapt { white-space:normal; }
+.mk-msgs { font-size:13px; border-top:1px solid var(--line); padding-top:6px; }
+.mk-msgs summary { cursor:pointer; color:var(--accent); list-style:none; }
+.mk-msgs .m { padding:6px 0; border-bottom:1px solid var(--line); }
+.mk-msgs .m:last-child { border-bottom:none; }
+.mk-msgs .m .h { color:var(--muted); font-size:12px; }
+.mk-mcp { border-left:3px solid var(--accent); background:var(--q-accent-subtle); padding:8px 12px; font-size:13px; }
+.mk-mcp code { font-family:var(--mono, monospace); font-size:12px; }
+.mk-prop { font-size:11px; color:var(--q-status-waiting-fg); margin-left:4px; }
+.mk-must { font-size:11px; color:var(--q-status-error-fg); margin-left:4px; font-weight:600; }
+.mk-ord { white-space:nowrap; }
+.mk-ord button { font:inherit; font-size:12px; width:22px; padding:0; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+.tbl tr.mk-open td { cursor:pointer; }
+.tbl tr.mk-sel td { background:var(--q-accent-subtle); }
 section.mkv { display:none; } section.mkv.on { display:block; }
 </style>
 </head>
@@ -240,9 +253,9 @@ section.mkv { display:none; } section.mkv.on { display:block; }
       <div class="tabs-left">
         <button type="button" data-tab="plan" class="on">Мой план</button>
         <button type="button" data-tab="cards">Мои карточки<span class="nav44-tc">12</span></button>
-        <button type="button" data-tab="know">Знания и правила<span class="nav44-tc">8</span></button>
+        <button type="button" data-tab="know">Знания и правила<span class="nav44-tc">9</span></button>
         <button type="button" data-tab="methods">Методички<span class="nav44-tc">5</span></button>
-        <button type="button" data-tab="disp">Диспетчер<span class="nav44-tc">2</span></button>
+        <button type="button" data-tab="disp">Диспетчер<span class="nav44-tc">1</span></button>
       </div>
       <span class="tabs-actions">
         <label class="archive-toggle"><input type="checkbox"> <span>Показать архив</span></label>
@@ -250,7 +263,7 @@ section.mkv { display:none; } section.mkv.on { display:block; }
     </div>
   </div>
 
-  <div class="mk-note">Макет 047 (Owner 22.12): данные примерные, кнопки не работают. Вкладка «Работы» убрана: результаты реальных заявок остаются в карточках заявок, учебные прогоны — в истории учебных проверок. Источник вкладок 2–4 и плана — существующая память Советника на VPS (recall / retain).</div>
+  <div class="mk-note">Макет 047, редакция 2 (дополнения Советника 22.12): данные примерные, кнопки не работают. Вкладка «Работы» убрана: результаты реальных заявок остаются в карточках заявок, учебные прогоны — в истории учебных проверок. Источник вкладок 2–4 и плана — существующая память Советника на VPS (recall / retain).</div>
 
   <!-- ===================== 1. МОЙ ПЛАН ===================== -->
   <section class="mkv on" data-view="plan">
@@ -266,10 +279,11 @@ section.mkv { display:none; } section.mkv.on { display:block; }
             <span class="k">Сеанс</span><span>ход идёт · фоновая операция «прогон 14:00»</span>
             <span class="k">Лимит 5 ч</span><span>7 % · сброс 18:00<div class="mk-bar"><i style="width:7%"></i></div></span>
             <span class="k">Лимит неделя</span><span>4 % · сброс 28.12<div class="mk-bar"><i style="width:4%"></i></div></span>
-            <span class="k">Последнее</span><span>15:12 · «049/1.3 проверен вживую…»</span>
+            <span class="k">Посл. сообщение</span><span>15:12</span><span class="k">Посл. действие</span><span>15:19 · прогон тестов</span>
             <span class="k">Ждёт</span><span>—</span>
             <span class="k">Следующее</span><span>№ 3 · среднее · утверждено</span>
           </div>
+          <details class="mk-msgs"><summary>Полное последнее сообщение и история ›</summary><div class="m"><div class="h">15:12 · Алекс → Owner</div>049/1.3 проверен вживую: 29 страниц, медленных нет. Перехожу к 1.4 — вкладка «Контроль» грузится только открытой.</div><div class="m"><div class="h">14:41 · Алекс → Наум</div>PR #1039 получил PASS, сольётся после CI; выложу и сделаю замер. Просьба до моего «готово» не выкладывать.</div><div class="meta">ещё 14 · показать все</div></details>
         </div>
         <div class="card mk-arch">
           <div class="top"><span class="name">Стивен <span class="meta">главный</span></span><span class="pill warn">ждёт CI</span></div>
@@ -280,10 +294,11 @@ section.mkv { display:none; } section.mkv.on { display:block; }
             <span class="k">Сеанс</span><span>ход завершён · фоновая операция «Full suite»</span>
             <span class="k">Лимит 5 ч</span><span>14 % · сброс 17:40<div class="mk-bar"><i style="width:14%"></i></div></span>
             <span class="k">Лимит неделя</span><span>69 % · сброс 26.12<div class="mk-bar"><i style="width:69%"></i></div></span>
-            <span class="k">Последнее</span><span>14:51 · «Coordinate deploy with Alex»</span>
+            <span class="k">Посл. сообщение</span><span>14:51</span><span class="k">Посл. действие</span><span>14:58 · запуск Full suite</span>
             <span class="k">Ждёт</span><span>CI на PR #1036</span>
             <span class="k">Следующее</span><span>№ 6 · малое · утверждено</span>
           </div>
+          <details class="mk-msgs"><summary>Полное последнее сообщение и история ›</summary><div class="m"><div class="h">14:51 · Стивен → Алекс</div>Coordinate deploy with Alex: выкладываю 043/1.31 после твоего замера; до этого жду CI на PR #1036.</div><div class="m"><div class="h">13:39 · Стивен → все</div>PR #1031 слит и выложен (5334d56).</div><div class="meta">ещё 14 · показать все</div></details>
         </div>
         <div class="card mk-arch">
           <div class="top"><span class="name">Наум</span><span class="pill idle">ход завершён</span></div>
@@ -294,10 +309,11 @@ section.mkv { display:none; } section.mkv.on { display:block; }
             <span class="k">Сеанс</span><span>ход завершён 6 мин назад · операций нет</span>
             <span class="k">Лимит 5 ч</span><span>2 % · сброс 19:10<div class="mk-bar"><i style="width:2%"></i></div></span>
             <span class="k">Лимит неделя</span><span>71 % · сброс 25.12<div class="mk-bar w"><i style="width:71%"></i></div></span>
-            <span class="k">Последнее</span><span>15:14 · «Ответьте на карточку…»</span>
+            <span class="k">Посл. сообщение</span><span>15:14</span><span class="k">Посл. действие</span><span>15:14 · ход завершён</span>
             <span class="k">Ждёт</span><span>решения Owner (по последнему сообщению)</span>
             <span class="k">Следующее</span><span>№ 1 большое — <b>не назначать</b>: неделя ≥ 70 %</span>
           </div>
+          <details class="mk-msgs"><summary>Полное последнее сообщение и история ›</summary><div class="m"><div class="h">15:14 · Наум → Owner</div>Ответьте на карточку на главной, вторую — в Telegram: проверяем оба направления и повторный ответ. Жду ваших ответов.</div><div class="m"><div class="h">15:09 · Наум → Owner</div>Исправление 2.21 слито (bad1b9f). Выложу после «готово» от Алекса.</div><div class="meta">ещё 14 · показать все</div></details>
         </div>
         <div class="card mk-arch">
           <div class="top"><span class="name">Олег</span><span class="pill bad">лимит исчерпан</span></div>
@@ -308,7 +324,7 @@ section.mkv { display:none; } section.mkv.on { display:block; }
             <span class="k">Сеанс</span><span>сведений нет</span>
             <span class="k">Лимит 5 ч</span><span>0 %<div class="mk-bar"><i style="width:0%"></i></div></span>
             <span class="k">Лимит неделя</span><span>100 % · сброс 24.12 17:00<div class="mk-bar b"><i style="width:100%"></i></div></span>
-            <span class="k">Последнее</span><span>—</span>
+            <span class="k">Посл. сообщение</span><span>—</span><span class="k">Посл. действие</span><span>—</span>
             <span class="k">Ждёт</span><span>восстановления лимита</span>
             <span class="k">Следующее</span><span>после 24.12 17:00</span>
           </div>
@@ -323,14 +339,14 @@ section.mkv { display:none; } section.mkv.on { display:block; }
         <button class="btn sm primary" type="button">+ Действие</button>
       </div>
       <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>№</th><th>Действие Советника</th><th>Приоритет</th><th>Состояние</th><th>Причина остановки</th><th>Следующий шаг</th><th>Изменено</th></tr></thead>
+        <thead><tr><th>№</th><th>Действие Советника</th><th>Приоритет</th><th>Срок</th><th>Событие запуска</th><th>Состояние</th><th>Причина остановки</th><th>Следующий шаг</th><th>Изменено</th></tr></thead>
         <tbody>
-          <tr><td><b>П-1</b></td><td class="wrapt">Принять 2.21 вместе с Owner: оба направления карточек</td><td>1</td><td><span class="pill run">в работе</span></td><td>—</td><td class="wrapt">ответ на главной → Telegram закрыт → Наум получил</td><td class="meta">22.12 15:10</td></tr>
-          <tr><td><b>П-2</b></td><td class="wrapt">Разобрать замечания DeepSeek по цепочке U-022</td><td>2</td><td><span class="pill warn">остановлено</span></td><td class="wrapt">ждёт решения Owner</td><td class="wrapt">после решения — экспресс-анализ</td><td class="meta">22.12 13:40</td></tr>
-          <tr><td><b>П-3</b></td><td class="wrapt">Проверить всех Architect после 18:00</td><td>3</td><td><span class="pill idle">запланировано</span></td><td>—</td><td>quartet_architects</td><td class="meta">22.12 12:05</td></tr>
-          <tr><td><b>П-4</b></td><td class="wrapt">Перенести правило «≥ 90 % — без больших заданий» в «Знания и правила»</td><td>4</td><td><span class="pill ok">выполнено</span></td><td>—</td><td>—</td><td class="meta">22.12 11:55</td></tr>
+          <tr><td><b>П-1</b></td><td class="wrapt">Принять 2.21 вместе с Owner: оба направления карточек</td><td>1</td><td class="meta">22.12 16:00</td><td class="wrapt">ответ Owner на карточку</td><td><span class="pill run">в работе</span></td><td>—</td><td class="wrapt">ответ на главной → Telegram закрыт → Наум получил</td><td class="meta">22.12 15:10</td></tr>
+          <tr><td><b>П-2</b></td><td class="wrapt">Разобрать замечания DeepSeek по цепочке U-022</td><td>2</td><td class="meta">23.12 10:00</td><td class="wrapt">решение Owner по К-11</td><td><span class="pill warn">остановлено</span></td><td class="wrapt">ждёт решения Owner</td><td class="wrapt">после решения — экспресс-анализ</td><td class="meta">22.12 13:40</td></tr>
+          <tr><td><b>П-3</b></td><td class="wrapt">Проверить цепочку U-022 после работы Стивена</td><td>3</td><td class="meta">—</td><td class="wrapt">Стивен: поручение 043/1.31 завершено</td><td><span class="pill idle">ждёт события</span></td><td>—</td><td>проверка цепочки</td><td class="meta">22.12 12:05</td></tr>
+          <tr><td><b>П-4</b></td><td class="wrapt">Перенести правило «≥ 90 % — без больших заданий» в «Знания и правила»</td><td>4</td><td class="meta">22.12</td><td>—</td><td><span class="pill ok">выполнено</span></td><td>—</td><td>—</td><td class="meta">22.12 11:55</td></tr>
         </tbody></table></div>
-      <div class="meta">В новом сеансе Советник получает этот план автоматически при первом обращении к MCP — память ChatGPT не нужна. Сейчас план — запись № 8 памяти VPS.</div>
+      <div class="meta">В новом сеансе Советник получает этот план автоматически при первом обращении к MCP — память ChatGPT не нужна. Сейчас план — запись № 8 памяти VPS. При наступлении события запуска Советник запускается автоматически и берёт это действие.</div>
     </div>
 
     <div class="mk-sec">
@@ -341,19 +357,21 @@ section.mkv { display:none; } section.mkv.on { display:block; }
         <button class="btn sm primary" type="button">+ Черновик</button>
       </div>
       <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>№</th><th>Название</th><th>Приоритет</th><th>Объём</th><th>Зависимости</th><th>Разрешение Owner</th><th>Architect</th><th>Состояние</th><th>Следующий шаг</th></tr></thead>
+        <thead><tr><th>Порядок</th><th>№</th><th>Название</th><th>Приоритет</th><th>Объём</th><th>Зависимости</th><th>Разрешение Owner</th><th>Architect</th><th>Состояние</th><th>Следующий шаг</th></tr></thead>
         <tbody>
-          <tr><td><b>1</b></td><td class="wrapt">Рабочее пространство Советника: 5 вкладок</td><td>1</td><td>большое</td><td>2.21 принят</td><td><span class="pill ok">утверждено</span></td><td>—</td><td><span class="pill warn">ожидает</span></td><td class="wrapt">у свободных неделя ≥ 70 % — вопрос Owner</td></tr>
-          <tr><td><b>2</b></td><td class="wrapt">Пороги лимитов 70 % / 95 % — согласовать</td><td>2</td><td>малое</td><td>—</td><td><span class="pill warn">ждёт</span></td><td>—</td><td><span class="pill idle">подготовка</span></td><td>вопрос Owner в Telegram</td></tr>
-          <tr><td><b>3</b></td><td class="wrapt">Большой мозг: возобновить плановое обучение</td><td>3</td><td>среднее</td><td>—</td><td><span class="pill ok">утверждено</span></td><td>Алекс</td><td><span class="pill run">назначено</span></td><td>подтверждение получения</td></tr>
-          <tr><td><b>4</b></td><td class="wrapt">Задержки мелких файлов на сервере — вывод</td><td>4</td><td>среднее</td><td>—</td><td><span class="pill warn">ждёт</span></td><td>—</td><td><span class="pill idle">подготовка</span></td><td>предложить Owner</td></tr>
-          <tr><td><b>5</b></td><td class="wrapt">Сброс кэшей панели: пометка устаревания</td><td>5</td><td>среднее</td><td>—</td><td><span class="pill warn">ждёт</span></td><td>—</td><td><span class="pill idle">подготовка</span></td><td>Owner отложил 22.12</td></tr>
-          <tr><td><b>6</b></td><td class="wrapt">043/1.31 — живая проверка</td><td>—</td><td>малое</td><td>—</td><td><span class="pill ok">утверждено</span></td><td>Стивен</td><td><span class="pill run">выполняется</span></td><td>CI</td></tr>
+          <tr class="mk-open mk-sel"><td class="mk-ord"><button title="выше">↑</button> <button title="ниже">↓</button></td><td><b>1</b></td><td class="wrapt">Рабочее пространство Советника: 5 вкладок</td><td>1</td><td>большое</td><td>2.21 принят</td><td><span class="pill ok">утверждено</span></td><td>—</td><td><span class="pill warn">ожидает</span></td><td class="wrapt">у свободных неделя ≥ 70 % — вопрос Owner</td></tr>
+          <tr class="mk-open"><td class="mk-ord"><button title="выше">↑</button> <button title="ниже">↓</button></td><td><b>2</b></td><td class="wrapt">Пороги лимитов 70 % / 95 % — согласовать</td><td>2</td><td>малое</td><td>—</td><td><span class="pill warn">ждёт</span></td><td>—</td><td><span class="pill idle">подготовка</span></td><td>вопрос Owner в Telegram</td></tr>
+          <tr class="mk-open"><td class="mk-ord"><button title="выше">↑</button> <button title="ниже">↓</button></td><td><b>3</b></td><td class="wrapt">Большой мозг: возобновить плановое обучение</td><td>3</td><td>среднее</td><td>—</td><td><span class="pill ok">утверждено</span></td><td>Алекс</td><td><span class="pill run">назначено</span></td><td>подтверждение получения</td></tr>
+          <tr class="mk-open"><td class="mk-ord"><button title="выше">↑</button> <button title="ниже">↓</button></td><td><b>4</b></td><td class="wrapt">Задержки мелких файлов на сервере — вывод</td><td>4</td><td>среднее</td><td>—</td><td><span class="pill warn">ждёт</span></td><td>—</td><td><span class="pill idle">подготовка</span></td><td>предложить Owner</td></tr>
+          <tr class="mk-open"><td class="mk-ord"><button title="выше">↑</button> <button title="ниже">↓</button></td><td><b>5</b></td><td class="wrapt">Сброс кэшей панели: пометка устаревания</td><td>5</td><td>среднее</td><td>—</td><td><span class="pill warn">ждёт</span></td><td>—</td><td><span class="pill idle">подготовка</span></td><td>Owner отложил 22.12</td></tr>
+          <tr class="mk-open"><td class="mk-ord"><button title="выше">↑</button> <button title="ниже">↓</button></td><td><b>6</b></td><td class="wrapt">043/1.31 — живая проверка</td><td>—</td><td>малое</td><td>—</td><td><span class="pill ok">утверждено</span></td><td>Стивен</td><td><span class="pill run">выполняется</span></td><td>CI</td></tr>
         </tbody></table></div>
+      <div class="meta">Порядок Советник меняет сам — в пределах приоритета, утверждённого Owner; смена порядка пишется в историю передачи. Строка открывает полную карточку задания.</div>
       <details class="fold card" open>
-        <summary><span class="arrow">›</span><h3>№ 1 · Рабочее пространство Советника: 5 вкладок</h3><span class="meta">карточка задания</span></summary>
+        <summary><span class="arrow">›</span><h3>№ 1 · Рабочее пространство Советника: 5 вкладок</h3><span class="meta">полная карточка задания · изменить · назначить</span></summary>
         <div class="mk-detail">
           <span class="k">Описание</span><span>Страница «Советник»: Мой план, Мои карточки, Знания и правила, Методички, Диспетчер; одна память VPS; автоматическая подача знаний через MCP.</span>
+          <span class="k">Техническое задание</span><span>Задание Owner 22.12, разделы 1–10, и макет 047/2.22 с дополнениями Советника. <a href="#">открыть полностью</a></span>
           <span class="k">Результат</span><span>Работающая страница и инструменты MCP; Советник сам ведёт план, карточки и датчики.</span>
           <span class="k">Критерий готовности</span><span>Живая проверка с ChatGPT и Owner, включая полный автоматический цикл.</span>
           <span class="k">Приоритет</span><span>1</span>
@@ -364,7 +382,7 @@ section.mkv { display:none; } section.mkv.on { display:block; }
           <span class="k">Architect</span><span>— (Наум: неделя 71 % — по шкале только среднее и малое)</span>
           <span class="k">Состояние</span><span>ожидает</span>
           <span class="k">Следующий шаг</span><span>вопрос Owner: назначить Науму в виде исключения или разбить на этапы.</span>
-          <span class="k">Журнал</span><span class="meta">22.12 14:58 создано Советником · 15:02 утверждено Owner · 15:20 назначение отложено: лимит</span>
+          <span class="k">История передачи</span><span class="meta">22.12 14:58 создано Советником (из карточки К-12) · 15:02 утверждено Owner · 15:10 Советник поднял на 1-е место · 15:20 назначение отложено: у свободных неделя ≥ 70 % · получение исполнителем — ещё нет</span>
         </div>
       </details>
     </div>
@@ -372,16 +390,31 @@ section.mkv { display:none; } section.mkv.on { display:block; }
     <div class="mk-sec">
       <div class="row between"><h2>Назначение по лимитам</h2><span class="meta">пороги настраиваемые; 70 % и 95 % согласуются отдельно</span></div>
       <div class="card pad">
-        <div class="mk-scale"><div class="s1">0–70 % недели: большие, средние, малые</div><div class="s2">70–90 %: средние и малые</div><div class="s3">90–95 %: малые</div><div class="s4">95–100 %: не начинать</div></div>
+        <div class="mk-scale"><div class="s1">0–70 % недели: большие, средние, малые</div><div class="s2">70–90 %: средние и малые</div><div class="s3">90–95 %: малые · без больших — обязательно</div><div class="s4">95–100 %: не начинать</div></div>
         <div class="mk-thr">
-          <label>Только средние и малые с <input type="number" value="70"> %</label>
-          <label>Только малые с <input type="number" value="90" disabled> % <span class="meta">(правило Owner)</span></label>
-          <label>Не начинать с <input type="number" value="95"> %</label>
-          <label>Пятичасовой: не начинать с <input type="number" value="80"> %</label>
+          <label>Только средние и малые с <input type="number" value="70"> % <span class="mk-prop">предложение</span></label>
+          <label>Без больших заданий с <input type="number" value="90" disabled> % <span class="mk-must">обязательное правило Owner</span></label>
+          <label>Не начинать с <input type="number" value="95"> % <span class="mk-prop">предложение</span></label>
+          <label>Пятичасовой: не начинать с <input type="number" value="80"> % <span class="mk-prop">предложение</span></label>
           <button class="btn sm" type="button">Предложить Owner</button>
         </div>
         <div class="meta" style="margin-top:8px">Ещё учитывается: время до сброса лимитов, ожидаемая длительность, специализация, успеет ли Architect закончить; иначе — передача незавершённого другому.</div>
       </div>
+    </div>
+    <div class="mk-sec">
+      <div class="row between"><h2>Работа Советника через MCP</h2><span class="meta">панель показывает состояние работы, MCP — выполняет её</span></div>
+      <div class="card tablewrap"><table class="tbl">
+        <thead><tr><th>Что Советник делает сам</th><th>Инструмент MCP</th><th>Механизм в Quartet 4</th></tr></thead>
+        <tbody>
+          <tr><td>Получить все три таблицы: Architect, мой план, общая очередь</td><td><code>advisor_workspace</code></td><td class="wrapt">architects_view, память VPS (запись плана), очередь Q4</td></tr>
+          <tr><td>Создать и изменить задание очереди, поменять порядок</td><td><code>queue_put</code></td><td class="wrapt">очередь Q4; порядок — в пределах приоритета Owner</td></tr>
+          <tr><td>Поменять состояние задания</td><td><code>queue_state</code></td><td class="wrapt">подготовка → ожидает → назначено → выполняется → приёмка → завершено</td></tr>
+          <tr><td>Получить события о завершении работ</td><td><code>advisor_events</code></td><td class="wrapt">хук q4_hook.py → advisor_auto.py (автозапуск Советника)</td></tr>
+          <tr><td>Назначить утверждённое задание</td><td><code>queue_assign</code></td><td class="wrapt">только «утверждено» и при допустимых лимитах; сообщение Architect через Q4</td></tr>
+          <tr><td>Проверить получение</td><td><code>queue_receipt</code></td><td class="wrapt">отметка «показано» из сводки сеанса Architect</td></tr>
+          <tr><td>Обновить свой план</td><td><code>plan_put</code></td><td class="wrapt">память VPS (retain), с историей изменений</td></tr>
+        </tbody></table></div>
+      <div class="meta">Названия инструментов — рабочие; окончательные — при изготовлении. Все действия пишутся в журнал.</div>
     </div>
   </section>
 
@@ -413,29 +446,53 @@ section.mkv { display:none; } section.mkv.on { display:block; }
           <span class="k">Вывод</span><span>Ступени «действие → ход → пункт → поручение → свободен»; назначать только «свободен». Перенести в «Знания и правила».</span>
           <span class="k">Статус</span><span>в работе</span>
           <span class="k">Даты</span><span class="meta">создана 22.12 14:10 · изменена 22.12 15:05</span>
-          <span class="k">Связи</span><span>К-9 · план 047/2.21 · методичка М-3</span>
+          <span class="k">Связи</span><span>К-9 · план 047/2.21 · методичка М-3 · задание очереди № 1</span>
+          <span class="k">Действия</span><span class="row wrap" style="gap:6px"><button class="btn sm" type="button">Создать задание из карточки</button><button class="btn sm" type="button">Перенести вывод в «Знания и правила»</button><span class="meta">правило — только после утверждения Owner</span></span>
+          <span class="k">История изменений</span><span class="meta">22.12 14:10 создана: «Наум показан выполняющим, хотя ждал Owner» · 14:25 добавлено мнение DeepSeek · 14:40 решение Owner · 15:05 вывод изменён: добавлена ступень «свободен» (прежний вывод сохранён) · 15:06 создано задание № 1</span>
         </div>
       </details>
       <div class="meta">Пустые поля не показываются. Архив — переключатель «Показать архив» вверху страницы.</div>
+      <div class="mk-mcp">MCP: <code>cards_list</code> (поиск, фильтры, архив) · <code>card_put</code> (создать, изменить, связать, закрыть, в архив, восстановить; каждое изменение — в историю) · <code>card_to_task</code> (задание в очередь со связью с карточкой) · <code>card_to_knowledge</code> (вывод в «Знания и правила»).</div>
     </div>
   </section>
 
   <!-- ===================== 3. ЗНАНИЯ И ПРАВИЛА ===================== -->
   <section class="mkv" data-view="know">
     <div class="mk-sec">
-      <div class="row filters l44-bar nav44-bar"><h2>Знания и правила <span class="l44-cnt">8</span></h2>
+      <div class="row filters l44-bar nav44-bar"><h2>Обязательные правила <span class="l44-cnt">4</span></h2>
         <input class="search" type="text" placeholder="Поиск">
-        <label class="nav44-flt">Вид <select><option>Все</option><option>Правило Owner</option><option>Знание</option><option>Решение</option></select></label>
+        <label class="nav44-flt">Актуальность <select><option>Все</option><option>Действует</option><option>Требует пересмотра</option><option>Отменено</option></select></label>
+        <span class="meta">утверждает только Owner</span>
       </div>
       <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>№</th><th>Знание или правило</th><th>Вид</th><th>Основание</th><th>Где применяется</th><th>Запись памяти</th></tr></thead>
+        <thead><tr><th>№</th><th>Правило</th><th>Основание</th><th>Подаётся автоматически перед</th><th>Актуальность</th><th>Изменено</th></tr></thead>
         <tbody>
-          <tr><td><b>З-8</b></td><td class="wrapt">Мой оперативный план</td><td>План</td><td>Советник 22.12</td><td>начало каждого сеанса</td><td>№ 8</td></tr>
-          <tr><td><b>З-7</b></td><td class="wrapt">При недельном лимите ≥ 90 % большие задания не назначаются</td><td><span class="pill ok">правило Owner</span></td><td>Owner 22.12</td><td>назначение</td><td>№ 7</td></tr>
-          <tr><td><b>З-6</b></td><td class="wrapt">Без согласия Owner не менять задания Architect и не давать поручений</td><td><span class="pill ok">правило Owner</span></td><td>047/2.21</td><td>architect_ask</td><td>№ 6</td></tr>
-          <tr><td><b>З-3</b></td><td class="wrapt">Режим 1: окончательное решение по цепочке — за Советником, замечания DeepSeek сохраняются</td><td>Решение</td><td>Owner 22.12</td><td>Конструктор</td><td>№ 3</td></tr>
+          <tr><td><b>П-1</b></td><td class="wrapt">В начале каждого сеанса прочитать «Мой план»</td><td>Owner 22.12</td><td>началом сеанса</td><td><span class="pill ok">действует</span></td><td class="meta">22.12</td></tr>
+          <tr><td><b>П-2</b></td><td class="wrapt">При недельном лимите ≥ 90 % большие задания не назначаются</td><td>Owner 22.12</td><td>назначением задания</td><td><span class="pill ok">действует</span></td><td class="meta">22.12</td></tr>
+          <tr><td><b>П-3</b></td><td class="wrapt">Без согласия Owner не менять задания Architect и не давать поручений вне утверждённой очереди</td><td>047/2.21</td><td>вопросом Architect, назначением</td><td><span class="pill ok">действует</span></td><td class="meta">22.12</td></tr>
+          <tr><td><b>П-4</b></td><td class="wrapt">Правила Конструктора: цепочка, стыки, письма</td><td>036 · Owner 12.12</td><td>составлением цепочки</td><td><span class="pill warn">требует пересмотра</span></td><td class="meta">21.12</td></tr>
+          <tr class="archived"><td><b>П-0</b></td><td class="wrapt">DeepSeek может остановить цепочку при несогласии</td><td>Owner 18.12</td><td>—</td><td><span class="pill idle">отменено</span></td><td class="meta">22.12</td></tr>
         </tbody></table></div>
-      <div class="meta">Обязательные правила утверждает только Owner; знания и выводы Советник переносит сам из закрытых карточек.</div>
+      <details class="fold card">
+        <summary><span class="arrow">›</span><h3>История П-2</h3><span class="meta">прежние редакции и причины изменений</span></summary>
+        <div class="mk-detail"><span class="k">22.12 11:50</span><span>Введено Owner: «при 90 % недельного лимита — без больших заданий».</span><span class="k">22.12 15:30</span><span>Проверено на противоречия: П-0…П-4 — нет.</span></div>
+      </details>
+    </div>
+    <div class="mk-sec">
+      <div class="row filters l44-bar nav44-bar"><h2>Знания <span class="l44-cnt">4</span></h2>
+        <input class="search" type="text" placeholder="Поиск">
+        <span class="meta">накапливает Советник сам</span>
+      </div>
+      <div class="card tablewrap"><table class="tbl">
+        <thead><tr><th>№</th><th>Знание</th><th>Основание</th><th>Подаётся автоматически перед</th><th>Актуальность</th><th>Запись памяти</th></tr></thead>
+        <tbody>
+          <tr><td><b>З-4</b></td><td class="wrapt">Конец хода не значит «свободен»: назначать только после «поручение» закрыто</td><td>карточка К-12</td><td>назначением задания</td><td><span class="pill ok">действует</span></td><td>№ 9</td></tr>
+          <tr><td><b>З-3</b></td><td class="wrapt">Режим 1: окончательное решение по цепочке — за Советником, замечания DeepSeek сохраняются</td><td>Owner 22.12</td><td>составлением цепочки</td><td><span class="pill ok">действует</span></td><td>№ 3</td></tr>
+          <tr><td><b>З-2</b></td><td class="wrapt">Сводка сеанса Architect может отставать до 5 минут</td><td>карточка К-9</td><td>проверкой Architect</td><td><span class="pill ok">действует</span></td><td>№ 5</td></tr>
+          <tr><td><b>З-1</b></td><td class="wrapt">Тяжёлые прогоны тестов в 16:00 — не выкладывать</td><td>Алекс 22.12</td><td>назначением выкладки</td><td><span class="pill warn">требует пересмотра</span></td><td>№ 4</td></tr>
+        </tbody></table></div>
+      <div class="meta">Перед заданием Советник автоматически получает только относящиеся к нему правила и знания: перед назначением — П-2 и З-4, перед цепочкой — П-4 и З-3. Сам план хранится во вкладке «Мой план».</div>
+      <div class="mk-mcp">MCP: <code>knowledge_list</code> · <code>knowledge_put</code> (знания — Советник; правила — только с отметкой утверждения Owner; история редакций сохраняется) · подача перед действием — автоматически, в ответе инструмента, которым Советник начинает действие.</div>
     </div>
   </section>
 
@@ -461,35 +518,37 @@ section.mkv { display:none; } section.mkv.on { display:block; }
   <!-- ===================== 5. ДИСПЕТЧЕР ===================== -->
   <section class="mkv" data-view="disp">
     <div class="mk-sec">
-      <div class="row filters l44-bar nav44-bar"><h2>Контролируемые процессы <span class="l44-cnt">10</span></h2>
-        <label class="nav44-flt">Состояние <select><option>Все</option><option>Норма</option><option>Нарушение</option><option>Не выполнено вовремя</option></select></label>
+      <div class="row filters l44-bar nav44-bar"><h2>Контролируемые процессы <span class="l44-cnt">12</span></h2>
+        <label class="nav44-flt">Состояние <select><option>Все</option><option>Норма</option><option>Нарушение</option><option>Не выполнено вовремя</option><option>Штатное ожидание</option><option>Приостановлено</option></select></label>
         <button class="btn sm primary" type="button">+ Процесс</button>
         <button class="btn sm" type="button">Нужен новый датчик → «Инструменты»</button>
       </div>
       <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>Процесс</th><th>Датчик</th><th>Периодичность</th><th>Последнее выполнение</th><th>Следующее</th><th>Ответственный</th><th>Состояние</th><th>Причина нарушения</th><th>Принятые меры</th></tr></thead>
+        <thead><tr><th>Процесс</th><th>Датчик</th><th>Периодичность</th><th>Последнее выполнение</th><th>Следующее</th><th>Ответственный</th><th>Состояние</th><th>Причина нарушения</th><th>Принятые меры</th><th></th></tr></thead>
         <tbody>
-          <tr><td><b>Architect</b></td><td class="wrapt">освободился, остановился, лимит</td><td>по событию хука</td><td class="meta">22.12 15:14</td><td>—</td><td>Диспетчер</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td></tr>
-          <tr><td><b>Очередь заданий</b></td><td class="wrapt">утверждённое без исполнителя</td><td>по событию</td><td class="meta">22.12 15:20</td><td>—</td><td>Диспетчер</td><td><span class="pill warn">нарушение</span></td><td class="wrapt">№ 1 ждёт: у свободных неделя ≥ 70 %</td><td class="wrapt">вопрос Owner 15:21</td></tr>
-          <tr><td><b>Диагностика</b></td><td class="wrapt">не проведена вовремя, нарушение</td><td>каждые 30 мин</td><td class="meta">22.12 15:00</td><td class="meta">15:30</td><td>Алекс</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td></tr>
-          <tr><td><b>Контроль цепочек</b></td><td class="wrapt">заявка остановилась, нарушен переход</td><td>каждые 15 мин</td><td class="meta">22.12 15:15</td><td class="meta">15:30</td><td>Стивен</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td></tr>
-          <tr><td><b>Большой мозг</b></td><td class="wrapt">обучение и разбор опыта не проводились</td><td>раз в сутки</td><td class="meta">20.12 09:00</td><td class="meta">21.12 09:00</td><td>Наум</td><td><span class="pill bad">не вовремя</span></td><td class="wrapt">пропущено 21.12 и 22.12</td><td class="wrapt">задание № 3 назначено Алексу</td></tr>
-          <tr><td><b>Библиотека памяти</b></td><td class="wrapt">не разобраны решения и материалы</td><td>раз в неделю</td><td class="meta">18.12</td><td class="meta">25.12</td><td>Наум</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td></tr>
-          <tr><td><b>Инструменты</b></td><td class="wrapt">нужный инструмент не подключён</td><td>по событию</td><td class="meta">22.12 11:02</td><td>—</td><td>Диспетчер</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td></tr>
-          <tr><td><b>Вопросы Owner</b></td><td class="wrapt">работа стоит в ожидании решения</td><td>каждые 2 ч</td><td class="meta">22.12 14:00</td><td class="meta">16:00</td><td>Диспетчер</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td></tr>
-          <tr><td><b>Сроки</b></td><td class="wrapt">действие не выполнено вовремя</td><td>по сроку передачи</td><td class="meta">22.12 15:10</td><td>—</td><td>Диспетчер</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td></tr>
-          <tr><td><b>Сервисы</b></td><td class="wrapt">панель, резервная копия, механизмы</td><td>каждые 5 мин</td><td class="meta">22.12 15:20</td><td class="meta">15:25</td><td>Диспетчер</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td></tr>
+          <tr><td><b>Architect</b></td><td class="wrapt">освободился, остановился, лимит</td><td>по событию хука</td><td class="meta">22.12 15:14</td><td>—</td><td>Диспетчер</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button title="приостановить">⏸</button></td></tr>
+          <tr><td><b>Очередь заданий</b></td><td class="wrapt">утверждённое без исполнителя</td><td>по событию</td><td class="meta">22.12 15:20</td><td>—</td><td>Диспетчер</td><td><span class="pill idle">штатное ожидание</span></td><td class="wrapt">№ 1 ждёт свободного Architect с неделей &lt; 70 % — не нарушение</td><td class="wrapt">вопрос Owner 15:21</td><td class="mk-ord"><button title="приостановить">⏸</button></td></tr>
+          <tr><td><b>Диагностика</b></td><td class="wrapt">не проведена вовремя, нарушение</td><td>каждые 30 мин</td><td class="meta">22.12 15:00</td><td class="meta">15:30</td><td>Алекс</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button title="приостановить">⏸</button></td></tr>
+          <tr><td><b>Контроль цепочек</b></td><td class="wrapt">заявка остановилась, нарушен переход</td><td>каждые 15 мин</td><td class="meta">22.12 15:15</td><td class="meta">15:30</td><td>Стивен</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button title="приостановить">⏸</button></td></tr>
+          <tr><td><b>Большой мозг</b></td><td class="wrapt">обучение и разбор опыта не проводились</td><td>раз в сутки</td><td class="meta">20.12 09:00</td><td class="meta">21.12 09:00</td><td>Наум</td><td><span class="pill bad">не вовремя</span></td><td class="wrapt">пропущено 21.12 и 22.12</td><td class="wrapt">задание № 3 назначено Алексу</td><td class="mk-ord"><button title="приостановить">⏸</button></td></tr>
+          <tr><td><b>Библиотека памяти</b></td><td class="wrapt">не разобраны решения и материалы</td><td>раз в неделю</td><td class="meta">18.12</td><td class="meta">25.12</td><td>Наум</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button title="приостановить">⏸</button></td></tr>
+          <tr><td><b>Инструменты</b></td><td class="wrapt">нужный инструмент не подключён</td><td>по событию</td><td class="meta">22.12 11:02</td><td>—</td><td>Диспетчер</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button title="приостановить">⏸</button></td></tr>
+          <tr><td><b>Вопросы Owner</b></td><td class="wrapt">работа стоит в ожидании решения</td><td>каждые 2 ч</td><td class="meta">22.12 14:00</td><td class="meta">16:00</td><td>Диспетчер</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button title="приостановить">⏸</button></td></tr>
+          <tr><td><b>Сроки</b></td><td class="wrapt">действие не выполнено вовремя</td><td>по сроку передачи</td><td class="meta">22.12 15:10</td><td>—</td><td>Диспетчер</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button title="приостановить">⏸</button></td></tr>
+          <tr><td><b>Сервисы</b></td><td class="wrapt">панель, резервная копия, механизмы</td><td>каждые 5 мин</td><td class="meta">22.12 15:20</td><td class="meta">15:25</td><td>Диспетчер</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button title="приостановить">⏸</button></td></tr>
+          <tr><td><b>Библиотека: разбор материалов</b></td><td class="wrapt">ручной разбор входящих</td><td>раз в сутки</td><td class="meta">21.12</td><td>—</td><td>Наум</td><td><span class="pill idle">приостановлено</span></td><td class="wrapt">причина: Наум на 2.21 до 23.12</td><td>—</td><td class="mk-ord"><button title="возобновить">▶</button></td></tr>
+          <tr><td><b>Сам Диспетчер</b></td><td class="wrapt">датчики отвечают, события поступают, Советник запускается и их обрабатывает</td><td>существующая диагностика, каждые 30 мин</td><td class="meta">22.12 15:00</td><td class="meta">15:30</td><td>Диагностика</td><td><span class="pill ok">норма</span></td><td>—</td><td>—</td><td></td></tr>
         </tbody></table></div>
-      <div class="meta">Датчики — простые программные проверки без ИИ. Диспетчер просыпается только на новое событие или смену состояния. Процессы из уже существующих проверок добавляет сам, периодичность меняет в разрешённых пределах; новый программный датчик — заявка в «Инструменты».</div>
+      <div class="meta">Датчики — простые программные проверки без ИИ. Диспетчер просыпается только на новое событие или смену состояния. Процессы из уже существующих датчиков Советник добавляет сам, периодичность меняет в разрешённых пределах, отдельную проверку приостанавливает с указанием причины; новый программный датчик — заявка в «Инструменты». Периодичность на макете — примерная; тяжёлые расчёты не повторяются.</div>
     </div>
 
     <div class="mk-sec">
-      <div class="row between"><h2>Открытые нарушения <span class="l44-cnt">2</span></h2><span class="meta">не забываются: висят до «закрыто», без повторных сообщений</span></div>
+      <div class="row between"><h2>Открытые нарушения <span class="l44-cnt">1</span></h2><span class="meta">не забываются: висят до «закрыто», без повторных сообщений · ожидание Architect или решения Owner — не нарушение</span></div>
       <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>№</th><th>Нарушение</th><th>Ход устранения</th><th>Действие</th><th>Срок проверки</th></tr></thead>
+        <thead><tr><th>№</th><th>Нарушение (не соблюдено правило или срок)</th><th>Ход устранения</th><th>Действие</th><th>Результат меры</th><th>Срок проверки</th></tr></thead>
         <tbody>
-          <tr><td><b>Н-2</b></td><td class="wrapt">Большой мозг: обучение не проводилось 2 дня</td><td><div class="mk-life"><span class="done">обнаружено</span><span class="done">причина</span><span class="on">действие</span><span>проверено</span><span>закрыто</span></div></td><td class="wrapt">задание № 3 — Алексу (подтвердил 15:18)</td><td class="meta">23.12 09:30</td></tr>
-          <tr><td><b>Н-1</b></td><td class="wrapt">Утверждённое задание № 1 без исполнителя</td><td><div class="mk-life"><span class="done">обнаружено</span><span class="on">причина</span><span>действие</span><span>проверено</span><span>закрыто</span></div></td><td class="wrapt">у свободных неделя ≥ 70 % — вопрос Owner</td><td class="meta">после ответа</td></tr>
+          <tr><td><b>Н-2</b></td><td class="wrapt">Большой мозг: обучение не проводилось 2 дня</td><td><div class="mk-life"><span class="done">обнаружено</span><span class="done">причина</span><span class="on">действие</span><span>проверено</span><span>закрыто</span></div></td><td class="wrapt">задание № 3 — Алексу (подтвердил 15:18)</td><td class="wrapt">получен автоматически после «завершено»; затем датчик повторно проверяет, что обучение прошло</td><td class="meta">23.12 09:30</td></tr>
+          <tr class="archived"><td><b>Н-1</b></td><td class="wrapt">Сводка сеансов не поступала 40 мин</td><td><div class="mk-life"><span class="done">обнаружено</span><span class="done">причина</span><span class="done">действие</span><span class="done">проверено</span><span class="done">закрыто</span></div></td><td class="wrapt">перезапуск зеркала ПК1</td><td class="wrapt">сводка снова приходит, проверено 14:20</td><td class="meta">закрыто 14:20</td></tr>
         </tbody></table></div>
     </div>
 
@@ -504,6 +563,7 @@ section.mkv { display:none; } section.mkv.on { display:block; }
           <tr><td class="meta">15:02</td><td>Датчик «Большой мозг»: не вовремя</td><td>открыто Н-2, причина: нет исполнителя</td><td>—</td></tr>
           <tr><td class="meta">14:58</td><td>Owner утвердил № 1</td><td>в очередь, ждёт свободного Architect</td><td>—</td></tr>
         </tbody></table></div>
+      <div class="mk-mcp">MCP: <code>dispatcher_processes</code> (добавить из существующих датчиков, периодичность в пределах, приостановить с причиной) · <code>violation_put</code> (ход устранения) · результат принятой меры приходит событием <code>advisor_events</code>. За каждой строкой — работающий датчик, не только отображение.</div>
     </div>
   </section>
 
@@ -514,6 +574,12 @@ document.querySelectorAll('.pagetabs [data-tab]').forEach(function (b) {
   b.addEventListener('click', function () {
     document.querySelectorAll('.pagetabs [data-tab]').forEach(function (x) { x.classList.toggle('on', x === b); });
     document.querySelectorAll('section.mkv').forEach(function (v) { v.classList.toggle('on', v.getAttribute('data-view') === b.dataset.tab); });
+  });
+});
+document.querySelectorAll('tr.mk-open').forEach(function (r) {
+  r.addEventListener('click', function () {
+    document.querySelectorAll('tr.mk-open').forEach(function (x) { x.classList.toggle('mk-sel', x === r); });
+    var d = document.querySelector('section.mkv.on details.fold'); if (d) { d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
   });
 });
 </script>
