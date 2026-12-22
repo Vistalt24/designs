@@ -225,6 +225,13 @@ textarea { min-height:56px; padding:8px var(--q-input-px); }
 .mk-detail { display:grid; grid-template-columns:160px 1fr; gap:6px 12px; font-size:14px; padding:12px 14px; }
 .mk-detail .k { color:var(--muted); }
 .tbl td.wrapt { white-space:normal; }
+.mk-dgrid { grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:10px; }
+.mk-dc { padding:10px 14px; gap:6px; }
+.mk-dt { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.mk-dt h3 { font-size:15px; line-height:20px; margin:0; }
+.mk-dc .mk-kv { grid-template-columns:1fr; gap:0 8px; } .mk-dc .mk-kv .k { margin-top:4px; font-size:12px; }
+.mk-cg .row.between h2 { margin:20px 0 10px; }
+
 .tablewrap.mk-full, .tablewrap.mk-full .tbl { overflow:visible !important; max-height:none !important; }
 
 .mk-cg h2 { margin:20px 0 10px; } .mk-cg h2 span { font-size:12px; color:var(--muted); margin-left:6px; font-weight:400; }
@@ -303,7 +310,7 @@ section.mkv { display:none; } section.mkv.on { display:block; }
 <main class="content"><div class="wrap">
 
   <div class="page-sticky">
-    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 11 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
+    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 12 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
     <div class="pagetabs">
       <div class="tabs-left">
         <button type="button" data-tab="plan" class="on">Мой план</button>
@@ -445,53 +452,42 @@ section.mkv { display:none; } section.mkv.on { display:block; }
 
   <!-- ===================== 5. ДИСПЕТЧЕР ===================== -->
   <section class="mkv" data-view="disp">
-    <div class="mk-sec">
-      <div class="row filters l44-bar nav44-bar"><h2>Контролируемые процессы <span class="l44-cnt">12</span></h2>
-        <label class="nav44-flt">Состояние <select><option>Все</option><option>Норма</option><option>Нарушение</option><option>Не выполнено вовремя</option><option>Штатное ожидание</option><option>Отложено</option></select></label>
-        <button class="btn sm primary" type="button">+ Добавить процесс</button>
-        <button class="btn sm" type="button">+ Создать заявку на датчик</button>
-      </div>
+    <div class="mk-cg"><div class="row between"><h2>Контролируемые процессы<span>9</span></h2><button class="btn sm primary" type="button">+ Добавить процесс</button></div>
+    <div class="mk-cgrid mk-dgrid">
+      <article class="card mk-cc mk-dc"><div class="mk-dt"><h3>Architect</h3><span class="mk-st ok">Норма</span></div>
+        <div class="mk-cf" hidden><div class="mk-kv"><span class="k">Что контролируется</span><span>освободился, остановился, достиг лимита</span><span class="k">Как часто</span><span>по событию хука</span><span class="k">Последнее</span><span>22.12 18:14</span><span class="k">Следующее</span><span>по событию</span></div><div class="mk-cb" style="margin-top:8px"><button class="btn sm" type="button">Редактировать</button></div></div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc mk-dc"><div class="mk-dt"><h3>Очередь заданий</h3><span class="mk-st ok">Норма</span></div>
+        <div class="mk-cf" hidden><div class="mk-kv"><span class="k">Что контролируется</span><span>утверждённое задание без исполнителя; задание не получено</span><span class="k">Как часто</span><span>по событию</span><span class="k">Последнее</span><span>22.12 18:10</span><span class="k">Следующее</span><span>по событию</span></div><div class="mk-cb" style="margin-top:8px"><button class="btn sm" type="button">Редактировать</button></div></div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc mk-dc"><div class="mk-dt"><h3>Диагностика</h3><span class="mk-st ok">Норма</span></div>
+        <div class="mk-cf" hidden><div class="mk-kv"><span class="k">Что контролируется</span><span>диагностика проведена вовремя, нарушений нет</span><span class="k">Как часто</span><span>каждые 30 мин</span><span class="k">Последнее</span><span>22.12 18:00</span><span class="k">Следующее</span><span>22.12 18:30</span></div><div class="mk-cb" style="margin-top:8px"><button class="btn sm" type="button">Редактировать</button></div></div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc mk-dc"><div class="mk-dt"><h3>Контроль цепочек</h3><span class="mk-st ok">Норма</span></div>
+        <div class="mk-cf" hidden><div class="mk-kv"><span class="k">Что контролируется</span><span>заявка не остановилась, переходы между этапами выполнены</span><span class="k">Как часто</span><span>каждые 15 мин</span><span class="k">Последнее</span><span>22.12 18:15</span><span class="k">Следующее</span><span>22.12 18:30</span></div><div class="mk-cb" style="margin-top:8px"><button class="btn sm" type="button">Редактировать</button></div></div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc mk-dc"><div class="mk-dt"><h3>Большой мозг</h3><span class="mk-st bad">Просрочено</span></div>
+        <div class="mk-cf" hidden><div class="mk-kv"><span class="k">Что контролируется</span><span>плановое обучение и разбор опыта проведены</span><span class="k">Как часто</span><span>раз в сутки</span><span class="k">Последнее</span><span>20.12 09:00</span><span class="k">Следующее</span><span>просрочено с 21.12 09:00</span></div><div class="mk-cb" style="margin-top:8px"><button class="btn sm" type="button">Редактировать</button></div></div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc mk-dc"><div class="mk-dt"><h3>Библиотека памяти</h3><span class="mk-st ok">Норма</span></div>
+        <div class="mk-cf" hidden><div class="mk-kv"><span class="k">Что контролируется</span><span>новые решения и материалы разобраны</span><span class="k">Как часто</span><span>раз в неделю</span><span class="k">Последнее</span><span>18.12</span><span class="k">Следующее</span><span>25.12</span></div><div class="mk-cb" style="margin-top:8px"><button class="btn sm" type="button">Редактировать</button></div></div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc mk-dc"><div class="mk-dt"><h3>Инструменты</h3><span class="mk-st ok">Норма</span></div>
+        <div class="mk-cf" hidden><div class="mk-kv"><span class="k">Что контролируется</span><span>нужный работе инструмент подключён</span><span class="k">Как часто</span><span>по событию</span><span class="k">Последнее</span><span>22.12 11:02</span><span class="k">Следующее</span><span>по событию</span></div><div class="mk-cb" style="margin-top:8px"><button class="btn sm" type="button">Редактировать</button></div></div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc mk-dc"><div class="mk-dt"><h3>Сервисы</h3><span class="mk-st ok">Норма</span></div>
+        <div class="mk-cf" hidden><div class="mk-kv"><span class="k">Что контролируется</span><span>панель, резервная копия и механизмы работают</span><span class="k">Как часто</span><span>каждые 5 мин</span><span class="k">Последнее</span><span>22.12 18:15</span><span class="k">Следующее</span><span>22.12 18:20</span></div><div class="mk-cb" style="margin-top:8px"><button class="btn sm" type="button">Редактировать</button></div></div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc mk-dc"><div class="mk-dt"><h3>Сам Диспетчер</h3><span class="mk-st ok">Норма</span></div>
+        <div class="mk-cf" hidden><div class="mk-kv"><span class="k">Что контролируется</span><span>датчики отвечают, события поступают, Советник запускается и их обрабатывает</span><span class="k">Как часто</span><span>каждые 30 мин</span><span class="k">Последнее</span><span>22.12 18:00</span><span class="k">Следующее</span><span>22.12 18:30</span></div><div class="mk-cb" style="margin-top:8px"><button class="btn sm" type="button">Редактировать</button></div></div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+    </div></div>
+    <div class="mk-cg"><h2>Текущие нарушения<span>1</span></h2>
       <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>Процесс</th><th>Датчик</th><th>Периодичность</th><th>Последнее выполнение</th><th>Следующее</th><th>Ответственный</th><th>Состояние</th><th>Причина нарушения</th><th>Принятые меры</th><th></th></tr></thead>
+        <thead><tr><th>№</th><th>Нарушение</th><th>Обнаружено</th><th>Принятые меры</th><th>Состояние</th><th>Действие</th></tr></thead>
         <tbody>
-          <tr><td><b>Architect</b></td><td class="wrapt">освободился, остановился, лимит</td><td>по событию хука</td><td class="meta">22.12 15:14</td><td>—</td><td>Диспетчер</td><td><span class="mk-st ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button class="mk-linkbtn" type="button">Отложить</button></td></tr>
-          <tr><td><b>Очередь заданий</b></td><td class="wrapt">утверждённое без исполнителя</td><td>по событию</td><td class="meta">22.12 15:20</td><td>—</td><td>Диспетчер</td><td><span class="mk-st idle">штатное ожидание</span></td><td class="wrapt">№ 1 ждёт свободного Architect с неделей &lt; 70 % — не нарушение</td><td class="wrapt">вопрос Owner 15:21</td><td class="mk-ord"><button class="mk-linkbtn" type="button">Отложить</button></td></tr>
-          <tr><td><b>Диагностика</b></td><td class="wrapt">не проведена вовремя, нарушение</td><td>каждые 30 мин</td><td class="meta">22.12 15:00</td><td class="meta">15:30</td><td>Алекс</td><td><span class="mk-st ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button class="mk-linkbtn" type="button">Отложить</button></td></tr>
-          <tr><td><b>Контроль цепочек</b></td><td class="wrapt">заявка остановилась, нарушен переход</td><td>каждые 15 мин</td><td class="meta">22.12 15:15</td><td class="meta">15:30</td><td>Стивен</td><td><span class="mk-st ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button class="mk-linkbtn" type="button">Отложить</button></td></tr>
-          <tr><td><b>Большой мозг</b></td><td class="wrapt">обучение и разбор опыта не проводились</td><td>раз в сутки</td><td class="meta">20.12 09:00</td><td class="meta">21.12 09:00</td><td>Наум</td><td><span class="mk-st bad">не вовремя</span></td><td class="wrapt">пропущено 21.12 и 22.12</td><td class="wrapt">задание № 3 назначено Алексу</td><td class="mk-ord"><button class="mk-linkbtn" type="button">Отложить</button></td></tr>
-          <tr><td><b>Библиотека памяти</b></td><td class="wrapt">не разобраны решения и материалы</td><td>раз в неделю</td><td class="meta">18.12</td><td class="meta">25.12</td><td>Наум</td><td><span class="mk-st ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button class="mk-linkbtn" type="button">Отложить</button></td></tr>
-          <tr><td><b>Инструменты</b></td><td class="wrapt">нужный инструмент не подключён</td><td>по событию</td><td class="meta">22.12 11:02</td><td>—</td><td>Диспетчер</td><td><span class="mk-st ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button class="mk-linkbtn" type="button">Отложить</button></td></tr>
-          <tr><td><b>Вопросы Owner</b></td><td class="wrapt">работа стоит в ожидании решения</td><td>каждые 2 ч</td><td class="meta">22.12 14:00</td><td class="meta">16:00</td><td>Диспетчер</td><td><span class="mk-st ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button class="mk-linkbtn" type="button">Отложить</button></td></tr>
-          <tr><td><b>Сроки</b></td><td class="wrapt">действие не выполнено вовремя</td><td>по сроку передачи</td><td class="meta">22.12 15:10</td><td>—</td><td>Диспетчер</td><td><span class="mk-st ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button class="mk-linkbtn" type="button">Отложить</button></td></tr>
-          <tr><td><b>Сервисы</b></td><td class="wrapt">панель, резервная копия, механизмы</td><td>каждые 5 мин</td><td class="meta">22.12 15:20</td><td class="meta">15:25</td><td>Диспетчер</td><td><span class="mk-st ok">норма</span></td><td>—</td><td>—</td><td class="mk-ord"><button class="mk-linkbtn" type="button">Отложить</button></td></tr>
-          <tr><td><b>Библиотека: разбор материалов</b></td><td class="wrapt">ручной разбор входящих</td><td>раз в сутки</td><td class="meta">21.12</td><td>—</td><td>Наум</td><td><span class="mk-st idle">отложено</span></td><td class="wrapt">причина: Наум на 2.21 до 23.12</td><td>—</td><td class="mk-ord"><button class="mk-linkbtn" type="button">Вернуть в работу</button></td></tr>
-          <tr><td><b>Сам Диспетчер</b></td><td class="wrapt">датчики отвечают, события поступают, Советник запускается и их обрабатывает</td><td>существующая диагностика, каждые 30 мин</td><td class="meta">22.12 15:00</td><td class="meta">15:30</td><td>Диагностика</td><td><span class="mk-st ok">норма</span></td><td>—</td><td>—</td><td></td></tr>
+          <tr><td><b>1</b></td><td class="wrapt">Большой мозг не обучался два дня</td><td>22.12</td><td class="wrapt">Назначено задание</td><td><span class="mk-st run">в работе</span></td><td><button class="mk-linkbtn" type="button">Открыть</button></td></tr>
         </tbody></table></div>
-      <div class="meta">Датчики — простые программные проверки без ИИ. Диспетчер просыпается только на новое событие или смену состояния. Процессы из уже существующих датчиков Советник добавляет сам, периодичность меняет в разрешённых пределах, отдельную проверку приостанавливает с указанием причины; новый программный датчик — заявка в «Инструменты». Периодичность на макете — примерная; тяжёлые расчёты не повторяются.</div>
-    </div>
-
-    <div class="mk-sec">
-      <div class="row between"><h2>Открытые нарушения <span class="l44-cnt">1</span></h2><span class="meta">не забываются: висят до «закрыто», без повторных сообщений · ожидание Architect или решения Owner — не нарушение</span></div>
-      <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>№</th><th>Нарушение (не соблюдено правило или срок)</th><th>Ход устранения</th><th>Действие</th><th>Результат меры</th><th>Срок проверки</th></tr></thead>
-        <tbody>
-          <tr><td><b>Н-2</b></td><td class="wrapt">Большой мозг: обучение не проводилось 2 дня</td><td><div class="mk-life"><span class="done">обнаружено</span><span class="done">причина</span><span class="on">действие</span><span>проверено</span><span>закрыто</span></div></td><td class="wrapt">задание № 3 — Алексу (подтвердил 15:18)</td><td class="wrapt">получен автоматически после «завершено»; затем датчик повторно проверяет, что обучение прошло</td><td class="meta">23.12 09:30</td></tr>
-          <tr class="archived"><td><b>Н-1</b></td><td class="wrapt">Сводка сеансов не поступала 40 мин</td><td><div class="mk-life"><span class="done">обнаружено</span><span class="done">причина</span><span class="done">действие</span><span class="done">проверено</span><span class="done">закрыто</span></div></td><td class="wrapt">перезапуск зеркала ПК1</td><td class="wrapt">сводка снова приходит, проверено 14:20</td><td class="meta">закрыто 14:20</td></tr>
-        </tbody></table></div>
-    </div>
-
-    <div class="mk-sec">
-      <div class="row between"><h2>Журнал пробуждений и назначений</h2><span class="meta">последние 5</span></div>
-      <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>Время</th><th>Событие</th><th>Решение Диспетчера</th><th>Итог</th></tr></thead>
-        <tbody>
-          <tr><td class="meta">15:20</td><td>Наум: ход завершён, поручение не закончено</td><td>не назначать — Architect не свободен</td><td>—</td></tr>
-          <tr><td class="meta">15:18</td><td>Алекс подтвердил задание № 3</td><td>очередь: № 3 «назначено» → «выполняется»</td><td><span class="mk-st ok">получено</span></td></tr>
-          <tr><td class="meta">15:16</td><td>Алекс: поручение 049/1.3 закрыто, свободен</td><td>№ 3 (среднее, неделя 4 %) → Алексу</td><td><span class="mk-st ok">передано</span></td></tr>
-          <tr><td class="meta">15:02</td><td>Датчик «Большой мозг»: не вовремя</td><td>открыто Н-2, причина: нет исполнителя</td><td>—</td></tr>
-          <tr><td class="meta">14:58</td><td>Owner утвердил № 1</td><td>в очередь, ждёт свободного Architect</td><td>—</td></tr>
-        </tbody></table></div>
-      <div class="mk-mcp">MCP: <code>dispatcher_processes</code> (добавить из существующих датчиков, периодичность в пределах, приостановить с причиной) · <code>violation_put</code> (ход устранения) · результат принятой меры приходит событием <code>advisor_events</code>. За каждой строкой — работающий датчик, не только отображение.</div>
     </div>
   </section>
 
