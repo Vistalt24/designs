@@ -225,6 +225,15 @@ textarea { min-height:56px; padding:8px var(--q-input-px); }
 .mk-detail { display:grid; grid-template-columns:160px 1fr; gap:6px 12px; font-size:14px; padding:12px 14px; }
 .mk-detail .k { color:var(--muted); }
 .tbl td.wrapt { white-space:normal; }
+.mk-cg h2 { margin:20px 0 10px; } .mk-cg h2 span { font-size:12px; color:var(--muted); margin-left:6px; font-weight:400; }
+.mk-cgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; align-items:start; }
+.mk-cc { padding:16px 20px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.mk-cc h3 { margin:0; font-size:16px; line-height:24px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.mk-cs { font-size:14px; line-height:20px; color:var(--muted); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.mk-cf p { margin:0 0 10px; font-size:14px; line-height:20px; }
+.mk-cc.open .mk-cs { display:none; }
+.mk-ca { margin-top:auto; }
+
 .mk-orders { display:flex; gap:6px; flex-wrap:wrap; }
 .mk-orders a { font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; border:1px solid var(--line); padding:2px 8px; }
 .mk-orders a:hover { border-color:var(--accent); }
@@ -290,11 +299,11 @@ section.mkv { display:none; } section.mkv.on { display:block; }
 <main class="content"><div class="wrap">
 
   <div class="page-sticky">
-    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 5 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
+    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 6 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
     <div class="pagetabs">
       <div class="tabs-left">
         <button type="button" data-tab="plan" class="on">Мой план</button>
-        <button type="button" data-tab="cards">Мои карточки<span class="nav44-tc">12</span></button>
+        <button type="button" data-tab="cards">Мои карточки<span class="nav44-tc">7</span></button>
         <button type="button" data-tab="know">Знания и правила<span class="nav44-tc">9</span></button>
         <button type="button" data-tab="methods">Методички<span class="nav44-tc">5</span></button>
         <button type="button" data-tab="disp">Диспетчер<span class="nav44-tc">1</span></button>
@@ -375,49 +384,20 @@ section.mkv { display:none; } section.mkv.on { display:block; }
 
   <!-- ===================== 2. МОИ КАРТОЧКИ ===================== -->
   <section class="mkv" data-view="cards">
-    <div class="mk-sec">
-      <div class="row filters l44-bar nav44-bar"><h2>Мои карточки <span class="l44-cnt">12</span></h2>
-        <input class="search" type="text" placeholder="Поиск по содержанию">
-        <label class="nav44-flt">Статус <select><option>Все</option><option>Открыта</option><option>В работе</option><option>Ждёт решения</option><option>Закрыта</option></select></label>
-        <button class="btn sm primary" type="button">+ Создать карточку</button>
-      </div>
-      <div class="row wrap"><span class="meta">Категории (ведёт Советник):</span>
-        <span class="mk-chips"><button class="on">Все</button><button>Цепочки заявок</button><button>Лимиты</button><button>Ошибки Architect</button><button>Идеи</button><button>DeepSeek</button></span></div>
-      <details class="fold card">
-        <summary><span class="arrow">›</span><h3>Редактировать категории</h3><span class="meta">добавление, переименование, перестановка, удаление</span></summary>
-        <div class="pad">
-          <div class="mk-cat"><span class="mk-ord"><button>↑</button> <button>↓</button></span><b style="flex:1">Цепочки заявок</b><button class="mk-linkbtn" type="button">Редактировать</button><button class="mk-linkbtn" type="button" style="color:var(--q-status-error-fg)">Удалить…</button></div>
-          <div class="mk-cat"><span class="mk-ord"><button>↑</button> <button>↓</button></span><b style="flex:1">Лимиты</b><button class="mk-linkbtn" type="button">Редактировать</button><button class="mk-linkbtn" type="button" style="color:var(--q-status-error-fg)">Удалить…</button></div>
-          <div class="mk-cat"><span class="mk-ord"><button>↑</button> <button>↓</button></span><b style="flex:1">Ошибки Architect</b><button class="mk-linkbtn" type="button">Редактировать</button><button class="mk-linkbtn" type="button" style="color:var(--q-status-error-fg)">Удалить…</button></div>
-          <div class="row" style="margin-top:8px"><button class="btn sm" type="button">+ Добавить категорию</button><span class="meta">удаление — только пустой категории, с подтверждением</span></div>
-        </div>
-      </details>
-      <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>№</th><th>Название</th><th>Категория</th><th>Статус</th><th>Связи</th><th>Создана</th><th>Изменена</th><th>Действие</th></tr></thead>
-        <tbody>
-          <tr><td><b>К-12</b></td><td class="wrapt">Конец хода принимается за «свободен»</td><td>Ошибки Architect</td><td><span class="mk-st run">в работе</span></td><td class="wrapt">К-9 · 047/2.21</td><td class="meta">22.12 14:10</td><td class="meta">22.12 15:05</td><td><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">В архив</button></td></tr>
-          <tr><td><b>К-11</b></td><td class="wrapt">DeepSeek блокирует цепочку при несогласии</td><td>DeepSeek</td><td><span class="mk-st warn">ждёт решения</span></td><td class="wrapt">U-022 · 043/1.52</td><td class="meta">22.12 12:30</td><td class="meta">22.12 13:41</td><td><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">В архив</button></td></tr>
-          <tr><td><b>К-9</b></td><td class="wrapt">Сводка сеанса отстаёт до 5 минут</td><td>Наблюдения</td><td><span class="mk-st idle">открыта</span></td><td>К-12</td><td class="meta">22.12 13:55</td><td class="meta">22.12 13:55</td><td><button class="mk-linkbtn" type="button">Открыть</button> · <button class="mk-linkbtn" type="button">В архив</button></td></tr>
-          <tr class="archived"><td><b>К-4</b></td><td class="wrapt">Карточка на главной без текста</td><td>Ошибки</td><td><span class="mk-st ok">закрыта</span></td><td>047/2.21</td><td class="meta">22.12 14:02</td><td class="meta">22.12 14:40</td><td><button class="mk-linkbtn" type="button">Вернуть из архива</button> · <button class="mk-linkbtn" type="button" style="color:var(--q-status-error-fg)">Удалить…</button></td></tr>
-        </tbody></table></div>
-      <details class="fold card" open>
-        <summary><span class="arrow">›</span><h3>К-12 · Конец хода принимается за «свободен»</h3><span class="meta">Редактировать · Связать · Закрыть · В архив</span></summary>
-        <div class="mk-detail">
-          <span class="k">Категория</span><span>Ошибки Architect</span>
-          <span class="k">Содержание</span><span>При проверке 13:51 Наум показан «выполняет», хотя ход завершён и он ждал ответа Owner в чате.</span>
-          <span class="k">Мнение DeepSeek</span><span>Согласен: различать сеанс и задание; добавить «ход завершён».</span>
-          <span class="k">Решение Owner</span><span>22.12: «Раздели фактическое состояние сеанса и состояние задания».</span>
-          <span class="k">Вывод</span><span>Ступени «действие → ход → пункт → поручение → свободен»; назначать только «свободен». Перенести в «Знания и правила».</span>
-          <span class="k">Статус</span><span>в работе</span>
-          <span class="k">Даты</span><span class="meta">создана 22.12 14:10 · изменена 22.12 15:05</span>
-          <span class="k">Связи</span><span>К-9 · план 047/2.21 · методичка М-3 · задание очереди № 1</span>
-          <span class="k">Действия</span><span class="row wrap" style="gap:6px"><button class="btn sm" type="button">+ Создать задание</button><button class="btn sm" type="button">+ Добавить вывод в «Знания и правила»</button><span class="meta">правило — только после утверждения Owner</span></span>
-          <span class="k">История изменений</span><span class="meta">22.12 14:10 создана: «Наум показан выполняющим, хотя ждал Owner» · 14:25 добавлено мнение DeepSeek · 14:40 решение Owner · 15:05 вывод изменён: добавлена ступень «свободен» (прежний вывод сохранён) · 15:06 создано задание № 1</span>
-        </div>
-      </details>
-      <div class="meta">Пустые поля не показываются. Архив — переключатель «Показать архив» вверху страницы; удалить можно только запись из архива.</div>
-      <div class="mk-mcp">MCP: <code>cards_list</code> (поиск, фильтры, архив) · <code>card_put</code> (создать, изменить, связать, закрыть, в архив, восстановить; каждое изменение — в историю) · <code>card_to_task</code> (задание в очередь со связью с карточкой) · <code>card_to_knowledge</code> (вывод в «Знания и правила»).</div>
-    </div>
+    <div class="row between"><span class="meta">Идеи, наблюдения и вопросы Советника. Содержание определяет сам Советник.</span><button class="btn sm primary" type="button">+ Создать карточку</button></div>
+    <div class="mk-cg"><h2>Идеи<span>2</span></h2><div class="mk-cgrid">
+      <article class="card mk-cc"><h3 title="Назначение по специализации Architect">Назначение по специализации Architect</h3><div class="mk-cs">Учитывать при назначении, кто уже вёл заказ или похожую цепочку, — меньше передач и повторного изучения.</div><div class="mk-cf" hidden><p>Учитывать при назначении, кто уже вёл заказ или похожую цепочку. Пример: Стивен вёл U-022 и U-024 — следующую заявку той же биржи логично отдать ему, если лимиты позволяют. Меньше передач и повторного изучения. Нужны сведения из журнала заказов: кто какие заказы вёл.</p><button class="btn sm" type="button">Редактировать</button></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Одна сводка дня для Owner">Одна сводка дня для Owner</h3><div class="mk-cs">Вечером одним сообщением: что сделано, что ждёт решения, что начнём завтра.</div><div class="mk-cf" hidden><p>Вечером одним сообщением в Telegram: что сделано за день, какие решения ждут Owner, что начнём завтра. Без отдельных уведомлений по каждой мелочи. Время — по выбору Owner.</p><button class="btn sm" type="button">Редактировать</button></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+    </div></div>
+    <div class="mk-cg"><h2>Наблюдения<span>3</span></h2><div class="mk-cgrid">
+      <article class="card mk-cc"><h3 title="Конец хода выглядит как «свободен»">Конец хода выглядит как «свободен»</h3><div class="mk-cs">Architect закончил ход и ждёт ответа Owner, а по журналу кажется, что он свободен.</div><div class="mk-cf" hidden><p>При проверке 13:51 Наум был показан выполняющим, хотя ход был завершён и он ждал ответа Owner. После 2.21 сеанс и задание показываются отдельно. Пока смотрю, нет ли других случаев; вывода ещё нет.</p><button class="btn sm" type="button">Редактировать</button></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Две карточки не дошли в Telegram">Две карточки не дошли в Telegram</h3><div class="mk-cs">Карточки по Алексу и Стивену 13:51 есть на главной, но нет в «Решениях».</div><div class="mk-cf" hidden><p>Карточки по Алексу и Стивену от 13:51 открыты на главной, но в Telegram «Решения» их нет; карточка Наума того же прохода дошла. Сведений о доставке пока не видно. Алекс внёс случай в план 050, пункт 1.7.</p><button class="btn sm" type="button">Редактировать</button></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Сводка сеанса отстаёт до 5 минут">Сводка сеанса отстаёт до 5 минут</h3><div class="mk-cs">Сообщение Architect видно сразу, а отметка «получено» — через несколько минут.</div><div class="mk-cf" hidden><p>Сообщение Architect в журнале видно сразу, а отметка «получено» приходит с зеркалом ПК1 — до 5 минут. При проверке получения нужно ждать, а не считать сбоем.</p><button class="btn sm" type="button">Редактировать</button></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+    </div></div>
+    <div class="mk-cg"><h2>Вопросы<span>2</span></h2><div class="mk-cgrid">
+      <article class="card mk-cc"><h3 title="Когда DeepSeek может остановить цепочку?">Когда DeepSeek может остановить цепочку?</h3><div class="mk-cs">Обсудить с DeepSeek и Наумом: где граница между замечанием и запретом.</div><div class="mk-cf" hidden><p>Обсудить с DeepSeek и Наумом: в каких случаях несогласие DeepSeek должно останавливать цепочку, а в каких — только записываться как замечание. Сейчас по Режиму 1 решение за мной, замечания сохраняются.</p><button class="btn sm" type="button">Редактировать</button></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Какие пороги лимитов предложить Owner?">Какие пороги лимитов предложить Owner?</h3><div class="mk-cs">70 % и 95 % пока предложения; изучить, сколько реально занимает большое задание.</div><div class="mk-cf" hidden><p>Пороги 70 % и 95 % недели и 80 % пятичасового пока только предложения. Изучить по журналу, сколько недельного лимита реально занимает большое, среднее и малое задание, и предложить Owner числа с обоснованием.</p><button class="btn sm" type="button">Редактировать</button></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+    </div></div>
   </section>
 
   <!-- ===================== 3. ЗНАНИЯ И ПРАВИЛА ===================== -->
@@ -551,6 +531,10 @@ document.querySelectorAll('.mk-assign > button').forEach(function (b) {
     document.querySelectorAll('.mk-assign').forEach(function (x) { x.classList.remove('open'); }); if (!o) s.classList.add('open'); });
 });
 document.addEventListener('click', function () { document.querySelectorAll('.mk-assign').forEach(function (x) { x.classList.remove('open'); }); });
+document.querySelectorAll('.mk-more').forEach(function (b) {
+  b.addEventListener('click', function () { var c = b.closest('.mk-cc'); var o = c.classList.toggle('open');
+    c.querySelector('.mk-cf').hidden = !o; b.textContent = o ? 'Свернуть ▴' : 'Подробнее ▾'; });
+});
 </script>
 </body>
 </html>
