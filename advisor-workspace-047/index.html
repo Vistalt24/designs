@@ -303,7 +303,7 @@ section.mkv { display:none; } section.mkv.on { display:block; }
 <main class="content"><div class="wrap">
 
   <div class="page-sticky">
-    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 10 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
+    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 11 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
     <div class="pagetabs">
       <div class="tabs-left">
         <button type="button" data-tab="plan" class="on">Мой план</button>
@@ -399,42 +399,20 @@ section.mkv { display:none; } section.mkv.on { display:block; }
 
   <!-- ===================== 3. ЗНАНИЯ И ПРАВИЛА ===================== -->
   <section class="mkv" data-view="know">
-    <div class="mk-sec">
-      <div class="row filters l44-bar nav44-bar"><h2>Обязательные правила <span class="l44-cnt">4</span></h2>
-        <input class="search" type="text" placeholder="Поиск">
-        <label class="nav44-flt">Актуальность <select><option>Все</option><option>Действует</option><option>Требует пересмотра</option><option>Отменено</option></select></label>
-        <span class="meta">утверждает только Owner</span>
-      </div>
-      <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>№</th><th>Правило</th><th>Основание</th><th>Подаётся автоматически перед</th><th>Актуальность</th><th>Изменено</th></tr></thead>
-        <tbody>
-          <tr><td><b>П-1</b></td><td class="wrapt">В начале каждого сеанса прочитать «Мой план»</td><td>Owner 22.12</td><td>началом сеанса</td><td><span class="mk-st ok">действует</span></td><td class="meta">22.12</td></tr>
-          <tr><td><b>П-2</b></td><td class="wrapt">При недельном лимите ≥ 90 % большие задания не назначаются</td><td>Owner 22.12</td><td>назначением задания</td><td><span class="mk-st ok">действует</span></td><td class="meta">22.12</td></tr>
-          <tr><td><b>П-3</b></td><td class="wrapt">Без согласия Owner не менять задания Architect и не давать поручений вне утверждённой очереди</td><td>047/2.21</td><td>вопросом Architect, назначением</td><td><span class="mk-st ok">действует</span></td><td class="meta">22.12</td></tr>
-          <tr><td><b>П-4</b></td><td class="wrapt">Правила Конструктора: цепочка, стыки, письма</td><td>036 · Owner 12.12</td><td>составлением цепочки</td><td><span class="mk-st warn">требует пересмотра</span></td><td class="meta">21.12</td></tr>
-          <tr class="archived"><td><b>П-0</b></td><td class="wrapt">DeepSeek может остановить цепочку при несогласии</td><td>Owner 18.12</td><td>—</td><td><span class="mk-st idle">отменено</span></td><td class="meta">22.12</td></tr>
-        </tbody></table></div>
-      <details class="fold card">
-        <summary><span class="arrow">›</span><h3>История П-2</h3><span class="meta">прежние редакции и причины изменений</span></summary>
-        <div class="mk-detail"><span class="k">22.12 11:50</span><span>Введено Owner: «при 90 % недельного лимита — без больших заданий».</span><span class="k">22.12 15:30</span><span>Проверено на противоречия: П-0…П-4 — нет.</span></div>
-      </details>
-    </div>
-    <div class="mk-sec">
-      <div class="row filters l44-bar nav44-bar"><h2>Знания <span class="l44-cnt">4</span></h2>
-        <input class="search" type="text" placeholder="Поиск">
-        <span class="meta">накапливает Советник сам</span>
-      </div>
-      <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>№</th><th>Знание</th><th>Основание</th><th>Подаётся автоматически перед</th><th>Актуальность</th><th>Запись памяти</th></tr></thead>
-        <tbody>
-          <tr><td><b>З-4</b></td><td class="wrapt">Конец хода не значит «свободен»: назначать только после «поручение» закрыто</td><td>карточка К-12</td><td>назначением задания</td><td><span class="mk-st ok">действует</span></td><td>№ 9</td></tr>
-          <tr><td><b>З-3</b></td><td class="wrapt">Режим 1: окончательное решение по цепочке — за Советником, замечания DeepSeek сохраняются</td><td>Owner 22.12</td><td>составлением цепочки</td><td><span class="mk-st ok">действует</span></td><td>№ 3</td></tr>
-          <tr><td><b>З-2</b></td><td class="wrapt">Сводка сеанса Architect может отставать до 5 минут</td><td>карточка К-9</td><td>проверкой Architect</td><td><span class="mk-st ok">действует</span></td><td>№ 5</td></tr>
-          <tr><td><b>З-1</b></td><td class="wrapt">Тяжёлые прогоны тестов в 16:00 — не выкладывать</td><td>Алекс 22.12</td><td>назначением выкладки</td><td><span class="mk-st warn">требует пересмотра</span></td><td>№ 4</td></tr>
-        </tbody></table></div>
-      <div class="meta">Перед заданием Советник автоматически получает только относящиеся к нему правила и знания: перед назначением — П-2 и З-4, перед цепочкой — П-4 и З-3. Сам план хранится во вкладке «Мой план».</div>
-      <div class="mk-mcp">MCP: <code>knowledge_list</code> · <code>knowledge_put</code> (знания — Советник; правила — только с отметкой утверждения Owner; история редакций сохраняется) · подача перед действием — автоматически, в ответе инструмента, которым Советник начинает действие.</div>
-    </div>
+    <div class="row between"><span class="meta">Правила утверждает и изменяет только Owner — Советник предлагает изменения. Опыт Советник накапливает и обновляет сам по итогам работ.</span><button class="btn sm primary" type="button">+ Добавить опыт</button></div>
+    <div class="mk-cg"><h2>Обязательные правила<span>4</span></h2><div class="mk-cgrid">
+      <article class="card mk-cc"><h3 title="Полномочия Советника">Полномочия Советника</h3><div class="mk-cs">Что Советник делает сам, а что — только с согласия Owner.</div><div class="mk-cf" hidden><p>Советник сам ведёт свой план, карточки и общую очередь, назначает утверждённые задания и проверяет их получение. Без согласия Owner не меняет утверждённые задания Architect, не даёт поручений вне очереди и не удаляет данные. Ограничения обеспечиваются кодом, а не только этой записью.</p><div class="mk-cb"><button class="btn sm" type="button">Предложить изменения</button></div></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Взаимодействие с Owner">Взаимодействие с Owner</h3><div class="mk-cs">Как и когда Советник обращается к Owner.</div><div class="mk-cf" hidden><p>Решения Owner — карточкой с вариантами и одной рекомендацией. Одна карточка — один вопрос. Ответ принимается с главной или из Telegram, вторая сторона закрывается сама. Повторный ответ не создаёт второго поручения.</p><div class="mk-cb"><button class="btn sm" type="button">Предложить изменения</button></div></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Распределение заданий">Распределение заданий</h3><div class="mk-cs">Кому и что можно назначать.</div><div class="mk-cf" hidden><p>Назначается только утверждённое Owner задание. При недельном лимите от 90 % большие задания не назначаются. Остальные пороги — только после утверждения Owner.</p><div class="mk-cb"><button class="btn sm" type="button">Предложить изменения</button></div></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Взаимодействие с Architect">Взаимодействие с Architect</h3><div class="mk-cs">Вопросы, сведения и поручения Architect.</div><div class="mk-cf" hidden><p>Вопрос Architect о состоянии — через MCP, с пометкой «вопрос; поручения — только от Owner». Поручение — только назначением из общей очереди. Получение проверяется по отметке в сводке сеанса.</p><div class="mk-cb"><button class="btn sm" type="button">Предложить изменения</button></div></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+    </div></div>
+    <div class="mk-cg"><h2>Накопленный опыт<span>5</span></h2><div class="mk-cgrid">
+      <article class="card mk-cc"><h3 title="Анализ заявок">Анализ заявок</h3><div class="mk-cs">Что помогает быстро и честно понять задачу заказчика.</div><div class="mk-cf" hidden><p>Выводы из прошлых заявок: сначала полная технологическая цепочка, потом оценка; неясные места — вопросом заказчику, а не догадкой. Пример вывода: заявки по одному каналу продаж повторяют одни и те же стыки — проверять их первыми.</p><div class="mk-cb"><button class="btn sm" type="button">Редактировать</button></div></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Составление технологических цепочек">Составление технологических цепочек</h3><div class="mk-cs">Типичные ошибки и проверенные решения.</div><div class="mk-cf" hidden><p>Что уже проверено: какие инструменты работают в лаборатории, где обычно рвётся цепочка, какие стыки требуют отдельной проверки. Каждый вывод — со ссылкой на работу, из которой он получен.</p><div class="mk-cb"><button class="btn sm" type="button">Редактировать</button></div></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Качество писем заказчикам">Качество писем заказчикам</h3><div class="mk-cs">Что делает письмо убедительным.</div><div class="mk-cf" hidden><p>Письмо продаёт нашу способность решить задачу: коротко, по делу, только то, что доказано разбором. Выводы из писем, которые Owner выбрал или вернул, — чем они отличались.</p><div class="mk-cb"><button class="btn sm" type="button">Редактировать</button></div></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Управление архитекторами">Управление архитекторами</h3><div class="mk-cs">Как назначать, чтобы работа не стояла.</div><div class="mk-cf" hidden><p>Конец хода не значит «свободен»: назначать только после закрытого поручения. Учитывать лимиты и то, кто уже вёл похожий заказ.</p><div class="mk-cb"><button class="btn sm" type="button">Редактировать</button></div></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Развитие Quartet">Развитие Quartet</h3><div class="mk-cs">Что стоит улучшить по итогам работы.</div><div class="mk-cf" hidden><p>Повторяющиеся сбои и ручные шаги, которые можно автоматизировать. Каждое предложение — из реального случая; в работу — только через общую очередь и утверждение Owner.</p><div class="mk-cb"><button class="btn sm" type="button">Редактировать</button></div></div><div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+    </div></div>
   </section>
 
   <!-- ===================== 4. МЕТОДИЧКИ ===================== -->
