@@ -236,6 +236,7 @@ textarea { min-height:56px; padding:8px var(--q-input-px); }
 .mk-cc.open .mk-cs { display:none; }
 .mk-ca { margin-top:auto; }
 .mk-cb { display:flex; flex-wrap:wrap; gap:6px; }
+.mk-mtext { font-size:14px; line-height:20px; margin:8px 0; }
 
 .mk-orders { display:flex; gap:6px; flex-wrap:wrap; }
 .mk-orders a { font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; border:1px solid var(--line); padding:2px 8px; }
@@ -302,13 +303,13 @@ section.mkv { display:none; } section.mkv.on { display:block; }
 <main class="content"><div class="wrap">
 
   <div class="page-sticky">
-    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 8 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
+    <div class="head adv44-head"><h1>Советник</h1><span class="meta">Макет 047, ред. 9 — данные примерные, кнопки не работают. Вкладка «Работы» убрана: итоги заявок — в карточках заявок.</span></div>
     <div class="pagetabs">
       <div class="tabs-left">
         <button type="button" data-tab="plan" class="on">Мой план</button>
         <button type="button" data-tab="cards">Мои карточки<span class="nav44-tc">7</span></button>
         <button type="button" data-tab="know">Знания и правила<span class="nav44-tc">9</span></button>
-        <button type="button" data-tab="methods">Методички<span class="nav44-tc">5</span></button>
+        <button type="button" data-tab="methods">Методички<span class="nav44-tc">3</span></button>
         <button type="button" data-tab="disp">Диспетчер<span class="nav44-tc">1</span></button>
       </div>
     </div>
@@ -438,21 +439,30 @@ section.mkv { display:none; } section.mkv.on { display:block; }
 
   <!-- ===================== 4. МЕТОДИЧКИ ===================== -->
   <section class="mkv" data-view="methods">
-    <div class="mk-sec">
-      <div class="row filters l44-bar nav44-bar"><h2>Методички <span class="l44-cnt">5</span></h2>
-        <input class="search" type="text" placeholder="Поиск"><button class="btn sm primary" type="button">+ Создать методичку</button>
-      </div>
-      <div class="card tablewrap"><table class="tbl">
-        <thead><tr><th>№</th><th>Методичка</th><th>Когда подаётся автоматически</th><th>Изменена</th></tr></thead>
-        <tbody>
-          <tr><td><b>М-1</b></td><td class="wrapt">Разбор заявки: цепочка, экспресс-анализ, письма</td><td>при получении заявки</td><td class="meta">21.12</td></tr>
-          <tr><td><b>М-2</b></td><td class="wrapt">Консультация с DeepSeek: вопрос, ответ, вывод</td><td>перед консультацией</td><td class="meta">21.12</td></tr>
-          <tr><td><b>М-3</b></td><td class="wrapt">Проверка всех Architect и карточки Owner</td><td>«Проверь всех архитекторов», пробуждение Диспетчера</td><td class="meta">22.12</td></tr>
-          <tr><td><b>М-4</b></td><td class="wrapt">Назначение задания по лимитам и специализации</td><td>перед назначением</td><td class="meta">22.12</td></tr>
-          <tr><td><b>М-5</b></td><td class="wrapt">Нарушение: от обнаружения до закрытия</td><td>при событии датчика</td><td class="meta">22.12</td></tr>
-        </tbody></table></div>
-      <div class="meta">Перед заданием Советник получает только относящиеся к нему методички и знания, а не всю память.</div>
-    </div>
+    <div class="row between"><span></span><button class="btn sm primary" type="button">+ Создать методичку</button></div>
+    <div class="mk-cg"><div class="mk-cgrid">
+      <article class="card mk-cc"><h3 title="Методичка проверяющего">М-001 · Методичка проверяющего</h3>
+        <div class="mk-cf" hidden>
+          <div class="mk-kv"><span class="k">Редакция</span><span>действующая — ред. 1</span><span class="k">Обязательна</span><span>перед каждой работой Советника</span><span class="k">Прочтение</span><span>ChatGPT: прочитана · DeepSeek: прочитана</span></div>
+          <p class="mk-mtext meta">Здесь — полный текст действующей редакции (в макете не показан).</p>
+          <div class="mk-cb"><button class="btn sm" type="button">Предложить изменения</button></div>
+        </div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Правило окончательного ответа заказчику">М-002 · Правило окончательного ответа заказчику</h3>
+        <div class="mk-cf" hidden>
+          <div class="mk-kv"><span class="k">Редакция</span><span>действующая — ред. 1</span><span class="k">Обязательна</span><span>перед каждой работой Советника</span><span class="k">Прочтение</span><span>ChatGPT: прочитана · DeepSeek: не прочитана</span></div>
+          <p class="mk-mtext meta">Здесь — полный текст действующей редакции (в макете не показан).</p>
+          <div class="mk-cb"><button class="btn sm" type="button">Предложить изменения</button></div>
+        </div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+      <article class="card mk-cc"><h3 title="Методичка письма заказчику">М-003 · Методичка письма заказчику</h3>
+        <div class="mk-cf" hidden>
+          <div class="mk-kv"><span class="k">Редакция</span><span>действующая — ред. 2</span><span class="k">Обязательна</span><span>перед письмом заказчику</span><span class="k">Прочтение</span><span>ChatGPT: не прочитана · DeepSeek: не прочитана</span></div>
+          <p class="mk-mtext meta">Здесь — полный текст действующей редакции (в макете не показан).</p>
+          <div class="mk-cb"><button class="btn sm" type="button">Предложить изменения</button></div>
+        </div>
+        <div class="mk-ca"><button class="btn sm mk-more" type="button">Подробнее ▾</button></div></article>
+    </div></div>
   </section>
 
   <!-- ===================== 5. ДИСПЕТЧЕР ===================== -->
